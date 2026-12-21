@@ -733,7 +733,7 @@
 <p><img src="../images/view_3_fit_arcs.png" alt="视图 3：圆弧拟合实机计算截图"></img></p>
 <ul>
 <li><strong>图例要素</strong>：分色显示全部平滑圆弧与直线分段并标出精确半径与序号：<ul>
-<li>圆弧段：<code>R1 = 1.2163</code>、<code>R2 = 3.6787</code>、<code>R3 = 3.2984</code>、<code>R4 = 0.9807</code>、<code>R5 = 0.0243</code>、<code>R6 = 1.4715</code>、<code>R7 = 3.6945</code>、<code>R8 = 3.3052</code>、<code>R9 = 0.9805</code>、<code>R10 = 0.0157</code>；</li>
+<li>圆弧段：<code>R1 = 1.2860</code>、<code>R2 = 3.6780</code>、<code>R3 = 3.2913</code>、<code>R4 = 0.9806</code>、<code>R5 = 1.5086</code>、<code>R6 = 3.6945</code>、<code>R7 = 3.3036</code>、<code>R8 = 0.9805</code>；</li>
 <li>直线段：<code>直线段 1</code>、<code>直线段 2</code>。</li>
 </ul>
 </li>
@@ -775,7 +775,12 @@
 <li><strong>图例要素</strong>：<ul>
 <li><strong><code>标准法向曲线</code></strong>（蓝线）：理论目标设计轮廓；</li>
 <li><strong><code>砂轮修整曲线 - 33.4667</code></strong>（橙线）：实际成形砂轮廓形；</li>
-<li><strong><code>模拟法向曲线 - 33.4667</code></strong>（绿线）：虚拟磨削生成的实际工件截面。</li>
+<li><strong><code>模拟法向曲线 - 33.4667</code></strong>（绿线）：虚拟磨削生成的实际工件截面；</li>
+<li><strong><code>标准钢球 Ø7.938</code></strong> / <strong><code>模拟钢球 Ø7.938</code></strong>（点线半圆及虚线接触线）：当源 DXF 的 <code>*-info.txt</code> 包含 <code>钢球直径</code> 时自动叠加显示。</li>
+</ul>
+</li>
+<li><strong>左上角接触角摘要框（v3.24.1 新增）</strong>：<ul>
+<li>实时输出 <strong><code>钢球直径</code></strong>、<code>标准接触角</code>（本例：<code>左 43.696° 右 41.885°</code>）、<code>标准钢球中心径</code>（<code>51.8075</code>）、<code>模拟接触角</code>（<code>左 52.358° 右 52.120°</code>）与 <code>模拟钢球中心径</code>（<code>51.5621</code>）；若接触点落在截形边界，会额外标注 <strong><code>(端点)</code></strong>。</li>
 </ul>
 </li>
 <li><strong>审查要点</strong>：<ul>
@@ -827,7 +832,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"4.1 六大计算结果视图","level":"1.5.1","depth":2,"next":{"title":"4.2 输出文件与代码结构","level":"1.5.2","depth":2,"path":"4_plots_and_outputs/output_files.md","ref":"4_plots_and_outputs/output_files.md","articles":[]},"previous":{"title":"4. 画布视图与输出文件","level":"1.5","depth":1,"path":"4_plots_and_outputs/README.md","ref":"4_plots_and_outputs/README.md","articles":[{"title":"4.1 六大计算结果视图","level":"1.5.1","depth":2,"path":"4_plots_and_outputs/canvas_views.md","ref":"4_plots_and_outputs/canvas_views.md","articles":[]},{"title":"4.2 输出文件与代码结构","level":"1.5.2","depth":2,"path":"4_plots_and_outputs/output_files.md","ref":"4_plots_and_outputs/output_files.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"4_plots_and_outputs/canvas_views.md","mtime":"2026-11-18T05:27:31.020Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-11-18T05:27:38.191Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"4.1 六大计算结果视图","level":"1.5.1","depth":2,"next":{"title":"4.2 输出文件与代码结构","level":"1.5.2","depth":2,"path":"4_plots_and_outputs/output_files.md","ref":"4_plots_and_outputs/output_files.md","articles":[]},"previous":{"title":"4. 画布视图与输出文件","level":"1.5","depth":1,"path":"4_plots_and_outputs/README.md","ref":"4_plots_and_outputs/README.md","articles":[{"title":"4.1 六大计算结果视图","level":"1.5.1","depth":2,"path":"4_plots_and_outputs/canvas_views.md","ref":"4_plots_and_outputs/canvas_views.md","articles":[]},{"title":"4.2 输出文件与代码结构","level":"1.5.2","depth":2,"path":"4_plots_and_outputs/output_files.md","ref":"4_plots_and_outputs/output_files.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"4_plots_and_outputs/canvas_views.md","mtime":"2026-12-21T06:48:58.106Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-21T06:49:07.202Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

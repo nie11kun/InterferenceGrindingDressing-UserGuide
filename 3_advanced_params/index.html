@@ -712,17 +712,16 @@
 <p><img src="../images/ui_tab2_subtab1_init_config.png" alt="高级参数 - 初始化配置面板实机截图"></img></p>
 <ul>
 <li><strong>滚轮与齿根</strong>：左右 <code>滚轮圆弧半径</code> 独立偏置、<code>齿根倒圆半径</code> 安全下限钳制；</li>
-<li><strong>点云采样</strong>：<code>最终曲线点密度</code> 与 <code>螺旋面生成角度</code>；</li>
-<li><strong>修整延长与侧边修正</strong>：<code>齿高延长高度</code>、<code>侧边修正</code>（<code>保持现状</code> / <code>均衡过切和残留</code> / <code>绝对禁止过切</code>）、<code>水平延长</code>（<code>砂轮宽度</code> / <code>延长线角度</code>）；</li>
-<li><strong>圆弧拟合</strong>：<code>拟合圆弧</code>、<code>G3 ⇆ G2</code> 与 <code>拟合误差</code>（单位 <code>0.1 μm</code>，单段扫角 ≤ 150°）；</li>
-<li><strong>工艺开关</strong>：<code>输入方式</code>、<code>外螺纹模式</code>、<code>轮廓x0法向匹配齿型x0</code>、<code>法向作为砂轮廓形</code>、<code>Siemens程序加密</code>。</li>
+<li><strong>修整延长与侧边修正</strong>：<code>齿高延长高度</code>、<code>侧边修正</code>（<code>保持现状</code> / <code>均衡过切和残留</code> / <code>绝对禁止过切</code>）、<code>水平延长</code>（<code>砂轮宽度</code> / <code>延长线角度</code>，仅 <code>模式-7</code>/<code>9</code>/<code>10</code>/<code>98</code>/<code>99</code>/<code>100</code> 解锁）；</li>
+<li><strong>圆弧拟合</strong>：<code>拟合圆弧</code>、<code>G3 ⇆ G2</code>（标准模式后台自动预设 <code>最终曲线点密度 = 600</code>、<code>螺旋面生成角度 = 90°</code>、<code>拟合误差 = 1.0</code> 即 <code>0.1 μm</code>、单段扫角 ≤ 150°）；</li>
+<li><strong>工艺开关</strong>：<code>法向作为砂轮廓形</code>、<code>轮廓x0法向匹配齿型x0</code>、<code>输入方式</code>、<code>外螺纹模式</code>（<code>Siemens程序加密</code> 在标准模式下默认折叠隐藏）。</li>
 </ul>
 <hr></hr>
 <h2 id="二、程序信息">二、<code>程序信息</code></h2>
 <p><img src="../images/ui_tab2_subtab2_program_data.png" alt="高级参数 - 程序信息面板实机截图"></img></p>
 <ul>
 <li><strong>程序头部</strong>：<code>程序头信息</code> 多行工艺备注、<code>程序头加载齿形信息</code> 参数归档；</li>
-<li><strong>14 种 <code>程序模式</code></strong>：覆盖 Siemens（<code>.SPF</code>/<code>.CPF</code>）、Fanuc（<code>O2010</code>）、Syntec（<code>O2010.txt</code>）与纯 DXF（<code>模式-10</code>、<code>模式-99</code>）；</li>
+<li><strong>14 种 <code>程序模式</code></strong>：覆盖 Siemens（<code>.SPF</code>/<code>.CPF</code>）、Fanuc（<code>O2010</code>）、Syntec（<code>O2010.txt</code>）与单直径纯 DXF（<code>模式-10</code>、<code>模式-99</code>），自动折叠无用行并动态同步标签；</li>
 <li><strong>坐标映射</strong>：<code>修整轴名称</code>（<code>水平:</code> / <code>进刀:</code>）、<code>进刀方向</code>（<code>负向</code> / <code>正向</code>）及机床直径变量配置。</li>
 </ul>
 <hr></hr>
@@ -730,7 +729,7 @@
 <ul>
 <li><strong><a href="init_config.html">3.1 初始化配置</a></strong>：滚轮补偿、点云精度、侧边修正、延长段与双切圆弧拟合；</li>
 <li><strong><a href="special_modes.html">3.2 特殊工艺开关</a></strong>：内旋风铣、非对称转子基准锁定、法向直出与加密导出；</li>
-<li><strong><a href="program_modes.html">3.3 程序模式与修整轴</a></strong>：14 种数控模板（含 <code>模式-10</code>）参数对照与轴极性规则。</li>
+<li><strong><a href="program_modes.html">3.3 程序模式与修整轴</a></strong>：14 种数控模板（含 <code>mode_common</code> 动态折叠与单直径纯 DXF 模式）参数对照与轴极性规则。</li>
 </ul>
 
                                 
@@ -775,7 +774,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"3. 高级参数","level":"1.4","depth":1,"next":{"title":"3.1 初始化配置","level":"1.4.1","depth":2,"path":"3_advanced_params/init_config.md","ref":"3_advanced_params/init_config.md","articles":[]},"previous":{"title":"2.3 砂轮范围与安装角","level":"1.3.3","depth":2,"path":"2_basic_params/grinding_params.md","ref":"2_basic_params/grinding_params.md","articles":[]},"articles":[{"title":"3.1 初始化配置","level":"1.4.1","depth":2,"path":"3_advanced_params/init_config.md","ref":"3_advanced_params/init_config.md","articles":[]},{"title":"3.2 特殊工艺开关","level":"1.4.2","depth":2,"path":"3_advanced_params/special_modes.md","ref":"3_advanced_params/special_modes.md","articles":[]},{"title":"3.3 程序模式与修整轴","level":"1.4.3","depth":2,"path":"3_advanced_params/program_modes.md","ref":"3_advanced_params/program_modes.md","articles":[]}],"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"3_advanced_params/README.md","mtime":"2026-11-18T05:27:31.020Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-11-18T05:27:38.191Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"3. 高级参数","level":"1.4","depth":1,"next":{"title":"3.1 初始化配置","level":"1.4.1","depth":2,"path":"3_advanced_params/init_config.md","ref":"3_advanced_params/init_config.md","articles":[]},"previous":{"title":"2.3 砂轮范围与安装角","level":"1.3.3","depth":2,"path":"2_basic_params/grinding_params.md","ref":"2_basic_params/grinding_params.md","articles":[]},"articles":[{"title":"3.1 初始化配置","level":"1.4.1","depth":2,"path":"3_advanced_params/init_config.md","ref":"3_advanced_params/init_config.md","articles":[]},{"title":"3.2 特殊工艺开关","level":"1.4.2","depth":2,"path":"3_advanced_params/special_modes.md","ref":"3_advanced_params/special_modes.md","articles":[]},{"title":"3.3 程序模式与修整轴","level":"1.4.3","depth":2,"path":"3_advanced_params/program_modes.md","ref":"3_advanced_params/program_modes.md","articles":[]}],"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"3_advanced_params/README.md","mtime":"2026-12-21T06:48:58.105Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-21T06:49:07.202Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

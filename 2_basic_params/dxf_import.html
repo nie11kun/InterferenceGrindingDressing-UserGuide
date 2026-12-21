@@ -709,7 +709,7 @@
 <p>在配置完成工件螺旋参数后，导入目标齿槽 DXF 文件，并准确选择截面定义类型（<code>法向</code> / <code>轴向</code> / <code>端面(左)</code>）。</p>
 <hr></hr>
 <h2 id="dxf-坐标系与伴随文件">DXF 坐标系与伴随文件</h2>
-<p>点击 <strong><code>DXF 齿型文件</code></strong> 右侧 <strong><code>选择文件</code></strong> 导入 <code>.dxf</code>（支持 <code>LINE</code>、<code>ARC</code>、<code>SPLINE</code>、<code>LWPOLYLINE</code>），右侧画布 <code>加载图形</code> 视图会立即绘制原始轮廓。</p>
+<p>点击 <strong><code>DXF 齿型文件</code></strong> 右侧 <strong><code>选择文件</code></strong> 导入 <code>.dxf</code>（支持 <code>LINE</code>、<code>ARC</code>、<code>SPLINE</code>、<code>LWPOLYLINE</code>），右侧画布 <code>加载图形</code> 视图会立即绘制原始轮廓。导入引擎自动保留开放线段/圆弧端点并执行保序空间去重（阈值 <code>≤ 1e-7 mm</code>）。</p>
 <h3 id="局部坐标系规范">局部坐标系规范</h3>
 <ul>
 <li><strong>X 轴（水平）</strong>：沿齿槽宽度方向，推荐以齿槽中心对称线为 <code>X = 0</code>；</li>
@@ -724,6 +724,7 @@
 <p>使用 <strong><code>绘图工具</code></strong> 生成 <code>xxx.dxf</code> 时，同目录下会自动创建元数据文件 <strong><code>xxx-info.txt</code></strong>：</p>
 <ul>
 <li><strong>自动回填基本参数</strong>：通过 <code>选择文件</code> 加载 <code>xxx.dxf</code> 时，自动读取 <code>工件中径</code> 与 <code>导程</code> 写入 <code>基本参数</code> 并重算螺旋升角；</li>
+<li><strong>自动叠加钢球与接触角</strong>：若 <code>xxx-info.txt</code> 中包含 <strong><code>钢球直径</code></strong>（<code>Ball Diameter</code>，&gt; 0），软件在 <strong><code>模拟计算</code></strong> 视图及 <code>plot_sumulator_normal_*.html</code> 中自动绘制钢球半圆轮廓、接触线、实际左/右接触角及 <code>标准/模拟钢球中心径</code>；</li>
 <li><strong>写入 G 代码注释</strong>：当 <code>高级参数 -&gt; 程序信息 -&gt; 程序头加载齿形信息</code> 设为 <code>是</code> 时，自动将详细参数写入宏程序头部注释以便机台核对。</li>
 </ul>
 <hr></hr>
@@ -814,7 +815,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"2.2 DXF 导入与截面类型","level":"1.3.2","depth":2,"next":{"title":"2.3 砂轮范围与安装角","level":"1.3.3","depth":2,"path":"2_basic_params/grinding_params.md","ref":"2_basic_params/grinding_params.md","articles":[]},"previous":{"title":"2.1 工件与螺旋参数","level":"1.3.1","depth":2,"path":"2_basic_params/workpiece_params.md","ref":"2_basic_params/workpiece_params.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"2_basic_params/dxf_import.md","mtime":"2026-11-18T05:27:31.020Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-11-18T05:27:38.191Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"2.2 DXF 导入与截面类型","level":"1.3.2","depth":2,"next":{"title":"2.3 砂轮范围与安装角","level":"1.3.3","depth":2,"path":"2_basic_params/grinding_params.md","ref":"2_basic_params/grinding_params.md","articles":[]},"previous":{"title":"2.1 工件与螺旋参数","level":"1.3.1","depth":2,"path":"2_basic_params/workpiece_params.md","ref":"2_basic_params/workpiece_params.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"2_basic_params/dxf_import.md","mtime":"2026-12-21T06:48:58.105Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-21T06:49:07.202Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

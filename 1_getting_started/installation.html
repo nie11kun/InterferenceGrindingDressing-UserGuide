@@ -706,10 +706,10 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="11-安装与授权激活">1.1 安装与授权激活</h1>
-<p>本节介绍 <strong>干涉磨削砂轮修整软件（IGD v3.23.0）</strong> 的运行环境、配置文件目录、后台进程池加速特性及 4 种授权激活方式。</p>
+<p>本节介绍 <strong>干涉磨削砂轮修整软件（IGD v3.24.1）</strong> 的运行环境、配置文件目录、后台进程池加速特性及 4 种授权激活方式。</p>
 <hr></hr>
 <h2 id="系统环境要求">系统环境要求</h2>
-<p>为确保高密度螺旋面点云（<code>最终曲线点密度</code> ≥ 600）与多直径并行包络求解流畅运行，建议配置如下：</p>
+<p>为确保高密度螺旋面点云（标准模式下自动预设 <code>600</code>）与多直径并行包络求解流畅运行，建议配置如下：</p>
 <table>
 <thead>
 <tr>
@@ -747,7 +747,7 @@
 </tbody>
 </table>
 <ul>
-<li><strong>Windows 专属加密组件</strong>：<code>高级参数 -&gt; 初始化配置</code> 中的 <strong><code>Siemens程序加密</code></strong> 依赖 Windows 专用外部编译组件，仅在 Windows 系统下生效。</li>
+<li><strong>Windows 专属加密组件</strong>：<code>高级参数 -&gt; 初始化配置</code> 中的 <strong><code>Siemens程序加密</code></strong> 依赖 Windows 专用外部编译组件，在标准程序模式下默认隐藏（设为未勾选），仅在开放该项的自定义配置且处于 Windows 系统下生效。</li>
 <li><strong>macOS 触控板支持</strong>：macOS 版支持原生双指捏合缩放与双指滚动缩放交互画布。</li>
 </ul>
 <hr></hr>
@@ -796,10 +796,10 @@
 </ul>
 <hr></hr>
 <h2 id="定制版模块权限">定制版模块权限</h2>
-<p>IGD 根据当前加密狗或 <code>.lic</code> 许可中的 UI 策略动态适配功能可见性：</p>
+<p>IGD 基于五级配置优先级（<code>界面默认值 &lt; ui_config &lt; mode_common &lt; mode_X &lt; 平台约束</code>），根据当前加密狗或 <code>.lic</code> 许可动态适配界面可见性：</p>
 <ul>
 <li><strong>标准全功能版</strong>：开放 4 大主标签页、全部 14 种数控 <code>程序模式</code> 及全部工具箱模块；</li>
-<li><strong>专机定制版</strong>：仅显示对应机床适用的 <code>程序模式</code> 与必需参数栏，防止现场操作工误触无关变量；如需增开模块请联系技术支持更新授权。</li>
+<li><strong>动态折叠与专机定制版</strong>：系统会自动隐藏并折叠当前授权或程序模式无需手改的参数行（后台保留预设值），在单直径模式自动重命名标签并同步 <code>min/max</code> 数值；如需增开模块请联系技术支持更新授权。</li>
 </ul>
 
                                 
@@ -844,7 +844,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"1.1 安装与授权激活","level":"1.2.1","depth":2,"next":{"title":"1.2 界面布局与交互","level":"1.2.2","depth":2,"path":"1_getting_started/ui_overview.md","ref":"1_getting_started/ui_overview.md","articles":[]},"previous":{"title":"1. 快速入门","level":"1.2","depth":1,"path":"1_getting_started/README.md","ref":"1_getting_started/README.md","articles":[{"title":"1.1 安装与授权激活","level":"1.2.1","depth":2,"path":"1_getting_started/installation.md","ref":"1_getting_started/installation.md","articles":[]},{"title":"1.2 界面布局与交互","level":"1.2.2","depth":2,"path":"1_getting_started/ui_overview.md","ref":"1_getting_started/ui_overview.md","articles":[]},{"title":"1.3 三分钟快速上手","level":"1.2.3","depth":2,"path":"1_getting_started/quickstart.md","ref":"1_getting_started/quickstart.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"1_getting_started/installation.md","mtime":"2026-11-18T05:27:31.020Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-11-18T05:27:38.191Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"1.1 安装与授权激活","level":"1.2.1","depth":2,"next":{"title":"1.2 界面布局与交互","level":"1.2.2","depth":2,"path":"1_getting_started/ui_overview.md","ref":"1_getting_started/ui_overview.md","articles":[]},"previous":{"title":"1. 快速入门","level":"1.2","depth":1,"path":"1_getting_started/README.md","ref":"1_getting_started/README.md","articles":[{"title":"1.1 安装与授权激活","level":"1.2.1","depth":2,"path":"1_getting_started/installation.md","ref":"1_getting_started/installation.md","articles":[]},{"title":"1.2 界面布局与交互","level":"1.2.2","depth":2,"path":"1_getting_started/ui_overview.md","ref":"1_getting_started/ui_overview.md","articles":[]},{"title":"1.3 三分钟快速上手","level":"1.2.3","depth":2,"path":"1_getting_started/quickstart.md","ref":"1_getting_started/quickstart.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"1_getting_started/installation.md","mtime":"2026-12-21T06:48:58.105Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-21T06:49:07.202Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>
