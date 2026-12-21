@@ -8,10 +8,10 @@ IGD 在各模块下输出结构化工程文件，涵盖**数控宏程序**、**D
 
 | 触发模块 | 生成文件 | 文件用途与核心内容 |
 | :--- | :--- | :--- |
-| **`基本参数` / `高级参数`**<br>点击 **`生成代码`** | `*.SPF` / `*.CPF`<br>`O2010` / `O2010.txt`<br>`CV_<中径>-<导程>-<角>/` | • **多直径宏程序**：含头部注释、直径分支跳转（`STEP_0`, `STEP_1`...）与 `G1`/`G2`/`G3` 指令<br>• **子目录伴随 DXF**：`dxf_normal.dxf`、`dxf_compare_two_dia_errors.dxf`、`dxf_dress_wheel_curve_*.dxf`、`dxf_dress_contour_curve_*.dxf`、`dxf_dress_contour_curve_fit_arcs_*.dxf`、`dxf_sumulator_normal_*.dxf`（含侧边修正、过切与残留统计） |
-| **`模式-10` / `模式-99`**<br>点击 **`生成代码`** | 单直径 `CV_*/` 内全套 `.dxf` | • **纯 DXF 模式（不生成 G 代码）**：仅计算单一砂轮尺寸<br>• `模式-99` 保留平滑圆弧拟合 DXF；`模式-10` 为关闭拟合/加密/头信息加载的极简纯 DXF 输出 |
+| **`基本参数` / `高级参数`**<br>点击 **`生成代码`** | `*.SPF` / `*.CPF`<br>`O2010` / `O2010.txt`<br>`CV_<中径>-<导程>-<角>/` | • **多直径宏程序**：含头部注释、直径分支跳转（`STEP_0`, `STEP_1`...）与 `G1`/`G2`/`G3` 指令<br>• **子目录伴随 DXF/HTML**：`dxf_normal.dxf`、`dxf_compare_two_dia_errors.dxf`、`dxf_dress_wheel_curve_*.dxf`、`dxf_dress_contour_curve_*.dxf`、`dxf_dress_contour_curve_fit_arcs_*.dxf`、`dxf_sumulator_normal_*.dxf`（含侧边修正、过切与残留统计）；`*-info.txt` 含 `钢球直径` 时，`plot_sumulator_normal_*.html` 同步叠加钢球与实际接触角 |
+| **`模式-10` / `模式-99`**<br>点击 **`生成代码`** | 单直径 `CV_*/` 内全套 `.dxf` | • **单直径纯 DXF 模式（不生成 G 代码）**：自动隐藏最小直径/距离与 `砂轮直径间隔` 并重命名保留项（自动同步 `min=max`），解锁 `水平延长`<br>• 均支持 `拟合圆弧` 并导出平滑圆弧拟合 DXF 供检图或 CAM 使用 |
 | **`绘图工具`**<br>点击 **`生成齿形文件`** | `<文件名>.dxf`<br>`<文件名>-info.txt` | • 标准齿形 DXF（严格保证 `Y = 0` 对齐 `工件中径`）<br>• `*-info.txt` 记录全套参数供 `基本参数` 导入时自动回填 |
-| **`工具箱 -> 滚道曲线计算`**<br>点击 **`生成工件截面曲线`** | `<文件名>.dxf`<br>`<文件名>_original.dxf`<br>`<文件名>_compare_errors.dxf`<br>`<文件名>_compare_errors.html`<br>`<文件名>_compare_overlay.html` | • 含误差反算的实际工件截面与理论截面<br>• 叠加误差分布 DXF 与交互式 HTML 检验报告 |
+| **`工具箱 -> 滚道曲线计算`**<br>点击 **`生成工件截面曲线`** | `<文件名>.dxf`<br>`<文件名>_original.dxf`<br>`<文件名>_compare_errors.dxf`<br>`<文件名>_compare_errors.html`<br>`<文件名>_compare_overlay.html` | • 含误差反算的实际工件截面与理论截面<br>• 叠加误差分布 DXF 与交互式 HTML 检验报告（`钢球直径 > 0` 时，`_compare_overlay.html` 自动叠加钢球、接触线、实际接触角与钢球中心径） |
 | **`工具箱 -> DXF 处理`** | `*.dxf` / `*.html` / `*.txt` | • 对比、等长离散（`*-discretization.dxf`）、圆弧拟合（`*_arcs.dxf`/`.html`/`.txt`/`*_program.txt`）、等距（`*_equidistant.dxf`）、变换（`*_transform.dxf`/`.html`） |
 | **`工具箱 -> 曲线转换`**<br>点击 **`生成曲线转换文件`** | `<文件名>.dxf`<br>`<文件名>.html` | • `法向` / `轴向` / `端面(左)` 空间互转后的 DXF 与双线对照 HTML |
 | **`工具箱 -> 曲线误差对比`**<br>点击 **`生成误差对比数据`** | `<文件名>-differences.dxf`<br>`<文件名>-differences.html`<br>`<文件名>-curve-compare.html` | • DXF 内嵌误差曲线及左下角统计文本（最大/最小/均值/RMS/成功率）<br>• 差值曲线与双线叠加对比交互 HTML |

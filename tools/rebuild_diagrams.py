@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Rebuild the 8 schematic/diagram PNGs with fixed layout, updated v3.23.0 units/logic,
+Rebuild the schematic/diagram PNGs with fixed layout, updated v3.24.1 units/logic,
 and zero overlapping text or clipped boxes.
 """
 import os
@@ -292,7 +292,64 @@ def rebuild_all():
     plt.tight_layout(w_pad=2.4)
     save_fig(fig, "tool_4_5_conversion_and_error_compare.png")
 
-    # 8. cases_5_industrial_roadmap.png
+    # 8. tool_2_rollpath_error_sim.png (滚道曲线计算：钢球实际接触角 + 公差敏感度误差曲线)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.6, 4.2), facecolor="white")
+    t = np.linspace(-3.0, 3.0, 200)
+    # 哥特式双圆弧示意沟槽（向 +Y 凸起，符合 calc_contact 约定）
+    r_ball = 1.65
+    r_arc = r_ball * 1.08
+    ang_deg = 45.0
+    dx_c = (r_arc - r_ball) * math.sin(math.radians(ang_deg))
+    dy_c = (r_arc - r_ball) * math.cos(math.radians(ang_deg))
+    th_r = np.linspace(-math.pi * 0.50, -math.pi * 0.14, 100)
+    th_l = np.linspace(-math.pi * 0.86, -math.pi * 0.50, 100)
+    xr = dx_c + r_arc * np.cos(th_r)
+    yr = -(dy_c + r_arc * np.sin(th_r))
+    xl = -dx_c + r_arc * np.cos(th_l)
+    yl = -(dy_c + r_arc * np.sin(th_l))
+    x_nom = np.concatenate([xl, xr])
+    y_nom = np.concatenate([yl, yr])
+    # 误差后曲线略微偏移
+    x_sim = x_nom + 0.06
+    y_sim = y_nom - 0.04
+
+    for ax in (ax1, ax2):
+        ax.set_facecolor("#fbfcfe")
+        ax.grid(True, ls="--", alpha=0.35)
+
+    ax1.set_aspect("equal")
+    ax1.set_title("【滚道曲线计算】：钢球落座与实际接触角叠加分析", fontsize=9.3, fontweight="bold", color=C_DARK)
+    ax1.plot(x_nom, y_nom, color=C_BLUE, lw=2.2, label="理论标准法向截形")
+    ax1.plot(x_sim, y_sim, color=C_ORANGE, lw=2.0, ls="--", label="误差后法向截形")
+    # 半个钢球轮廓（伸入沟槽侧）
+    tb = np.linspace(0, math.pi, 120)
+    ax1.plot(r_ball * np.cos(tb), r_ball * np.sin(tb), color=C_BLUE, ls=":", lw=1.6, label="理论钢球 ØDw")
+    # 左右接触线与标注
+    for sgn, txt, ha_a, xoff in [(-1, "左 45.0°", "right", -0.10), (1, "右 45.0°", "left", 0.10)]:
+        px = sgn * r_ball * math.sin(math.radians(ang_deg))
+        py = r_ball * math.cos(math.radians(ang_deg))
+        ax1.plot([0, px], [0, py], color=C_BLUE, ls="--", lw=1.4, marker="o", ms=4)
+        ax1.text(0.50 * px + xoff, 0.50 * py + 0.08, txt, color=C_BLUE, fontsize=7.6, fontweight="bold", ha=ha_a)
+    ax1.text(0.03, 0.96, "钢球直径 > 0 时自动计算：\n• 左/右实际接触角 (°)\n• 钢球中心径 (mm)\n• 设 0 则跳过计算",
+             transform=ax1.transAxes, ha="left", va="top", fontsize=7.3, color=C_DARK,
+             bbox=dict(boxstyle="round,pad=0.28", fc="#eff6ff", ec=C_BLUE, lw=0.8))
+    ax1.set_xlim(-2.6, 2.6)
+    ax1.set_ylim(-0.35, 2.45)
+    ax1.legend(loc="lower right", fontsize=7.2)
+
+    y_err = 0.035 * np.sin(0.7 * t) + 0.018
+    ax2.set_title("点击【误差曲线】按钮：实时查看公差敏感度分布", fontsize=9.3, fontweight="bold", color=C_DARK)
+    ax2.plot(t, y_err, color=C_PURPLE, lw=2.2, label="滚道轴向/法向误差漂移曲线")
+    ax2.axhline(0, color=C_SLATE, ls="--", lw=1.0)
+    ax2.text(0.03, 0.96, "支持一键评估：\n• 工件大径/小径偏差  • 工件中径偏差\n• 砂轮直径磨损偏差  • 砂轮杆左右偏移误差",
+             transform=ax2.transAxes, color=C_DARK, fontsize=7.6, ha="left", va="top",
+             bbox=dict(boxstyle="round,pad=0.28", fc="#f3e8ff", ec=C_PURPLE, lw=0.8))
+    ax2.set_ylim(-0.025, 0.068)
+    ax2.legend(loc="lower right", fontsize=7.8)
+    plt.tight_layout(w_pad=2.4)
+    save_fig(fig, "tool_2_rollpath_error_sim.png")
+
+    # 9. cases_5_industrial_roadmap.png
     fig, ax = plt.subplots(figsize=(13.8, 4.8), facecolor="white")
     ax.set_xlim(0, 138)
     ax.set_ylim(0, 48)
@@ -305,7 +362,7 @@ def rebuild_all():
         ("案例二：行星滚柱丝杠", "PRS-2065-3S\n(3头 45° 三角内螺纹)",
          "• 3头法向缩减 · 砂轮杆偏移\n• 3D 最大偏移防撞校核 (78mm)\n• 滚道曲线计算敏感度仿真", "#dcfce7", C_GREEN),
         ("案例三：螺杆压缩机转子", "SRM-300F / SRM-301M\n(大导程非对称端面)",
-         "• 47.97° 升角 · 端面(左)+镜像\n• 轮廓x0法向匹配齿型x0 = 是\n• 拟合误差 = 5 (0.5 μm) · 模式-1", "#fef3c7", C_ORANGE),
+         "• 47.97° 升角 · 端面(左)+镜像\n• 轮廓x0法向匹配齿型x0 = 是\n• 模式-1 / 模式-100（支持水平延长）", "#fef3c7", C_ORANGE),
         ("案例四：ZC1 圆弧蜗杆", "ZC1-9808\n(d=98.1, mx=8.5, Z=8)",
          "• 圆环面包络 ZC1 (D0=500)\n• Siemens 模式-4 (R9) 修整\n• 曲线转换 -> 成形车刀 (_3D)", "#f3e8ff", C_PURPLE),
         ("案例五：渐开线花键 DXF", "SPL-60T\n(mn=3.25, Z=60, 3.39°)",
@@ -320,7 +377,7 @@ def rebuild_all():
         ax.text(x0 + 1.3, 27.0, cd, color=C_DARK, fontsize=7.4, va="top", linespacing=1.6)
 
     save_fig(fig, "cases_5_industrial_roadmap.png")
-    print("=== ALL 8 DIAGRAMS REBUILT SUCCESSFULLY ===")
+    print("=== ALL 9 DIAGRAMS REBUILT SUCCESSFULLY ===")
 
 
 if __name__ == "__main__":

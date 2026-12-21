@@ -37,6 +37,7 @@ html, body {
     max-width: 880px;
     margin: 0 auto;
     padding: 20px;
+    overflow-x: visible !important;
 }
 
 /* 段落字体设置 */
@@ -120,9 +121,11 @@ body {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
-/* 表格优化 */
+/* 表格优化：防右侧裁剪 */
 .markdown-section table {
     width: 100%;
+    max-width: 100%;
+    table-layout: auto;
     border-collapse: collapse;
     margin: 1.2em 0;
     font-size: 15px;
@@ -131,18 +134,32 @@ body {
 .markdown-section table th {
     background-color: #f3f6fa;
     font-weight: 600;
-    white-space: nowrap;
 }
 
 .markdown-section table th,
 .markdown-section table td {
+    min-width: 0;
     vertical-align: top;
     line-height: 1.65;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.markdown-section table th code,
+.markdown-section table td code {
+    white-space: normal;
+    word-break: break-all;
+    overflow-wrap: anywhere;
+}
+
+.markdown-section table code:before,
+.markdown-section table code:after {
+    content: none;
 }
 
 .markdown-section table th:first-child,
 .markdown-section table td:first-child {
-    min-width: 135px;
+    min-width: 96px;
 }
 
 /* 引用块优化 */

@@ -88,7 +88,7 @@ def build_covers():
 
         ax.add_patch(Rectangle((0, 136), 100, 4, facecolor="#38bdf8", edgecolor="none"))
         ax.add_patch(Rectangle((6, 118), 32, 4.2, facecolor="#0284c7", edgecolor="none", alpha=0.9))
-        ax.text(22, 120.1, "XINCORE STUDIO · V3.23.0", color="white", fontsize=8.5, fontweight="bold", ha="center", va="center")
+        ax.text(22, 120.1, "XINCORE STUDIO · V3.24.1", color="white", fontsize=8.5, fontweight="bold", ha="center", va="center")
 
         ax.text(6, 108, "Interference Grinding\n& Dressing", color="white", fontsize=23, fontweight="bold", va="top", linespacing=1.2)
         ax.text(6, 89, "数控精密砂轮修整计算套件 · 官方用户手册", color="#7dd3fc", fontsize=12.5, fontweight="bold")
@@ -135,6 +135,10 @@ def build_covers():
         ax.text(50, 3.2, "© XinCore Studio · Precision Kinematics & Multi-Axis Grinding Simulation Lab",
                 color="#64748b", fontsize=7.5, ha="center")
         save_fig(fig, fname, dpi=dpi, pad=0.0)
+        import shutil
+        root_dst = os.path.abspath(os.path.join(OUT_DIR, "..", fname))
+        shutil.copy2(os.path.join(OUT_DIR, fname), root_dst)
+        print(f"[OK] copied {fname} -> repo root")
 
 
 # ==============================================================================
@@ -152,7 +156,7 @@ def build_ui_diagrams():
                                 facecolor="#f8fafc", edgecolor="#64748b", lw=1.6))
     # 顶部标题栏 + 菜单栏
     ax.add_patch(Rectangle((1, 66.5), 118, 4.5, facecolor="#1e293b", edgecolor="none"))
-    ax.text(4, 68.7, "InterferenceGrindingDressing v3.23.0", color="white", fontsize=10, fontweight="bold", va="center")
+    ax.text(4, 68.7, "InterferenceGrindingDressing v3.24.1", color="white", fontsize=10, fontweight="bold", va="center")
     ax.add_patch(Rectangle((1, 63.0), 118, 3.5, facecolor="#e2e8f0", edgecolor="#cbd5e1", lw=0.8))
     ax.text(4, 64.7, "设置(Settings)    工具(Tools) > 零件库(Parts Library)    关于(About)", color=C_DARK, fontsize=9, fontweight="bold", va="center")
 

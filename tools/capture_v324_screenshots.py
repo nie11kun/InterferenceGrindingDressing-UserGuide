@@ -1,16 +1,19 @@
 # -*- coding: utf-8 -*-
 """
-Capture authentic InterferenceGrindingDressing v3.23.0 UI screenshots
-using clean desensitized D:\\IGD_Workspace data.
+Capture authentic InterferenceGrindingDressing v3.24.1 UI screenshots
+using a temporary clean desensitized D:\\IGD_Workspace directory.
 
 Usage:
-  .venv\\Scripts\\python.exe tools\\capture_v323_screenshots.py --login
-  .venv\\Scripts\\python.exe tools\\capture_v323_screenshots.py --main
+  ..\\InterferenceGrindingDressing\\.venv\\Scripts\\python.exe tools\\capture_v324_screenshots.py --prep
+  ..\\InterferenceGrindingDressing\\.venv\\Scripts\\python.exe tools\\capture_v324_screenshots.py --login
+  ..\\InterferenceGrindingDressing\\.venv\\Scripts\\python.exe tools\\capture_v324_screenshots.py --main
+  ..\\InterferenceGrindingDressing\\.venv\\Scripts\\python.exe tools\\capture_v324_screenshots.py --cleanup
 """
 import argparse
 import ctypes
 from ctypes import wintypes
 import json
+import math
 import os
 import shutil
 import sys
@@ -26,7 +29,6 @@ if not os.path.isdir(IGD_DIR):
 IMAGES_DIR = os.path.join(GUIDE_DIR, "images")
 WS = r"D:\IGD_Workspace"
 CV_DIR = os.path.join(WS, "CV_51_80-50_00-3_50")
-PARTS_DEMO = os.path.join(WS, "PartsLibrary_Demo")
 USER_IGD_DIR = os.path.expanduser("~/.igd")
 
 
@@ -88,13 +90,168 @@ def restore_user_configs(backups):
     print("[Restored] User ~/.igd config JSONs restored.", flush=True)
 
 
+def run_prep():
+    """Generate clean desensitized BNS-5250-2S DXF, CV_51_80-50_00-3_50, and rollpath DXFs."""
+    os.chdir(IGD_DIR)
+    sys.path.insert(0, IGD_DIR)
+    os.makedirs(WS, exist_ok=True)
+    if os.path.exists(CV_DIR):
+        shutil.rmtree(CV_DIR)
+    os.makedirs(CV_DIR, exist_ok=True)
+
+    with open(os.path.join(IGD_DIR, "resources", "languagesDev.json"), "r", encoding="utf-8") as f:
+        langs = json.load(f)
+    zh = langs["zh"]
+    version = langs["version"]
+    print(f"[Prep] IGD version = v{version}", flush=True)
+
+    from library.draw_shape import create_double_arc_dxf, save_config_to_txt
+    from library.calc import (
+        add_text_to_dxf,
+        calc_gan_distance_from_wheel_diameter,
+        create_dxf,
+        wheel_curve_to_normal_curve,
+    )
+    from library.main_cycle import main_cycle
+
+    arc_calc_coe = 1.06
+    ball_dia = 7.938
+    ball_angle = 45.0
+    arc_rad = (ball_dia / 2.0) * arc_calc_coe
+    off_h = (arc_rad - ball_dia / 2.0) * math.sin(math.radians(ball_angle))
+    off_v = (arc_rad - ball_dia / 2.0) * math.cos(math.radians(ball_angle))
+
+    dxf_path = os.path.join(WS, "BNS-5250-2S.dxf")
+    info_path = os.path.join(WS, "BNS-5250-2S-info.txt")
+
+    arc_cfg = {
+        "arc_work_type": zh["internal_thread"],
+        "arc_calc_coe": arc_calc_coe,
+        "ball_dia": ball_dia,
+        "ball_angle": ball_angle,
+        "arc_rad_right": round(arc_rad, 4),
+        "arc_rad_right_fix": 0.0,
+        "offset_hori_right": round(off_h, 4),
+        "offset_hori_right_fix": 0.0,
+        "offset_ver_right": round(off_v, 4),
+        "offset_ver_right_fix": 0.0,
+        "arc_rad_left": round(arc_rad, 4),
+        "arc_rad_left_fix": 0.02,
+        "offset_hori_left": round(off_h, 4),
+        "offset_hori_left_fix": 0.0,
+        "offset_ver_left": round(off_v, 4),
+        "offset_ver_left_fix": 0.02,
+        "arc_mid_diameter": 51.8,
+        "arc_major_minor_diameter": 54.0,
+        "arc_work_pitch": 25.0,
+        "arc_work_head_number": 2,
+        "work_lead": 50.0,
+        "arc_save_shape_path": dxf_path,
+    }
+
+    ver_diff = create_double_arc_dxf(
+        arc_cfg["arc_rad_right"] + arc_cfg["arc_rad_right_fix"],
+        arc_cfg["arc_rad_left"] + arc_cfg["arc_rad_left_fix"],
+        arc_cfg["offset_hori_right"] + arc_cfg["offset_hori_right_fix"],
+        -arc_cfg["offset_ver_right"] - arc_cfg["offset_ver_right_fix"],
+        -arc_cfg["offset_hori_left"] - arc_cfg["offset_hori_left_fix"],
+        -arc_cfg["offset_ver_left"] - arc_cfg["offset_ver_left_fix"],
+        dxf_path,
+        abs((arc_cfg["arc_mid_diameter"] - arc_cfg["arc_major_minor_diameter"]) / 2.0),
+        0, 0, 0,
+    )
+    config_info = save_config_to_txt(arc_cfg, zh, info_path, zh["tab3_subtab1_subtab_3"], "zh")
+    add_text_to_dxf(dxf_path, config_info)
+    print(f"[Prep] Created {dxf_path} (ver_diff={ver_diff:.4f})", flush=True)
+
+    # Run main_cycle (mode 0, BNS-5250-2S)
+    print("[Prep] Running main_cycle for CV_51_80-50_00-3_50 ...", flush=True)
+    main_cycle(
+        16.0, 13.2, 1.0, 3.5,
+        0, 90,
+        0.5,
+        0.0, 0.0, 0, 5.0, 10.0,
+        0,
+        1, 1, 51.8, 50.0, 0.98, 0.98,
+        600, dxf_path, 0,
+        CV_DIR, version,
+        1, 1.0,
+        1,
+        0,
+        0,
+        0, "", 1, 0,
+        "DRESSER[24]", "DRESSER[44]", "DRESSER[40]",
+        "W", "U",
+        -1,
+        "full",
+        session_license=None,
+        progress_callback=None,
+        show_origin_angle=True,
+        debug=False,
+        ball_dia=ball_dia,
+        handness_type_index=1,
+        is_mirror=0,
+        flank_correction_mode=1,
+    )
+    print("[Prep] main_cycle completed.", flush=True)
+    cv_files = sorted(os.listdir(CV_DIR))
+    print(f"[Prep] CV files ({len(cv_files)}): {cv_files}", flush=True)
+
+    # Find largest wheel curve DXF
+    import re
+    wheel_dxfs = [f for f in cv_files if re.match(r"^dxf_dress_wheel_curve_\d+_\d+\.dxf$", f)]
+    wheel_dxfs.sort(reverse=True)
+    wheel_dxf = os.path.join(CV_DIR, wheel_dxfs[0])
+    print(f"[Prep] Using wheel DXF for rollpath: {os.path.basename(wheel_dxf)}", flush=True)
+
+    # Generate rollpath.dxf & rollpath_original.dxf with a realistic small diameter error (-0.5 mm)
+    rollpath_orig = os.path.join(WS, "rollpath_original.dxf")
+    rollpath_err = os.path.join(WS, "rollpath.dxf")
+    wheel_dia_nom = float(os.path.basename(wheel_dxf).replace("dxf_dress_wheel_curve_", "").replace(".dxf", "").replace("_", "."))
+    print(f"[Prep] wheel_dia_nom = {wheel_dia_nom}", flush=True)
+
+    pts_orig = wheel_curve_to_normal_curve(1, 1, wheel_dia_nom, 3.5, 54.0, 51.8, 50.0, 0, wheel_dxf, min_y_delete="auto")
+    pts_err = wheel_curve_to_normal_curve(1, 1, wheel_dia_nom - 0.5, 3.5, 54.0, 51.8, 50.0, 0, wheel_dxf, min_y_delete="auto")
+    create_dxf(pts_orig, filename=rollpath_orig)
+    create_dxf(pts_err, filename=rollpath_err)
+    print(f"[Prep] Created {rollpath_orig} & {rollpath_err}", flush=True)
+
+    # Save metadata for --main
+    with open(os.path.join(WS, "meta.json"), "w", encoding="utf-8") as f:
+        json.dump({"wheel_dxf": wheel_dxf, "wheel_dia_nom": wheel_dia_nom}, f, indent=2)
+
+
+def run_prep_rollpath_only():
+    os.chdir(IGD_DIR)
+    sys.path.insert(0, IGD_DIR)
+    import re
+    from library.calc import create_dxf, load_dxf_curve, wheel_curve_to_normal_curve
+    cv_files = sorted(os.listdir(CV_DIR))
+    wheel_dxfs = [f for f in cv_files if re.match(r"^dxf_dress_wheel_curve_\d+_\d+\.dxf$", f)]
+    wheel_dxfs.sort(reverse=True)
+    wheel_dxf = os.path.join(CV_DIR, wheel_dxfs[0])
+    wheel_dia_nom = float(os.path.basename(wheel_dxf).replace("dxf_dress_wheel_curve_", "").replace(".dxf", "").replace("_", "."))
+    dn = load_dxf_curve(os.path.join(CV_DIR, "dxf_normal.dxf"))
+    major_real = round(51.8 + 2.0 * float(dn[:, 1].max()), 4)
+    min_y = float(dn[:, 1].min())
+    print(f"[Prep] wheel_dxf={os.path.basename(wheel_dxf)}, wheel_dia_nom={wheel_dia_nom}, major_real={major_real}", flush=True)
+    rollpath_orig = os.path.join(WS, "rollpath_original.dxf")
+    rollpath_err = os.path.join(WS, "rollpath.dxf")
+    pts_orig = wheel_curve_to_normal_curve(1, 1, wheel_dia_nom, 3.5, major_real, 51.8, 50.0, 0, wheel_dxf, min_y_delete=min_y)
+    pts_err = wheel_curve_to_normal_curve(1, 1, wheel_dia_nom - 0.5, 3.5, major_real, 51.8, 50.0, 0, wheel_dxf, min_y_delete=min_y)
+    create_dxf(pts_orig, filename=rollpath_orig)
+    create_dxf(pts_err, filename=rollpath_err)
+    with open(os.path.join(WS, "meta.json"), "w", encoding="utf-8") as f:
+        json.dump({"wheel_dxf": wheel_dxf, "wheel_dia_nom": wheel_dia_nom, "major_real": major_real}, f, indent=2)
+    print("[Prep] rollpath DXFs and meta.json created.", flush=True)
+
+
 def write_demo_configs():
     os.makedirs(USER_IGD_DIR, exist_ok=True)
+    with open(os.path.join(WS, "meta.json"), "r", encoding="utf-8") as f:
+        meta = json.load(f)
 
-    # 1. igd_config_main.json
-    with open(os.path.join(PARTS_DEMO, "BNS-5250-2S", "igd_config_main.json"), "r", encoding="utf-8") as f:
-        main_cfg = json.load(f)
-    main_cfg.update({
+    main_cfg = {
         "language_code": "zh",
         "ui_scaling": 1.0,
         "work_type_index": 1,
@@ -109,137 +266,56 @@ def write_demo_configs():
         "distance_input_mode_index": 0,
         "external_mode_index": 1,
         "dxf_shape_type_index": 0,
-        "original_curve_mirror_checkbox_state": 0,
+        "shape_type_mirror_checkbox_state": 0,
         "dxf_file": os.path.join(WS, "BNS-5250-2S.dxf"),
         "save_path": WS,
-        "flank_correction_mode": 1,
+        "dresser_r_right": 0.98,
+        "dresser_r_left": 0.98,
+        "shape_num": 600,
+        "helix_angle": 90,
+        "extend_length_tangent": 0.5,
+        "root_arc_radius_right": 0.0,
+        "root_arc_radius_left": 0.0,
+        "extension_horizontal_index": 0,
+        "wheel_width": 5.0,
+        "extension_angle": 10.0,
+        "fit_arc_choice_index": 1,
+        "fit_arcs_g_code_reverse_checkbox_state": 1,
         "fit_arcs_choice_accuracy": 1.0,
-        "root_arc_radius_r": 0.98,
-        "root_arc_radius_l": 0.98,
+        "siemens_encryption_checkbox_state": 0,
+        "flank_correction_mode": 1,
+        "normal_as_wheel_profile_index": 0,
+        "translation_normal_index": 0,
+        "head_content": "",
+        "load_shape_info_index": 1,
         "program_mode_index": 0,
-    })
+        "current_wheel_dia_parameter": "DRESSER[24]",
+        "current_dress_side_parameter": "DRESSER[44]",
+        "read_program_info_parameter": "DRESSER[40]",
+        "axis_name_hori": "W",
+        "axis_name_vert": "U",
+        "feed_direction_index": -1,
+    }
     with open(os.path.join(USER_IGD_DIR, "igd_config_main.json"), "w", encoding="utf-8") as f:
         json.dump(main_cfg, f, ensure_ascii=False, indent=4)
 
-    # 2. igd_config_draw.json
-    with open(os.path.join(PARTS_DEMO, "BNS-5250-2S", "igd_config_draw.json"), "r", encoding="utf-8") as f:
-        draw_cfg = json.load(f)
-    with open(os.path.join(PARTS_DEMO, "PRS-2065-3S", "igd_config_draw.json"), "r", encoding="utf-8") as f:
-        prs_draw = json.load(f)
-    with open(os.path.join(PARTS_DEMO, "ZC1-9808", "igd_config_draw.json"), "r", encoding="utf-8") as f:
-        zc1_draw = json.load(f)
-
-    for k, v in prs_draw.items():
-        if k.startswith("sanjiao_"):
-            draw_cfg[k] = v
-    for k, v in zc1_draw.items():
-        if k.startswith("worm_zc1_"):
-            draw_cfg[k] = v
-
-    draw_cfg.update({
-        "arc_calc_coe": 1.06,
-        "ball_dia": 7.938,
-        "ball_angle": 45.0,
-        "arc_mid_diameter": 51.8,
-        "arc_major_minor_diameter": 54.0,
-        "arc_work_pitch": 25.0,
-        "arc_work_head_number": 2,
-        "arc_save_shape_path": os.path.join(WS, "BNS-5250-2S.dxf"),
-        "sanjiao_work_head_number": 3,
-        "sanjiao_save_shape_path": os.path.join(WS, "PRS-2065-3S.dxf"),
-        "points_file": os.path.join(WS, "rotor_points.txt"),
-        "points_data_index": "01",
-        "points_exchange_xy_index": 0,
-        "points_offset_x": 1.0,
-        "points_offset_y": 1.0,
-        "points_save_shape_path": os.path.join(WS, "SRM-300F.dxf"),
-        "gear_involute_type_index": "involute_gear",
-        "gear_involute_module": 3.0,
-        "gear_involute_num_teeth": 24,
-        "gear_involute_handness_type_index": 1,
-        "gear_involute_pressure_angle": 20.0,
-        "gear_involute_pressure_angle_fix_right": 0.0,
-        "gear_involute_pressure_angle_fix_left": 0.0,
-        "gear_involute_beta_angle": 0.0,
-        "gear_involute_shift_coefficient": 0.0,
-        "gear_involute_shift_coefficient_fix": 0.0,
-        "gear_involute_width_coefficient": 0.5,
-        "gear_involute_width_coefficient_fix": 0.0,
-        "gear_involute_height_mode_index": 1,
-        "gear_involute_da": 61.0,
-        "gear_involute_df": 58.6,
-        "gear_involute_ha_coefficient": 1.0,
-        "gear_involute_c_coefficient": 0.25,
-        "gear_involute_dress_extend": 0.2,
-        "gear_involute_tip_arc_radius_right": 0.2,
-        "gear_involute_tip_arc_radius_left": 0.2,
-        "gear_involute_save_shape_path": os.path.join(WS, "SPL-24T.dxf"),
-        "worm_zc1_save_shape_path": os.path.join(WS, "ZC1-9808.dxf"),
-    })
-    with open(os.path.join(USER_IGD_DIR, "igd_config_draw.json"), "w", encoding="utf-8") as f:
-        json.dump(draw_cfg, f, ensure_ascii=False, indent=4)
-
-    # 3. igd_config_tool.json
-    tool_path = os.path.join(USER_IGD_DIR, "igd_config_tool.json")
-    tool_cfg = {}
-    if os.path.exists(tool_path):
-        with open(tool_path, "r", encoding="utf-8") as f:
-            tool_cfg = json.load(f)
-    tool_cfg.update({
-        "work_length_calc": 40.0,
-        "work_minor_dia_calc": 50.0,
-        "gan_dia_calc": 20.0,
-        "gan_angle_calc": 17.0,
+    tool_cfg = {
         "work_type_index": 1,
         "wheel_external_mode_index": 1,
-        "wheel_work_major_or_minor_dia": 54.0,
+        "wheel_work_major_or_minor_dia": meta.get("major_real", 59.8707),
         "wheel_work_major_or_minor_dia_fix": 0.0,
         "wheel_work_pitch_dia": 51.8,
         "wheel_work_pitch_dia_fix": 0.0,
         "wheel_work_lead": 50.0,
-        "wheel_work_wheel_dia": 33.4667,
-        "wheel_work_wheel_dia_fix": 0.0,
+        "wheel_work_wheel_dia": meta["wheel_dia_nom"],
+        "wheel_work_wheel_dia_fix": -0.5,
         "wheel_work_wheel_angle": 3.5,
         "gan_length_move": 0.0,
-        "wheel_dxf_file": os.path.join(CV_DIR, "dxf_dress_wheel_curve_33_4667.dxf"),
+        "wheel_ball_dia": 7.938,
+        "wheel_dxf_file": meta["wheel_dxf"],
         "wheel_save_shape_path": os.path.join(WS, "rollpath.dxf"),
-        "dxf_transform_file_path": os.path.join(WS, "BNS-5250-2S.dxf"),
-        "transform_scale_ratio_x": 1.0,
-        "transform_scale_ratio_y": 1.1,
-        "transform_scale_origin_x": 0.0,
-        "transform_scale_origin_y": 0.0,
-        "transform_rotate_angle": 0.0,
-        "transform_rotate_origin_x": 0.0,
-        "transform_rotate_origin_y": 0.0,
-        "transform_translate_x": 0.0,
-        "transform_translate_y": -0.5,
-        "curve_conversion_original_curve_type_index": 0,
-        "curve_conversion_original_curve_mirror_checkbox_state": 0,
-        "curve_conversion_target_curve_type_index": 1,
-        "curve_conversion_work_type_index": 1,
-        "curve_conversion_handness_type_index": 1,
-        "curve_conversion_mid_dia": 51.8,
-        "curve_conversion_work_lead": 50.0,
-        "curve_conversion_gan_angle": 17.0795,
-        "curve_conversion_original_curve_file_path": os.path.join(WS, "BNS-5250-2S.dxf"),
-        "curve_conversion_target_curve_save_path": os.path.join(WS, "BNS-5250-2S_axial.dxf"),
-        "error_compare_curve_file_1": os.path.join(CV_DIR, "dxf_normal.dxf"),
-        "error_compare_curve_file_2": os.path.join(CV_DIR, "dxf_sumulator_normal_33_4667.dxf"),
-        "error_compare_max_error_distance": 0.2,
-        "error_compare_curve_direction": "x",
-        "error_compare_save_shape_path": os.path.join(WS, "error_compare.dxf"),
-        "tool_calculation_work_type_index": 1,
-        "tool_calculation_handness_type_index": 1,
-        "tool_calculation_mid_dia": 51.8,
-        "tool_calculation_work_lead": 50.0,
-        "tool_calculation_gan_angle": 17.0795,
-        "tool_calculation_rake_angle": 5.0,
-        "tool_calculation_roll_angle": 17.08,
-        "tool_calculation_roll_angle_offset": 0.0,
-        "tool_calculation_normal_curve_file_path": os.path.join(CV_DIR, "dxf_normal.dxf"),
-        "tool_calculation_tool_curve_save_path": os.path.join(WS, "lathe_tool.dxf"),
-    })
-    with open(tool_path, "w", encoding="utf-8") as f:
+    }
+    with open(os.path.join(USER_IGD_DIR, "igd_config_tool.json"), "w", encoding="utf-8") as f:
         json.dump(tool_cfg, f, ensure_ascii=False, indent=4)
 
 
@@ -330,19 +406,16 @@ def run_login_mode():
     mw.main()
 
 
-def run_main_mode(subset_only=False):
+def run_main_mode(rollpath_only=False):
     os.chdir(IGD_DIR)
     sys.path.insert(0, IGD_DIR)
 
     backups = backup_user_configs()
     try:
         write_demo_configs()
-        import library.config as lcfg
         import library.ui_config as uic
         import library.main_window as mw
 
-        lcfg.PARTS_LIBRARY_DIR = PARTS_DEMO
-        mw.PARTS_LIBRARY_DIR = PARTS_DEMO
         mw.UI_CONFIG = uic.full
         mw.apply_app_theme()
         mw.g_plot_libs_preloaded = True
@@ -391,41 +464,19 @@ def run_main_mode(subset_only=False):
             def add_step(label, prep_fn, trigger_plot_fn, out_name, extra_fn=None):
                 steps.append((label, prep_fn, trigger_plot_fn, out_name, extra_fn))
 
-            if subset_only:
+            if rollpath_only:
                 add_step(
-                    "tab3:double_arc",
+                    "tab4:rollpath",
                     lambda: (
-                        mw.tabview.set(mw.current_language["tabview_3"]),
-                        mw.tab3_sub_tabview.set(mw.current_language["tab3_subtab_1"]),
-                        mw.tab3_subtab1_sub_tabview.set(mw.current_language["tab3_subtab1_subtab_3"]),
-                        mw.label_arc_major_minor_diameter.configure(text=mw.current_language["work_major_dia_calc"]),
+                        mw.tabview.set(mw.current_language["tabview_4"]),
+                        mw.tab4_sub_tabview.set(mw.current_language["tab4_subtab_2"]),
                         mw.on_tab_change(),
                     ),
-                    lambda cb: mw.plot_window_3(on_complete=cb),
-                    "ui_tab3_double_arc.png",
-                )
-                add_step(
-                    "tab3:xy_points",
-                    lambda: (
-                        mw.tab3_sub_tabview.set(mw.current_language["tab3_subtab_2"]),
-                        mw.on_tab_change(),
-                    ),
-                    lambda cb: mw.plot_window_3(on_complete=cb),
-                    "ui_tab3_xy_points.png",
-                )
-                add_step(
-                    "tab3:gear",
-                    lambda: (
-                        mw.tab3_sub_tabview.set(mw.current_language["tab3_subtab_3"]),
-                        mw.tab3_subtab3_sub_tabview.set(mw.current_language["tab3_subtab3_subtab_1"]),
-                        mw.on_tab_change(),
-                    ),
-                    lambda cb: mw.plot_window_3(on_complete=cb),
-                    "ui_tab3_gear.png",
+                    lambda cb: mw.plot_window_4("", on_complete=cb),
+                    "ui_tab4_rollpath.png",
                 )
                 return steps
 
-            # Tab 1: 6 core views + overview
             views = [
                 ("view_1_load_plot.png", "import_dxf"),
                 ("view_2_interval_change.png", "interval_change"),
@@ -454,7 +505,6 @@ def run_main_mode(subset_only=False):
                         )
                 add_step(f"view:{act}", _prep, _plot, fname, _extra)
 
-            # Tab 2: 初始化配置 & 程序信息
             add_step(
                 "tab2:init_config",
                 lambda: (
@@ -474,115 +524,15 @@ def run_main_mode(subset_only=False):
                 lambda cb: mw.plot_window_1("simulator_calc", on_complete=cb),
                 "ui_tab2_subtab2_program_data.png",
             )
-
-            # Tab 3: 绘图工具
-            add_step(
-                "tab3:double_arc",
-                lambda: (
-                    mw.tabview.set(mw.current_language["tabview_3"]),
-                    mw.tab3_sub_tabview.set(mw.current_language["tab3_subtab_1"]),
-                    mw.tab3_subtab1_sub_tabview.set(mw.current_language["tab3_subtab1_subtab_3"]),
-                    mw.on_tab_change(),
-                ),
-                lambda cb: mw.plot_window_3(on_complete=cb),
-                "ui_tab3_double_arc.png",
-            )
-            add_step(
-                "tab3:triangle",
-                lambda: (
-                    mw.tab3_subtab1_sub_tabview.set(mw.current_language["tab3_subtab1_subtab_1"]),
-                    mw.on_tab_change(),
-                ),
-                lambda cb: mw.plot_window_3(on_complete=cb),
-                "ui_tab3_triangle.png",
-            )
-            add_step(
-                "tab3:xy_points",
-                lambda: (
-                    mw.tab3_sub_tabview.set(mw.current_language["tab3_subtab_2"]),
-                    mw.on_tab_change(),
-                ),
-                lambda cb: mw.plot_window_3(on_complete=cb),
-                "ui_tab3_xy_points.png",
-            )
-            add_step(
-                "tab3:gear",
-                lambda: (
-                    mw.tab3_sub_tabview.set(mw.current_language["tab3_subtab_3"]),
-                    mw.tab3_subtab3_sub_tabview.set(mw.current_language["tab3_subtab3_subtab_1"]),
-                    mw.on_tab_change(),
-                ),
-                lambda cb: mw.plot_window_3(on_complete=cb),
-                "ui_tab3_gear.png",
-            )
-            add_step(
-                "tab3:worm",
-                lambda: (
-                    mw.tab3_sub_tabview.set(mw.current_language["tab3_subtab_4"]),
-                    mw.tab3_subtab4_sub_tabview.set(mw.current_language["tab3_subtab4_subtab_4"]),
-                    mw.tab3_subtab4_subtab4_sub_tabview.set(mw.current_language["tab3_subtab4_subtab4_subtab_1"]),
-                    mw.on_tab_change(),
-                ),
-                lambda cb: mw.plot_window_3(on_complete=cb),
-                "ui_tab3_worm.png",
-            )
-
-            # Tab 4: 工具箱
-            add_step(
-                "tab4:max_distance",
-                lambda: (
-                    mw.tabview.set(mw.current_language["tabview_4"]),
-                    mw.tab4_sub_tabview.set(mw.current_language["tab4_subtab_1"]),
-                    mw.on_tab_change(),
-                ),
-                lambda cb: mw.plot_window_4("", on_complete=cb),
-                "ui_tab4_max_distance.png",
-            )
             add_step(
                 "tab4:rollpath",
                 lambda: (
+                    mw.tabview.set(mw.current_language["tabview_4"]),
                     mw.tab4_sub_tabview.set(mw.current_language["tab4_subtab_2"]),
                     mw.on_tab_change(),
                 ),
                 lambda cb: mw.plot_window_4("", on_complete=cb),
                 "ui_tab4_rollpath.png",
-            )
-            add_step(
-                "tab4:dxf_transform",
-                lambda: (
-                    mw.tab4_sub_tabview.set(mw.current_language["tab4_subtab_3"]),
-                    mw.tab4_subtab3_sub_tabview.set(mw.current_language["tab4_subtab3_subtab_5"]),
-                    mw.on_tab_change(),
-                ),
-                lambda cb: mw.plot_window_4("", on_complete=cb),
-                "ui_tab4_dxf_process.png",
-            )
-            add_step(
-                "tab4:curve_conversion",
-                lambda: (
-                    mw.tab4_sub_tabview.set(mw.current_language["tab4_subtab_4"]),
-                    mw.on_tab_change(),
-                ),
-                lambda cb: mw.plot_window_4("", on_complete=cb),
-                "ui_tab4_curve_conversion.png",
-            )
-            add_step(
-                "tab4:error_compare",
-                lambda: (
-                    mw.tab4_sub_tabview.set(mw.current_language["tab4_subtab_5"]),
-                    mw.on_tab_change(),
-                ),
-                lambda cb: mw.plot_window_4("error_curve", on_complete=cb),
-                "ui_tab4_error_compare.png",
-            )
-            add_step(
-                "tab4:lathe_calc",
-                lambda: (
-                    mw.tab4_sub_tabview.set(mw.current_language["tab4_subtab_6"]),
-                    mw.on_tab_change(),
-                ),
-                lambda cb: mw.plot_window_4("", on_complete=cb),
-                "ui_tab4_lathe_calc.png",
             )
             return steps
 
@@ -595,36 +545,11 @@ def run_main_mode(subset_only=False):
             steps = build_steps(hwnd)
             idx_box = [0]
 
-            def capture_parts_and_finish():
-                print("[STEP] PartsLibrary modal", flush=True)
-                def _snap_top():
-                    try:
-                        import customtkinter as ctk
-                        tops = [w for w in mw.root.winfo_children() if isinstance(w, ctk.CTkToplevel)]
-                        if tops:
-                            top = tops[-1]
-                            hwnd_t = ctypes.windll.user32.GetParent(top.winfo_id()) or top.winfo_id()
-                            capture_window(hwnd_t, os.path.join(IMAGES_DIR, "ui_parts_library.png"))
-                            top.destroy()
-                        else:
-                            print("[WARN] PartsLibrary CTkToplevel not found!", flush=True)
-                    except Exception:
-                        traceback.print_exc()
-                    finally:
-                        print("[DONE] All main screenshots captured!", flush=True)
-                        mw.root.after(200, mw.root.destroy)
-
-                mw.root.after(1200, _snap_top)
-                mw.tools_menu.invoke(0)
-
             def run_step():
                 i = idx_box[0]
                 if i >= len(steps):
-                    if subset_only:
-                        print("[DONE] Subset screenshots captured!", flush=True)
-                        mw.root.after(200, mw.root.destroy)
-                    else:
-                        mw.root.after(200, capture_parts_and_finish)
+                    print("[DONE] All v3.24.1 screenshots captured!", flush=True)
+                    mw.root.after(200, mw.root.destroy)
                     return
 
                 label, prep_fn, trigger_plot_fn, out_name, extra_fn = steps[i]
@@ -650,10 +575,10 @@ def run_main_mode(subset_only=False):
                             except Exception:
                                 traceback.print_exc()
                             idx_box[0] += 1
-                            mw.root.after(100, run_step)
-                        mw.root.after(550, _do_cap)
+                            mw.root.after(150, run_step)
+                        mw.root.after(650, _do_cap)
 
-                    wd_id = mw.root.after(12000, lambda: (print(f"[WARN] timeout on {label}", flush=True), _on_plot_done()))
+                    wd_id = mw.root.after(15000, lambda: (print(f"[WARN] timeout on {label}", flush=True), _on_plot_done()))
                     try:
                         started = trigger_plot_fn(lambda: (mw.root.after_cancel(wd_id), _on_plot_done()))
                         if not started:
@@ -664,21 +589,10 @@ def run_main_mode(subset_only=False):
                         mw.root.after_cancel(wd_id)
                         _on_plot_done()
 
-                mw.root.after(350, after_prep)
+                mw.root.after(400, after_prep)
 
-            mw.root.after(800, run_step)
+            mw.root.after(900, run_step)
 
-        def poll_root_and_start():
-            if getattr(mw, "root", None) is not None and mw.plot_window_loaded:
-                start_state_machine()
-            else:
-                def _bg_wait():
-                    while getattr(mw, "root", None) is None:
-                        time.sleep(0.05)
-                    # Wait only inside show_main_window's event loop once created? Use a small initial kick:
-                start_state_machine()
-
-        # Schedule kick right after root exists via a tiny polling thread that ONLY calls after once!
         def _kick_once():
             while getattr(mw, "root", None) is None or not mw.plot_window_loaded:
                 time.sleep(0.1)
@@ -690,30 +604,32 @@ def run_main_mode(subset_only=False):
         restore_user_configs(backups)
 
 
+def run_cleanup():
+    if os.path.exists(WS):
+        shutil.rmtree(WS)
+        print(f"[Cleanup] Removed {WS}", flush=True)
+    else:
+        print(f"[Cleanup] {WS} already absent.", flush=True)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
+    parser.add_argument("--prep", action="store_true")
+    parser.add_argument("--prep-rollpath", action="store_true")
     parser.add_argument("--login", action="store_true")
     parser.add_argument("--main", action="store_true")
-    parser.add_argument("--subset", action="store_true")
-    parser.add_argument("--reannotate", action="store_true")
+    parser.add_argument("--rollpath", action="store_true")
+    parser.add_argument("--cleanup", action="store_true")
     args = parser.parse_args()
-    if args.login:
+    if args.prep:
+        run_prep()
+    elif args.prep_rollpath:
+        run_prep_rollpath_only()
+    elif args.login:
         run_login_mode()
-    elif args.reannotate:
-        boxes = {
-            "menu": (18, 93, 315, 119),
-            "tabs": (680, 264, 1296, 333),
-            "params": (70, 335, 1907, 2100),
-            "buttons": (66, 2104, 1911, 2246),
-            "canvas": (1965, 175, 3802, 2065),
-            "views": (1986, 2071, 3781, 2221),
-        }
-        annotate_overview_from_widgets(
-            os.path.join(IMAGES_DIR, "ui_tab1_basic_params.png"),
-            os.path.join(IMAGES_DIR, "ui_overview_annotated.png"),
-            boxes,
-        )
-    elif args.main or args.subset:
-        run_main_mode(subset_only=args.subset)
+    elif args.main or args.rollpath:
+        run_main_mode(rollpath_only=args.rollpath)
+    elif args.cleanup:
+        run_cleanup()
     else:
-        print("Specify --login, --main, --subset, or --reannotate")
+        print("Specify --prep, --login, --main, or --cleanup")
