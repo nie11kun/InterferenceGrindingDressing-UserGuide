@@ -804,12 +804,12 @@
 <li><strong>原因</strong>：所选 <strong><code>程序模式</code></strong> 为仅输出单直径轮廓 DXF 的模式（专用于 CAD 检图或 CAM 编程），不生成数控加工程序；</li>
 <li><strong>解决措施</strong>：如需生成包含全寿命直径分档的数控修整宏程序，请在 <code>高级参数 -&gt; 程序信息 -&gt; 程序模式</code> 中切回对应机床的数控程序模式。</li>
 </ul>
-<h3 id="q7：初始化配置-中部分参数隐藏或-水平延长-置灰？">Q7：<code>初始化配置</code> 中部分参数隐藏或 <code>水平延长</code> 置灰？</h3>
+<h3 id="q7：初始化配置中部分参数隐藏或水平延长置灰？">Q7：初始化配置中部分参数隐藏或水平延长置灰？</h3>
 <ul>
 <li><strong>原因</strong>：为简化现场操作并避免误改，软件会按当前授权配置与所选 <code>程序模式</code> 自动隐藏或锁定当前模式不涉及的预设参数（例如内置固定退刀轨迹的模式会自动锁定 <code>水平延长</code>、<code>砂轮宽度</code> 与 <code>延长线角度</code>）；</li>
 <li><strong>解决措施</strong>：隐藏项已在后台按均衡预设值自动生效，无需手动干预；若确需编辑 <code>水平延长</code> 相关参数，请切换至支持外延退刀轨迹的程序模式或联系技术支持确认配置。</li>
 </ul>
-<h3 id="q8：模拟计算-或-滚道曲线计算-未显示钢球与接触角？">Q8：<code>模拟计算</code> 或 <code>滚道曲线计算</code> 未显示钢球与接触角？</h3>
+<h3 id="q8：模拟计算或滚道曲线计算未显示钢球与接触角？">Q8：模拟计算或滚道曲线计算未显示钢球与接触角？</h3>
 <ul>
 <li><strong>原因</strong>：<code>模拟计算</code> 仅在源 DXF 同目录 <code>*-info.txt</code> 中包含有效 <strong><code>钢球直径</code></strong>（<code>&gt; 0</code>）时自动叠加钢球与接触角；<code>工具箱 -&gt; 滚道曲线计算</code> 中的 <code>钢球直径</code> 默认值为 <code>0</code>（跳过计算）；</li>
 <li><strong>解决措施</strong>：使用 <code>绘图工具 -&gt; 双圆弧</code> 生成带 <code>*-info.txt</code> 的 DXF（或在 <code>-info.txt</code> 中补充 <code>钢球直径: &lt;数值&gt;</code>）；在 <code>滚道曲线计算</code> 中填入正数钢球直径后按 <strong><code>Enter</code></strong> 或失焦刷新画布。若结果后方出现 <strong><code>(端点)</code></strong>，表示截形长度不足以容纳该钢球，接触点已落到轮廓边界，需检查齿槽高度/大径设置。</li>
@@ -859,7 +859,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"10. 报警排查与 FAQ","level":"1.11","depth":1,"previous":{"title":"9.5 渐开线花键与 DXF","level":"1.10.5","depth":2,"path":"9_workflows_cases/case5_spline_dxf_fitting.md","ref":"9_workflows_cases/case5_spline_dxf_fitting.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"10_troubleshooting/README.md","mtime":"2026-12-25T01:59:55.787Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-25T02:00:02.477Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"10. 报警排查与 FAQ","level":"1.11","depth":1,"previous":{"title":"9.5 渐开线花键与 DXF","level":"1.10.5","depth":2,"path":"9_workflows_cases/case5_spline_dxf_fitting.md","ref":"9_workflows_cases/case5_spline_dxf_fitting.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"10_troubleshooting/README.md","mtime":"2026-12-25T02:16:51.661Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-25T02:17:00.620Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

@@ -710,15 +710,15 @@
 <p><img src="../images/tool_3_dxf_process_5_modules.png" alt="DXF 处理五大子模块功能矩阵与工作流"></img></p>
 <p><img src="../images/tool_dxf_sort_and_transform.png" alt="曲线方向策略、DXF 等距线偏置方向与 DXF 变换固定顺序"></img></p>
 <hr></hr>
-<h2 id="1-dxf-文件对比">1. <code>DXF 文件对比</code></h2>
+<h2 id="1-dxf-文件对比">1. DXF 文件对比</h2>
 <ul>
 <li><strong>参数</strong>：<code>DXF 文件 1</code>、<code>DXF 文件 2</code>、<code>DXF 文件 3</code>（<strong>3 个文件需全部选择</strong>）、<code>保存文件</code>；</li>
 <li><strong>作用</strong>：将 3 条曲线合并输出至同一 DXF 并生成交互式叠加对比图。</li>
 </ul>
 <hr></hr>
-<h2 id="2-dxf-离散化">2. <code>DXF 离散化</code></h2>
+<h2 id="2-dxf-离散化">2. DXF 离散化</h2>
 <p>沿弧长均匀重采样输出总点数（<code>最终曲线点密度</code>，默认 <code>500</code>）；当 <strong><code>曲线方向</code></strong> 选 <strong><code>Y轴分割</code></strong> 时，左右两段各分配 <strong><code>点数 / 2</code></strong>。</p>
-<h3 id="6-种-曲线方向-选型对照表（离散化--拟合圆弧通用）">6 种 <code>曲线方向</code> 选型对照表（离散化 &amp; 拟合圆弧通用）</h3>
+<h3 id="6-种曲线方向选型对照表（离散化--拟合圆弧通用）">6 种曲线方向选型对照表（离散化 &amp; 拟合圆弧通用）</h3>
 <table>
 <thead>
 <tr>
@@ -764,14 +764,14 @@
 <li><strong><code>反向排序</code></strong>：勾选后将排序结果首尾倒序输出；在 <code>Y轴分割</code> 模式下，左右两段各自反向。</li>
 </ul>
 <hr></hr>
-<h2 id="3-dxf-拟合圆弧">3. <code>DXF 拟合圆弧</code></h2>
+<h2 id="3-dxf-拟合圆弧">3. DXF 拟合圆弧</h2>
 <p>将高密度离散点或 <code>SPLINE</code> 转换为纯相切 <strong><code>ARC</code> + <code>LINE</code></strong> DXF（单段圆心角自动限制 <strong>≤ 150°</strong>）：</p>
 <ul>
 <li><strong>关键参数</strong>：<code>曲线方向</code>（见上表）、<code>反向排序</code>、<code>G3 ⇆ G2</code>（互换 <code>G02</code>/<code>G03</code>）、<code>拟合误差</code>（单位 <strong><code>0.1 μm</code></strong>，即 <code>1</code> = <code>0.0001 mm</code>）；</li>
 <li><strong>输出文件</strong>：<code>*_arcs.dxf</code>、<code>*_arcs.html</code>、<code>*_arcs.txt</code> 与 <code>*_arcs_program.txt</code>（含去重统计的真实最大/平均误差）。</li>
 </ul>
 <hr></hr>
-<h2 id="4-dxf-等距线">4. <code>DXF 等距线</code></h2>
+<h2 id="4-dxf-等距线">4. DXF 等距线</h2>
 <ul>
 <li><strong>排序基准</strong>：曲线先按 <strong>X 升序（从左向右）</strong> 排列，再沿法向偏置；外凸尖角处自动以圆弧平滑过渡。</li>
 <li><strong><code>等距方向</code> 判别</strong>：<ul>
@@ -782,7 +782,7 @@
 <li><strong><code>等距宽度</code>（mm）</strong>：法向偏置距离（如滚轮半径补偿或余量偏置），输出 <code>*_equidistant.dxf</code>。</li>
 </ul>
 <hr></hr>
-<h2 id="5-dxf-变换">5. <code>DXF 变换</code></h2>
+<h2 id="5-dxf-变换">5. DXF 变换</h2>
 <p>将圆心在 <code>(0, 0)</code> 的外部零件图一键校准至 <code>Y = 0</code> 对齐中径：</p>
 <blockquote>
 <p><strong>注意</strong>：<strong>变换执行顺序固定为 <code>① 缩放 → ② 旋转 → ③ 平移</code></strong>，不可调换。</p>
@@ -852,7 +852,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"7.1 DXF 处理（五大工具）","level":"1.8.1","depth":2,"next":{"title":"7.2 成形车刀计算","level":"1.8.2","depth":2,"path":"7_toolbox_dxf_lathe/lathe_tool_calc.md","ref":"7_toolbox_dxf_lathe/lathe_tool_calc.md","articles":[]},"previous":{"title":"7. 工具箱：DXF 与车刀","level":"1.8","depth":1,"path":"7_toolbox_dxf_lathe/README.md","ref":"7_toolbox_dxf_lathe/README.md","articles":[{"title":"7.1 DXF 处理（五大工具）","level":"1.8.1","depth":2,"path":"7_toolbox_dxf_lathe/dxf_process.md","ref":"7_toolbox_dxf_lathe/dxf_process.md","articles":[]},{"title":"7.2 成形车刀计算","level":"1.8.2","depth":2,"path":"7_toolbox_dxf_lathe/lathe_tool_calc.md","ref":"7_toolbox_dxf_lathe/lathe_tool_calc.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"7_toolbox_dxf_lathe/dxf_process.md","mtime":"2026-12-25T01:59:55.788Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-25T02:00:02.477Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"7.1 DXF 处理（五大工具）","level":"1.8.1","depth":2,"next":{"title":"7.2 成形车刀计算","level":"1.8.2","depth":2,"path":"7_toolbox_dxf_lathe/lathe_tool_calc.md","ref":"7_toolbox_dxf_lathe/lathe_tool_calc.md","articles":[]},"previous":{"title":"7. 工具箱：DXF 与车刀","level":"1.8","depth":1,"path":"7_toolbox_dxf_lathe/README.md","ref":"7_toolbox_dxf_lathe/README.md","articles":[{"title":"7.1 DXF 处理（五大工具）","level":"1.8.1","depth":2,"path":"7_toolbox_dxf_lathe/dxf_process.md","ref":"7_toolbox_dxf_lathe/dxf_process.md","articles":[]},{"title":"7.2 成形车刀计算","level":"1.8.2","depth":2,"path":"7_toolbox_dxf_lathe/lathe_tool_calc.md","ref":"7_toolbox_dxf_lathe/lathe_tool_calc.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"7_toolbox_dxf_lathe/dxf_process.md","mtime":"2026-12-25T02:16:51.663Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-25T02:17:00.620Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>
