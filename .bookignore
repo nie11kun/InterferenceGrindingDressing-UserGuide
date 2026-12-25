@@ -1,6 +1,7 @@
 node_modules
 _book
 tools
+AGENTS.md
 .git
 .github
 package.json
