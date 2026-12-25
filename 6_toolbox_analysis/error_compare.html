@@ -706,22 +706,22 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="64-曲线误差对比">6.4 曲线误差对比</h1>
-<p><strong><code>工具箱 -&gt; 曲线误差对比</code></strong> 用于定量比对两条 DXF 曲线间的微米级法向偏差，适用于理论齿形与实测样件、拟合曲线与原始样条或不同工艺参数轮廓之间的差异评估。</p>
+<p><strong><code>工具箱 -&gt; 曲线误差对比</code></strong> 沿 <strong><code>曲线 1（基准）</code></strong> 上 <strong>1000 个采样点</strong>的法线方向，搜索到 <strong><code>曲线 2（对比）</code></strong> 的有符号法向偏差，适用于理论与实测、拟合前后的微米级定量评估。</p>
 <hr></hr>
-<h2 id="参数说明">参数说明</h2>
+<h2 id="参数详解与偏差符号">参数详解与偏差符号</h2>
 <table>
 <thead>
 <tr>
 <th style="text-align:left">参数名称</th>
 <th style="text-align:left">默认值 / 选项</th>
-<th style="text-align:left">工程含义与设置要点</th>
+<th style="text-align:left">含义与设置要点</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left"><strong><code>曲线 1 (基准)</code></strong></td>
 <td style="text-align:left"><code>.dxf</code> 文件</td>
-<td style="text-align:left">作为对比基准的理论或参考曲线</td>
+<td style="text-align:left">作为参考基准的理论曲线</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>曲线 2 (对比)</code></strong></td>
@@ -730,36 +730,39 @@
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>最大误差距离</code></strong></td>
-<td style="text-align:left"><code>0.1</code>（mm）</td>
-<td style="text-align:left">超出该距离阈值的首尾非重叠段视作超限区过滤，防止非工作段干扰有效齿面极值统计</td>
+<td style="text-align:left"><strong><code>0.5</code></strong>（mm）</td>
+<td style="text-align:left">沿基准曲线法线向正负两侧搜索的最大距离；建议<strong>略大于预期最大偏差</strong></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>曲线方向</code></strong></td>
 <td style="text-align:left"><code>X轴</code> / <code>Y轴</code></td>
-<td style="text-align:left">沿齿槽水平展开选 <code>X轴</code>；沿垂直轴上下展开选 <code>Y轴</code></td>
+<td style="text-align:left">指定排序、插值与采样的自变量主轴：<br></br>• <strong><code>X轴</code></strong>：横向展开单值曲线（一个 X 对应唯一 Y，如常规齿形/砂轮截形），输出 <code>(X, 误差)</code><br></br>• <strong><code>Y轴</code></strong>：竖向展开单值曲线（一个 Y 对应唯一 X），输出 <code>(误差, Y)</code></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>保存文件</code></strong></td>
 <td style="text-align:left"><code>.dxf</code> 路径</td>
-<td style="text-align:left">自动在同目录输出 <code>-differences.dxf</code> 及 <code>-differences.html</code>、<code>-curve-compare.html</code></td>
+<td style="text-align:left">自动输出 <code>-differences.dxf</code>、<code>-differences.html</code>、<code>-curve-compare.html</code></td>
 </tr>
 </tbody>
 </table>
+<h3 id="偏差正负号定义">偏差正负号定义</h3>
+<ul>
+<li><strong>按 <code>X轴</code></strong>：正值 = 曲线 2 在曲线 1 <strong>上方</strong>；负值 = 在<strong>下方</strong>；</li>
+<li><strong>按 <code>Y轴</code></strong>：正值 = 曲线 2 在曲线 1 <strong>右侧</strong>；负值 = 在<strong>左侧</strong>。</li>
+</ul>
+<blockquote>
+<p><strong>注意事项</strong>：</p>
+<ul>
+<li><code>最大误差距离</code> <strong>设得过大会降低固定步长搜索分辨率，或误匹配到相邻齿侧</strong>；局部偏差超过此值会标记为“超出误差范围”；</li>
+<li><strong>若主轴方向存在曲线折返（多值），会导致插值失真</strong>，请切换为另一主轴。</li>
+</ul>
+</blockquote>
 <hr></hr>
-<h2 id="视图分析与输出文件">视图分析与输出文件</h2>
-<ol>
-<li>选中两条曲线与保存路径后点击 <strong><code>生成误差对比数据</code></strong>；</li>
-<li><strong>画布视图</strong>：<ul>
-<li>主视图叠加显示基准曲线、对比曲线与超限区段；</li>
-<li>点击右下角 <strong><code>误差曲线</code></strong> 切换沿主轴展开的误差曲线与极值标注。</li>
+<h2 id="输出文件">输出文件</h2>
+<ul>
+<li><strong><code>&lt;文件名&gt;-differences.dxf</code></strong>：含误差分布曲线及最大/最小误差、均值 ± 标准差、RMS 与有效点成功率标注；</li>
+<li><strong><code>&lt;文件名&gt;-differences.html</code> &amp; <code>&lt;文件名&gt;-curve-compare.html</code></strong>：交互式放大查看单点偏差。</li>
 </ul>
-</li>
-<li><strong>输出文件明细</strong>：<ul>
-<li><strong><code>&lt;文件名&gt;-differences.dxf</code></strong>：写入误差分布曲线，并在图形内嵌文本中标注最大/最小误差、均值 ± 标准差、RMS 与有效点成功率；</li>
-<li><strong><code>&lt;文件名&gt;-differences.html</code> &amp; <code>&lt;文件名&gt;-curve-compare.html</code></strong>：浏览器交互式放大检验单点误差。</li>
-</ul>
-</li>
-</ol>
 
                                 
                                 </section>
@@ -803,7 +806,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"6.4 曲线误差对比","level":"1.7.4","depth":2,"next":{"title":"7. 工具箱：DXF 与车刀","level":"1.8","depth":1,"path":"7_toolbox_dxf_lathe/README.md","ref":"7_toolbox_dxf_lathe/README.md","articles":[{"title":"7.1 DXF 处理（五大工具）","level":"1.8.1","depth":2,"path":"7_toolbox_dxf_lathe/dxf_process.md","ref":"7_toolbox_dxf_lathe/dxf_process.md","articles":[]},{"title":"7.2 成形车刀计算","level":"1.8.2","depth":2,"path":"7_toolbox_dxf_lathe/lathe_tool_calc.md","ref":"7_toolbox_dxf_lathe/lathe_tool_calc.md","articles":[]}]},"previous":{"title":"6.3 空间曲线转换","level":"1.7.3","depth":2,"path":"6_toolbox_analysis/curve_conversion.md","ref":"6_toolbox_analysis/curve_conversion.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"6_toolbox_analysis/error_compare.md","mtime":"2026-12-21T06:48:58.106Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-21T06:49:07.202Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"6.4 曲线误差对比","level":"1.7.4","depth":2,"next":{"title":"7. 工具箱：DXF 与车刀","level":"1.8","depth":1,"path":"7_toolbox_dxf_lathe/README.md","ref":"7_toolbox_dxf_lathe/README.md","articles":[{"title":"7.1 DXF 处理（五大工具）","level":"1.8.1","depth":2,"path":"7_toolbox_dxf_lathe/dxf_process.md","ref":"7_toolbox_dxf_lathe/dxf_process.md","articles":[]},{"title":"7.2 成形车刀计算","level":"1.8.2","depth":2,"path":"7_toolbox_dxf_lathe/lathe_tool_calc.md","ref":"7_toolbox_dxf_lathe/lathe_tool_calc.md","articles":[]}]},"previous":{"title":"6.3 空间曲线转换","level":"1.7.3","depth":2,"path":"6_toolbox_analysis/curve_conversion.md","ref":"6_toolbox_analysis/curve_conversion.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"6_toolbox_analysis/error_compare.md","mtime":"2026-12-25T01:38:07.091Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-25T01:38:13.860Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

@@ -706,18 +706,17 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="62-滚道曲线计算">6.2 滚道曲线计算</h1>
-<p><strong><code>工具箱 -&gt; 滚道曲线计算</code></strong> 为逆向包络磨削仿真与公差敏感度分析器，用于已知砂轮廓形后反演实际磨出的工件截形及机床对刀偏差影响。</p>
-<hr></hr>
-<h2 id="参数配置与偏差注入">参数配置与偏差注入</h2>
+<p><strong><code>工具箱 -&gt; 滚道曲线计算</code></strong> 为逆向包络磨削仿真与误差敏感度分析工具，用于已知砂轮截形后反演实际磨出的工件法向截形及装调/磨损误差影响。</p>
 <p><img src="../images/tool_2_rollpath_error_sim.png" alt="滚道曲线计算：逆向包络仿真与公差敏感度误差曲线"></img></p>
-<p>参数右侧的 <strong><code>#6bb1aa</code> 青绿色微调框</strong>用于向理想工况中注入物理装调与磨损偏差：</p>
+<hr></hr>
+<h2 id="参数详解（白底名义值--绿底误差注入）">参数详解（白底名义值 + 绿底误差注入）</h2>
 <table>
 <thead>
 <tr>
 <th style="text-align:left">参数名称</th>
-<th style="text-align:left">白底框（名义值）</th>
-<th style="text-align:left">青绿框（<code>#6bb1aa</code> 偏差注入）</th>
-<th style="text-align:left">仿真分析用途</th>
+<th style="text-align:left">白底框（名义基准）</th>
+<th style="text-align:left">绿底框（<code>#6bb1aa</code> 误差偏移）</th>
+<th style="text-align:left">含义与注意</th>
 </tr>
 </thead>
 <tbody>
@@ -725,81 +724,75 @@
 <td style="text-align:left"><strong><code>工件类型</code></strong></td>
 <td style="text-align:left"><code>内螺纹</code> / <code>外螺纹</code></td>
 <td style="text-align:left">—</td>
-<td style="text-align:left">切换内/外啮合；选 <code>外螺纹</code> 时显示 <code>外螺纹模式</code></td>
+<td style="text-align:left">同步切换下方第 3 行为 <strong><code>工件大径</code></strong>（内）/ <strong><code>工件小径</code></strong>（外）；外螺纹时显示 <code>外螺纹模式</code></td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>工件大径</code>/<code>工件小径</code></strong></td>
-<td style="text-align:left">基准底径</td>
-<td style="text-align:left">径向进刀深度偏差</td>
-<td style="text-align:left">评估磨削深度多进或少切时的接触角与形状变化</td>
+<td style="text-align:left"><strong><code>工件大径</code>/<code>小径</code></strong></td>
+<td style="text-align:left">沟底直径</td>
+<td style="text-align:left">径向进刀深度误差</td>
+<td style="text-align:left">用于确定砂轮切入深度与中心距</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>工件中径</code></strong></td>
-<td style="text-align:left">理论中径</td>
+<td style="text-align:left">中径 / 分度圆</td>
 <td style="text-align:left">中径尺寸偏差</td>
-<td style="text-align:left">评估中径浮动对包络曲率的影响</td>
+<td style="text-align:left">失焦自动更新右侧理论螺旋升角</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>导程</code></strong></td>
 <td style="text-align:left">理论导程</td>
 <td style="text-align:left">—</td>
-<td style="text-align:left">工件螺旋导程</td>
+<td style="text-align:left"><strong><code>导程 = 螺距 × 头数</code></strong>（多头切勿填单牙螺距）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>砂轮直径</code></strong></td>
-<td style="text-align:left">基准砂轮外径</td>
+<td style="text-align:left">理论砂轮外径</td>
 <td style="text-align:left"><strong>砂轮直径失配量</strong></td>
-<td style="text-align:left">仿真砂轮磨损后未切换修整程序直接磨削造成的误差</td>
+<td style="text-align:left">仿真磨损后未切换修整程序带来的偏差</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>砂轮安装角</code></strong></td>
-<td style="text-align:left">砂轮轴倾角</td>
+<td style="text-align:left">实际安装角（<code>°</code>）</td>
 <td style="text-align:left">—</td>
-<td style="text-align:left">评估安装角设定差异对滚道廓形的影响</td>
+<td style="text-align:left">右侧实时显示叠加中径误差后的理论升角供对照</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>砂轮杆左右偏移</code></strong></td>
 <td style="text-align:left">—</td>
-<td style="text-align:left"><strong>轴向对刀偏心量</strong>（默认 <code>0</code>）</td>
-<td style="text-align:left">仿真砂轮轴向对刀中心偏离引起的非对称滚道偏差</td>
+<td style="text-align:left"><strong>轴向对刀偏移</strong>（默认 <code>0</code>）</td>
+<td style="text-align:left">• <strong>正值</strong>：向左偏（磨杆过长）<br></br>• <strong>负值</strong>：向右偏（磨杆过短）<br></br>• <strong>注意：<code>砂轮安装角 = 0°</code> 时左右偏移无任何影响</strong></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>钢球直径</code></strong></td>
-<td style="text-align:left">默认 <code>0</code>（不计算）</td>
+<td style="text-align:left">默认 <strong><code>0</code></strong>（跳过）</td>
 <td style="text-align:left">—</td>
-<td style="text-align:left"><strong>v3.24.1 新增</strong>：输入 <code>&gt; 0</code> 时按径向落座法计算 <code>理论</code> 与 <code>误差后</code> 截形的实际左/右接触角及钢球中心径；按回车或失焦即实时刷新右侧画布</td>
+<td style="text-align:left">输入 <strong><code>&gt; 0</code></strong> 时实时计算 <code>理论</code>/<code>误差后</code> 实际接触角与钢球中心径；按回车或失焦免重算刷新画布</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>砂轮修整齿型</code></strong></td>
-<td style="text-align:left">导入砂轮 <code>.dxf</code></td>
+<td style="text-align:left">砂轮 <code>.dxf</code></td>
 <td style="text-align:left">—</td>
-<td style="text-align:left">选择如 <code>dxf_dress_wheel_curve_*.dxf</code> 净砂轮轮廓（自动排序并加密乱序/逆向圆弧实体）</td>
+<td style="text-align:left"><strong>要求砂轮齿顶最高点位于 <code>Y = 0</code></strong>，否则模拟齿深会偏移</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>保存文件</code></strong></td>
 <td style="text-align:left">输出 <code>.dxf</code> 路径</td>
 <td style="text-align:left">—</td>
-<td style="text-align:left">指定反演生成的工件截形输出路径</td>
+<td style="text-align:left">指定反演结果输出路径</td>
 </tr>
 </tbody>
 </table>
 <hr></hr>
-<h2 id="执行仿真与输出文件">执行仿真与输出文件</h2>
-<ol>
-<li>导入 <code>砂轮修整齿型</code> 并填好名义参数、偏差量及可选的 <strong><code>钢球直径</code></strong>（<code>0</code> 表示跳过接触角计算），点击左下角 <strong><code>生成工件截面曲线</code></strong>；</li>
-<li><strong>主画布叠加对比与钢球接触角</strong>：<ul>
-<li>同时显示标准理论截形与逆向包络算出的实际工件截形（v3.24.1 已修复导入乱序 DXF 圆弧实体导致的局部变形问题）；</li>
-<li>当 <strong><code>钢球直径 &gt; 0</code></strong> 时，采用径向推进 + 三分细化与接触点局部圆弧拟合，在画布左上角与图上实时显示 <strong><code>理论</code></strong> / <strong><code>误差后</code></strong> 钢球半圆轮廓、虚线接触线、左/右实际接触角及钢球中心径（若接触点位于截形边界会标记 <strong><code>(端点)</code></strong>）；</li>
-<li>修改 <code>钢球直径</code> 后按下 <strong><code>Enter</code></strong> 或点击输入框外（失焦）即可<strong>免重算动态刷新</strong>右侧接触角叠加图；</li>
+<h2 id="结果判读与输出文件">结果判读与输出文件</h2>
+<ul>
+<li><strong>双曲线对比</strong>：计算时同时输出“理论标准法向截形”与“叠加所有绿框误差后的实际法向截形”（不做误差对比时绿框保持 <code>0</code>）；</li>
+<li><strong>钢球接触角</strong>：若接触点落到截形轮廓边界，界面会标注 <strong><code>(端点)</code></strong> 提示截形高度不足；</li>
+<li><strong>输出文件</strong>：<ul>
+<li><code>&lt;文件名&gt;.dxf</code>（误差后实际截形）与 <code>&lt;文件名&gt;_original.dxf</code>（理论截形）；</li>
+<li><code>&lt;文件名&gt;_compare_errors.dxf</code> / <code>&lt;文件名&gt;_compare_errors.html</code> / <code>&lt;文件名&gt;_compare_overlay.html</code>（含钢球接触角时自动叠加至 overlay 报告）。</li>
 </ul>
 </li>
-<li><strong>点击右下角 <code>误差曲线</code></strong>：查看沿齿槽展开的微米级法向偏差分布；</li>
-<li><strong>输出文件集</strong>：<ul>
-<li><code>&lt;文件名&gt;.dxf</code>（叠加误差后的实际法向截形）与 <code>&lt;文件名&gt;_original.dxf</code>（理论标准法向截形）；</li>
-<li><code>&lt;文件名&gt;_compare_errors.dxf</code> 与 <code>&lt;文件名&gt;_compare_errors.html</code> / <code>&lt;文件名&gt;_compare_overlay.html</code>（<code>钢球直径 &gt; 0</code> 时，<code>_compare_overlay.html</code> 同步写入钢球轮廓、实际接触角与中心径）。</li>
 </ul>
-</li>
-</ol>
 
                                 
                                 </section>
@@ -843,7 +836,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"6.2 滚道曲线计算","level":"1.7.2","depth":2,"next":{"title":"6.3 空间曲线转换","level":"1.7.3","depth":2,"path":"6_toolbox_analysis/curve_conversion.md","ref":"6_toolbox_analysis/curve_conversion.md","articles":[]},"previous":{"title":"6.1 最大偏移（防撞校核）","level":"1.7.1","depth":2,"path":"6_toolbox_analysis/max_offset.md","ref":"6_toolbox_analysis/max_offset.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"6_toolbox_analysis/rollpath_calc.md","mtime":"2026-12-21T06:48:58.106Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-21T06:49:07.202Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"6.2 滚道曲线计算","level":"1.7.2","depth":2,"next":{"title":"6.3 空间曲线转换","level":"1.7.3","depth":2,"path":"6_toolbox_analysis/curve_conversion.md","ref":"6_toolbox_analysis/curve_conversion.md","articles":[]},"previous":{"title":"6.1 最大偏移（防撞校核）","level":"1.7.1","depth":2,"path":"6_toolbox_analysis/max_offset.md","ref":"6_toolbox_analysis/max_offset.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"6_toolbox_analysis/rollpath_calc.md","mtime":"2026-12-25T01:38:07.091Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-25T01:38:13.860Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

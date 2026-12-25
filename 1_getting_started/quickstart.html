@@ -727,9 +727,11 @@
 </tr>
 <tr>
 <td style="text-align:left"></td>
-<td style="text-align:left"><code>工件中径</code> / <code>工件大径</code></td>
-<td style="text-align:left"><code>20 mm</code> / <code>20.9 mm</code></td>
-<td style="text-align:left">螺母内孔滚道</td>
+<td style="text-align:left"><code>工件中径</code> / <code>工件小径</code></td>
+<td style="text-align:left"><code>20 mm</code> / <code>19.1 mm</code></td>
+<td style="text-align:left">螺母内孔截断高度 `</td>
+<td>20 − 19.1</td>
+<td>/ 2 = 0.45 mm`</td>
 </tr>
 <tr>
 <td style="text-align:left"></td>
@@ -753,7 +755,7 @@
 <td style="text-align:left"></td>
 <td style="text-align:left"><code>砂轮直径间隔</code> / <code>砂轮安装角</code></td>
 <td style="text-align:left"><code>0.1 mm</code> / <code>15°</code></td>
-<td style="text-align:left">每磨损 <code>0.1 mm</code> 切换一档修整轨迹</td>
+<td style="text-align:left">内螺纹建议 <code>0.05 ~ 0.2 mm</code></td>
 </tr>
 <tr>
 <td style="text-align:left"></td>
@@ -765,33 +767,33 @@
 <td style="text-align:left"></td>
 <td style="text-align:left"><code>拟合圆弧</code></td>
 <td style="text-align:left"><code>是</code></td>
-<td style="text-align:left">默认拟合误差 <code>1.0</code>（即 <code>0.1 μm</code>，标准模式后台预设）</td>
+<td style="text-align:left">默认拟合误差 <code>1.0</code>（<code>0.1 μm</code>，后台自动预设）</td>
 </tr>
 <tr>
 <td style="text-align:left"></td>
 <td style="text-align:left"><code>程序模式</code></td>
-<td style="text-align:left"><code>模式-0</code></td>
-<td style="text-align:left">西门子 <code>.SPF</code> 标准宏程序</td>
+<td style="text-align:left">对应机床西门子 <code>.SPF</code> 模式</td>
+<td style="text-align:left">自动匹配轴名、变量与方向</td>
 </tr>
 </tbody>
 </table>
 <hr></hr>
 <h2 id="第一步：生成标准双圆弧-dxf">第一步：生成标准双圆弧 DXF</h2>
 <ol>
-<li>切换至 <strong><code>绘图工具</code></strong> ➔ <strong><code>螺纹</code></strong> ➔ <strong><code>双圆弧</code></strong>，填入基础参数：<ul>
+<li>切换至 <strong><code>绘图工具</code></strong> ➔ <strong><code>螺纹</code></strong> ➔ <strong><code>双圆弧</code></strong>，填入顶部基础参数：<ul>
 <li><code>计算系数</code>：<code>1.08</code></li>
 <li><code>钢球直径</code>：<code>3.175</code></li>
 <li><code>接触角</code>：<code>45</code></li>
 </ul>
 </li>
 <li>点击 <strong><code>计算</code></strong> 按钮：<ul>
-<li>上方 6 个<strong>蓝灰色输入框（<code>#78a6bc</code>）</strong>自动算出 <code>右圆弧半径</code> (<code>1.7145</code>)、<code>水平偏心</code> (<code>-0.0898</code>)、<code>垂直偏心</code> (<code>-0.0898</code>)（左右对称）；</li>
-<li>若需消除大径尖角，可在对应<strong>青绿色微调框（<code>#6bb1aa</code>）</strong>输入半径修调量（如 <code>-0.175</code>）。</li>
+<li>中部 6 个<strong>蓝灰色输入框（<code>#78a6bc</code>）</strong>自动算出 <code>右圆弧半径</code>（<code>1.7145</code>）、<code>水平偏心</code>（<strong><code>0.0898</code></strong>）、<code>垂直偏心</code>（<strong><code>0.0898</code></strong>）（左右对称，偏移均填正数，程序自动赋正负号）；</li>
+<li>如需现场微调，可在对应<strong>青绿色微调框（<code>#6bb1aa</code>）</strong>输入补偿量（默认 <code>0</code>）。</li>
 </ul>
 </li>
 <li>填写下方尺寸与导程信息：<ul>
-<li><code>工件中径</code>：<code>20</code>，<code>工件大径</code>：<code>20.9</code></li>
-<li><code>工件螺距</code>：<code>20</code>，<code>工件头数</code>：<code>1</code></li>
+<li><code>工件中径</code>：<code>20</code>，<strong><code>工件小径</code></strong>：<code>19.1</code>（<code>内螺纹</code> 模式下第 2 项显示为 <code>工件小径</code>）；</li>
+<li><code>工件螺距</code>：<code>20</code>，<code>工件头数</code>：<code>1</code>。</li>
 </ul>
 </li>
 <li>点击 <code>保存文件</code> ➔ <code>选择文件</code>，路径设为 <code>D:/IGD_Workspace/BNS-2020-R/profile.dxf</code>，然后点击左下角 <strong><code>生成齿形文件</code></strong>：<ul>
@@ -815,20 +817,20 @@
 <li><code>滚轮圆弧半径</code>：<code>右:</code> <code>0.2</code>，<code>左:</code> <code>0.2</code>；</li>
 <li><code>齿高延长高度</code>：<code>0.1</code>；<code>齿根倒圆半径</code>：<code>右:</code> <code>0.2</code>，<code>左:</code> <code>0.2</code>；</li>
 <li><code>侧边修正</code>：<code>保持现状</code>（若存在孔口过切可改为 <code>均衡过切和残留</code> 或 <code>绝对禁止过切</code>）；</li>
-<li><code>拟合圆弧</code>：<code>是</code>（不勾选 <code>G3 ⇆ G2</code>）；注：在 <strong><code>模式-0</code></strong> 下，<code>最终曲线点密度</code>（<code>600</code>）、<code>螺旋面生成角度</code>（<code>90°</code>）、<code>拟合误差</code>（<code>1.0</code> = <code>0.1 μm</code>）与 <code>Siemens程序加密</code> 已自动隐藏并采用预设最优值，<code>水平延长</code> 默认禁用（<code>否</code>）；</li>
-<li>指定 <strong><code>输出程序路径</code></strong> 为 <code>D:/IGD_Workspace/BNS-2020-R/output</code>。</li>
+<li><code>拟合圆弧</code>：<code>是</code>（不勾选 <code>G3 ⇆ G2</code>；其余默认预设项无需手动干预）；</li>
+<li>指定 <strong><code>输出程序路径</code></strong> 为 <code>D:/IGD_Workspace/BNS-2020-R/output</code>；<strong><code>自动打开文件夹</code></strong> 默认为 <strong><code>是</code></strong>（完成后自动打开结果目录）。</li>
 </ul>
 </li>
 <li>切换至 <strong><code>高级参数</code></strong> ➔ <strong><code>程序信息</code></strong>：<ul>
 <li><code>程序头加载齿形信息</code>：<code>是</code>；</li>
-<li><code>程序模式</code>：<code>模式-0</code>（西门子 <code>.SPF</code>），<code>修整轴名称</code>：<code>水平:</code> <code>W</code>、<code>进刀:</code> <code>U</code>，<code>进刀方向</code>：<code>负向</code>。</li>
+<li><strong><code>程序模式</code></strong>：选择对应现场机床的西门子 <code>.SPF</code> 程序模式，确认 <code>修整轴名称</code> 与 <code>进刀方向</code> 与机床坐标系一致。</li>
 </ul>
 </li>
 </ol>
 <hr></hr>
 <h2 id="第三步：生成代码与视图复核">第三步：生成代码与视图复核</h2>
 <ol>
-<li>点击左下角 <strong><code>生成代码</code></strong>，等待后台进程池求解与圆弧拟合完成。</li>
+<li>点击左下角 <strong><code>生成代码</code></strong>，等待后台进程池求解与圆弧拟合完成（完成后将自动打开输出文件夹）。</li>
 <li>依次点击右下角 6 大视图按钮验收计算结果：<ul>
 <li><strong><code>加载图形</code></strong>：确认导入齿形连续闭合、左右对称；</li>
 <li><strong><code>间隔变化</code></strong>：检查各直径档位间修整轮廓过渡平顺无突变；</li>
@@ -838,7 +840,7 @@
 <li><strong><code>模拟计算</code></strong>：复核模拟反包络轮廓与理论目标齿形重合度及过切/残留统计；因 <code>profile-info.txt</code> 含 <code>钢球直径: 3.175</code>，画布自动叠加 <strong><code>Ø3.175</code></strong> 钢球、接触线、实际左/右接触角与 <code>标准/模拟钢球中心径</code>。</li>
 </ul>
 </li>
-<li>打开输出目录 <code>D:/IGD_Workspace/BNS-2020-R/output/CV_20_00-20_00-15_00/</code>，获取机床 <code>.SPF</code> 宏程序及全套 <code>.dxf</code> / <code>.html</code> 验证文件。</li>
+<li>在自动打开的 <code>CV_20_00-20_00-15_00/</code> 目录中，获取机床 <code>.SPF</code> 宏程序及全套 <code>.dxf</code> / <code>.html</code> 验证文件。</li>
 </ol>
 
                                 
@@ -883,7 +885,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"1.3 三分钟快速上手","level":"1.2.3","depth":2,"next":{"title":"2. 基本参数","level":"1.3","depth":1,"path":"2_basic_params/README.md","ref":"2_basic_params/README.md","articles":[{"title":"2.1 工件与螺旋参数","level":"1.3.1","depth":2,"path":"2_basic_params/workpiece_params.md","ref":"2_basic_params/workpiece_params.md","articles":[]},{"title":"2.2 DXF 导入与截面类型","level":"1.3.2","depth":2,"path":"2_basic_params/dxf_import.md","ref":"2_basic_params/dxf_import.md","articles":[]},{"title":"2.3 砂轮范围与安装角","level":"1.3.3","depth":2,"path":"2_basic_params/grinding_params.md","ref":"2_basic_params/grinding_params.md","articles":[]}]},"previous":{"title":"1.2 界面布局与交互","level":"1.2.2","depth":2,"path":"1_getting_started/ui_overview.md","ref":"1_getting_started/ui_overview.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"1_getting_started/quickstart.md","mtime":"2026-12-21T06:48:58.105Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-21T06:49:07.202Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"1.3 三分钟快速上手","level":"1.2.3","depth":2,"next":{"title":"2. 基本参数","level":"1.3","depth":1,"path":"2_basic_params/README.md","ref":"2_basic_params/README.md","articles":[{"title":"2.1 工件与螺旋参数","level":"1.3.1","depth":2,"path":"2_basic_params/workpiece_params.md","ref":"2_basic_params/workpiece_params.md","articles":[]},{"title":"2.2 DXF 导入与截面类型","level":"1.3.2","depth":2,"path":"2_basic_params/dxf_import.md","ref":"2_basic_params/dxf_import.md","articles":[]},{"title":"2.3 砂轮范围与安装角","level":"1.3.3","depth":2,"path":"2_basic_params/grinding_params.md","ref":"2_basic_params/grinding_params.md","articles":[]}]},"previous":{"title":"1.2 界面布局与交互","level":"1.2.2","depth":2,"path":"1_getting_started/ui_overview.md","ref":"1_getting_started/ui_overview.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"1_getting_started/quickstart.md","mtime":"2026-12-25T01:38:07.091Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-25T01:38:13.860Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

@@ -706,65 +706,62 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="63-空间曲线转换">6.3 空间曲线转换</h1>
-<p><strong><code>工具箱 -&gt; 曲线转换</code></strong> 通过三维等升距螺旋面解析投影，将同一齿形在 <strong><code>法向</code></strong>、<strong><code>轴向</code></strong> 与 <strong><code>端面(左)</code></strong> 三种空间平面之间精确互转。</p>
-<hr></hr>
-<h2 id="典型应用与参数配置">典型应用与参数配置</h2>
+<p><strong><code>工具箱 -&gt; 曲线转换</code></strong> 通过三维螺旋面解析投影，将同一齿形在 <strong><code>法向</code></strong>、<strong><code>轴向</code></strong> 与 <strong><code>端面(左)</code></strong> 三种截平面之间精确互转。</p>
 <p><img src="../images/tool_4_5_conversion_and_error_compare.png" alt="曲线转换与曲线误差对比原理图解"></img></p>
-<ul>
-<li><strong>常见转化场景</strong>：<ul>
-<li><code>端面(左)</code> ➔ <code>法向</code>：将 <code>绘图工具 -&gt; 蜗杆</code> 导出的端面蜗杆 DXF 转为 <code>法向</code> 曲线，用于后续 <code>车刀计算</code>；</li>
-<li><code>法向</code> ➔ <code>轴向</code>：将双圆弧法向理论齿形转为 <code>轴向</code> 曲线，便于直接对照轮廓仪轴向实测报告。</li>
-</ul>
-</li>
-</ul>
+<hr></hr>
+<h2 id="参数详解与设置要点">参数详解与设置要点</h2>
 <table>
 <thead>
 <tr>
 <th style="text-align:left">参数名称</th>
 <th style="text-align:left">选项 / 单位</th>
-<th style="text-align:left">配置说明</th>
+<th style="text-align:left">含义与设置要点</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left"><strong><code>原始曲线类型</code></strong> / <strong><code>目标曲线类型</code></strong></td>
 <td style="text-align:left"><code>法向</code> / <code>轴向</code> / <code>端面(左)</code></td>
-<td style="text-align:left">分别指定输入与输出截面类型（若两者相同且勾选 <code>镜像</code>，可用于同截面原位镜像）</td>
+<td style="text-align:left">• <code>法向</code> / <code>轴向</code>：以 <strong><code>Y = 0</code></strong> 为工件中径<br></br>• <code>端面(左)</code>：以工件轴心 <strong><code>(0, 0)</code></strong> 为原点<br></br>• <strong>同类型转换</strong>：直接返回副本，可配合 <code>镜像</code> 单独做镜像翻转</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>镜像</code></strong></td>
 <td style="text-align:left">复选框</td>
-<td style="text-align:left"><code>法向</code> / <code>轴向</code> 沿 Y 轴左右翻转，<code>端面(左)</code> 沿 X 轴上下翻转后再执行投影</td>
+<td style="text-align:left"><code>法向</code>/<code>轴向</code> 沿 Y 轴左右翻转（<code>X → −X</code>）；<code>端面(左)</code> 沿 X 轴上下翻转（<code>Y → −Y</code>）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>工件类型</code></strong> / <strong><code>螺纹旋向</code></strong></td>
 <td style="text-align:left"><code>内/外螺纹</code>、<code>右/左旋</code></td>
-<td style="text-align:left">确定径向增减极性与左右螺旋展开方向</td>
+<td style="text-align:left">确定径向增减极性与螺旋展开方向</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>工件中径</code></strong> / <strong><code>导程</code></strong></td>
 <td style="text-align:left">mm</td>
-<td style="text-align:left">基准直径（对应 <code>Y = 0</code>）与螺旋导程，输入后自动计算升角</td>
+<td style="text-align:left">基准直径与导程（多头填 <code>螺距 × 头数</code>）；修改失焦后自动重算 <code>螺旋升角</code></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>螺旋升角</code></strong></td>
 <td style="text-align:left"><code>°</code></td>
-<td style="text-align:left">默认勾选自动同步理论升角，也可取消勾选自定义倾斜截面角度</td>
+<td style="text-align:left">自动按 <code>arctan(导程 / (π × 中径))</code> 填入，也可手动修改为自定义截平面倾角</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>原始曲线文件</code></strong> / <strong><code>保存文件</code></strong></td>
+<td style="text-align:left"><strong><code>原始曲线文件</code></strong></td>
 <td style="text-align:left"><code>.dxf</code> 路径</td>
-<td style="text-align:left">若源图同目录存在 <code>*-info.txt</code>，将自动回填中径与导程</td>
+<td style="text-align:left">若同目录存在同名 <code>*-info.txt</code>，自动回填已有的<strong>中径、导程与旋向</strong>并重算升角（缺失项保持不变）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>保存文件</code></strong></td>
+<td style="text-align:left"><code>.dxf</code> 路径</td>
+<td style="text-align:left">输出 <code>&lt;文件名&gt;.dxf</code> 与双线对照 <code>&lt;文件名&gt;.html</code></td>
 </tr>
 </tbody>
 </table>
 <hr></hr>
-<h2 id="操作流程">操作流程</h2>
-<ol>
-<li>设定 <strong><code>原始曲线类型</code></strong> 与 <strong><code>目标曲线类型</code></strong>，加载 <strong><code>原始曲线文件</code></strong> 并核对中径、导程与旋向；</li>
-<li>指定 <strong><code>保存文件</code></strong> 路径，点击左下角 <strong><code>生成曲线转换文件</code></strong>；</li>
-<li>画布同屏叠加转换前后两条截面曲线，同目录输出 <code>&lt;文件名&gt;.dxf</code> 与 <code>&lt;文件名&gt;.html</code> 报告。</li>
-</ol>
+<h2 id="常见应用场景">常见应用场景</h2>
+<ul>
+<li><strong><code>端面(左)</code> ➔ <code>法向</code></strong>：将 <strong><code>绘图工具 -&gt; 蜗杆</code></strong> 输出的端面蜗杆 DXF 转为法向截形，供 <strong><code>工具箱 -&gt; 车刀计算</code></strong> 使用；</li>
+<li><strong><code>法向</code> ➔ <code>轴向</code></strong>：将双圆弧法向理论齿形转为轴向截面，对照轮廓仪轴向实测曲线。</li>
+</ul>
 
                                 
                                 </section>
@@ -808,7 +805,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"6.3 空间曲线转换","level":"1.7.3","depth":2,"next":{"title":"6.4 曲线误差对比","level":"1.7.4","depth":2,"path":"6_toolbox_analysis/error_compare.md","ref":"6_toolbox_analysis/error_compare.md","articles":[]},"previous":{"title":"6.2 滚道曲线计算","level":"1.7.2","depth":2,"path":"6_toolbox_analysis/rollpath_calc.md","ref":"6_toolbox_analysis/rollpath_calc.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"6_toolbox_analysis/curve_conversion.md","mtime":"2026-12-21T06:48:58.106Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-21T06:49:07.202Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"6.3 空间曲线转换","level":"1.7.3","depth":2,"next":{"title":"6.4 曲线误差对比","level":"1.7.4","depth":2,"path":"6_toolbox_analysis/error_compare.md","ref":"6_toolbox_analysis/error_compare.md","articles":[]},"previous":{"title":"6.2 滚道曲线计算","level":"1.7.2","depth":2,"path":"6_toolbox_analysis/rollpath_calc.md","ref":"6_toolbox_analysis/rollpath_calc.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"6_toolbox_analysis/curve_conversion.md","mtime":"2026-12-25T01:38:07.091Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-25T01:38:13.860Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

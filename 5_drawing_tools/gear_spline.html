@@ -706,78 +706,106 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="54-渐开线齿轮与花键">5.4 渐开线齿轮与花键</h1>
-<p><strong><code>绘图工具 -&gt; 齿轮 -&gt; 渐开线</code></strong> 用于生成标准或变位直/斜圆柱齿轮及渐开线花键（如 <code>SPL-60T</code>）的端面齿槽 DXF。</p>
-<hr></hr>
-<h2 id="渐开线类型-与-齿高模式"><code>渐开线类型</code> 与 <code>齿高模式</code></h2>
+<p><strong><code>绘图工具 -&gt; 齿轮 -&gt; 渐开线</code></strong> 用于生成标准/变位直齿轮、斜齿轮及渐开线花键（如 <code>SPL-60T</code>）的端面齿槽 DXF。</p>
 <p><img src="../images/draw_gear_spline_involute.png" alt="渐开线齿轮与花键参数化建模及齿高模式对比"></img></p>
-<ul>
-<li><strong><code>齿轮</code></strong>（默认）：开放 <code>齿高模式</code> 选择：<ul>
-<li><strong><code>设置直径</code></strong>：直接输入 <code>齿顶圆直径</code>（<code>da</code>）与 <code>齿根圆直径</code>（<code>df</code>）；</li>
-<li><strong><code>设置系数</code></strong>：输入无量纲 <code>齿顶高系数</code>（<code>ha*</code>）与 <code>顶隙系数</code>（<code>c*</code>）由公式自动推算。</li>
-</ul>
-</li>
-<li><strong><code>花键</code></strong>：面向 DIN 5480 / GB/T 3478 花键，固定按 <code>齿顶圆直径</code> 与 <code>齿根圆直径</code> 控制边界（隐藏 <code>齿高模式</code>）。</li>
-</ul>
 <hr></hr>
-<h2 id="参数配置表">参数配置表</h2>
+<h2 id="渐开线类型（齿轮-vs-花键）"><code>渐开线类型</code>（<code>齿轮</code> vs <code>花键</code>）</h2>
 <table>
 <thead>
 <tr>
-<th style="text-align:left">参数名称</th>
-<th style="text-align:left">单位</th>
-<th style="text-align:left">工程含义与设置要点</th>
+<th style="text-align:left">类型</th>
+<th style="text-align:left">执行标准与齿高方式</th>
+<th style="text-align:left">界面差异</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><strong><code>法向模数</code></strong></td>
-<td style="text-align:left">mm</td>
-<td style="text-align:left">齿轮或花键法向模数（&gt; 0）</td>
+<td style="text-align:left"><strong><code>齿轮</code></strong>（默认）</td>
+<td style="text-align:left">按 ISO/DIN 标准圆柱齿轮生成，支持切换 <strong><code>齿高模式</code></strong>：<br></br>• <strong><code>设置系数</code></strong>：按 <code>ha*</code>、<code>c*</code> 计算齿顶/齿根圆<br></br>• <strong><code>设置直径</code></strong>：直接输入图纸 <code>da</code>、<code>df</code>，自动反算等效系数</td>
+<td style="text-align:left">显示 <code>齿高模式</code> 与对应系数/直径输入框</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>齿数</code></strong></td>
-<td style="text-align:left">正整数</td>
-<td style="text-align:left">总齿数（如 <code>SPL-60T</code> 填 <code>60</code>）</td>
+<td style="text-align:left"><strong><code>花键</code></strong></td>
+<td style="text-align:left">按 <strong>DIN 5480</strong> 根据法向压力角（<strong><code>30°</code> / <code>37.5°</code> / <code>45°</code></strong>）自动确定齿顶高与齿根高</td>
+<td style="text-align:left">自动隐藏 <code>齿高模式</code> 与齿高调节项</td>
+</tr>
+</tbody>
+</table>
+<hr></hr>
+<h2 id="参数详解与设置要点">参数详解与设置要点</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">参数名称</th>
+<th style="text-align:center">单位</th>
+<th style="text-align:left">工程含义、公式与设置要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong><code>法向模数</code></strong>（<code>mn</code>）</td>
+<td style="text-align:center">mm</td>
+<td style="text-align:left">斜齿轮自动按 <strong><code>mt = mn / cos(β)</code></strong> 换算端面模数，直齿轮两者相等</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>法向压力角</code></strong> + <code>#6bb1aa</code></td>
-<td style="text-align:left"><code>°</code></td>
-<td style="text-align:left">齿轮常取 <code>20</code>，花键常取 <code>30</code> 或 <code>37.5</code>；右侧青绿框分别微调右/左齿面角度</td>
+<td style="text-align:left"><strong><code>齿数</code></strong>（<code>z</code>）</td>
+<td style="text-align:center">正整数</td>
+<td style="text-align:left">决定端面分度圆直径 <strong><code>d = mt × z</code></strong></td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>螺旋角</code></strong> + <strong><code>螺纹旋向</code></strong></td>
-<td style="text-align:left"><code>°</code></td>
-<td style="text-align:left">直齿/直花键填 <code>0</code>；斜齿轮填分度圆螺旋角并选 <code>右旋</code>/<code>左旋</code></td>
+<td style="text-align:left"><strong><code>法向压力角</code></strong>（<code>αn</code>）</td>
+<td style="text-align:center"><code>°</code></td>
+<td style="text-align:left">齿轮常用 <strong><code>20°</code></strong>；花键常用 <strong><code>30°</code> / <code>37.5°</code> / <code>45°</code></strong></td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>变位系数</code></strong> + <code>#6bb1aa</code></td>
-<td style="text-align:left">无量纲</td>
-<td style="text-align:left">设计法向变位系数（标准填 <code>0</code>），右侧青绿框可微调磨深</td>
+<td style="text-align:left"><strong>压力角微调</strong>（绿底框）</td>
+<td style="text-align:center"><code>°</code></td>
+<td style="text-align:left">右（<code>X &lt; 0</code>）/ 左（<code>X &gt; 0</code>）独立微调（<code>实际 = 理论 + 修正</code>）<br></br><strong>注意：基准齿槽宽统一按右侧压力角计算</strong></td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>齿厚系数</code></strong> + <code>#6bb1aa</code></td>
-<td style="text-align:left">无量纲</td>
-<td style="text-align:left">默认 <code>0.5</code>；用右侧青绿框微调公法线 <code>Wk</code> 或跨棒距 <code>M</code></td>
+<td style="text-align:left"><strong><code>螺旋角</code></strong>（<code>β</code>）+ <strong><code>旋向</code></strong></td>
+<td style="text-align:center"><code>°</code></td>
+<td style="text-align:left">直齿/直花键填 <strong><code>0</code></strong>；斜齿轮填实际螺旋角（<code>导程 = π·d / tan β</code>）</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>齿高调节</code></strong></td>
-<td style="text-align:left">mm/系数</td>
-<td style="text-align:left">填入 <code>da</code>/<code>df</code> 或 <code>ha*</code>/<code>c*</code></td>
+<td style="text-align:left"><strong><code>变位系数</code></strong>（<code>x</code>）+ 绿底框</td>
+<td style="text-align:center">无量纲</td>
+<td style="text-align:left">标准填 <strong><code>0</code></strong>；正变位增厚齿厚并抬高齿顶/齿根，负变位相反</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>修整延长</code></strong> / <strong><code>齿顶倒圆半径</code></strong></td>
-<td style="text-align:left">mm</td>
-<td style="text-align:left">齿顶以外延伸余量与砂轮齿顶（齿槽根部）<code>右:</code>/<code>左:</code> 圆角半径</td>
+<td style="text-align:left"><strong><code>齿厚系数</code></strong> + 绿底框</td>
+<td style="text-align:center">无量纲</td>
+<td style="text-align:left">默认 <strong><code>0.5</code></strong>（齿厚:槽宽 = 1:1）；<br></br>• <strong><code>&lt; 0.5</code></strong>：减薄齿厚（留啮合侧隙）<br></br>• <strong><code>&gt; 0.5</code></strong>：加厚齿厚（留粗加工/热前磨量）</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>保存文件</code></strong></td>
-<td style="text-align:left">路径</td>
-<td style="text-align:left">目标端面 <code>.dxf</code> 路径</td>
+<td style="text-align:left"><strong><code>齿顶高系数</code></strong>（<code>ha*</code>）</td>
+<td style="text-align:center">无量纲</td>
+<td style="text-align:left">仅齿轮 <code>设置系数</code> 显示：<strong><code>1.0</code></strong> 标准齿，<strong><code>0.8</code></strong> 短齿</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>顶隙系数</code></strong>（<code>c*</code>）</td>
+<td style="text-align:center">无量纲</td>
+<td style="text-align:left">仅齿轮 <code>设置系数</code> 显示：齿轮标准通常取 <strong><code>0.25</code></strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>da</code> / <code>df</code></strong></td>
+<td style="text-align:center">mm</td>
+<td style="text-align:left">仅齿轮 <code>设置直径</code> 显示：直接填入外圆直径 <code>da</code> 与沟底直径 <code>df</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>修整延长</code></strong></td>
+<td style="text-align:center">mm</td>
+<td style="text-align:left">沿齿顶方向（槽口延伸方向）额外加长轮廓便于切入避空，支持正负值（默认 <code>0</code>）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>齿顶倒圆半径</code></strong></td>
+<td style="text-align:center">mm</td>
+<td style="text-align:left">齿槽端部右（<code>X &lt; 0</code>）/ 左（<code>X &gt; 0</code>）角圆角，填 <code>0</code> 不倒圆</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li><strong><code>基本参数</code> 自动联动</strong>：伴随文件 <code>*-info.txt</code> 自动将 <code>DXF 齿形类型</code> 设为 <strong><code>端面(左)</code></strong>，并写入分度圆直径与等效导程。</li>
+<li><strong>自动联动</strong>：伴随文件 <code>*-info.txt</code> 自动标注 <code>DXF 齿形类型 = 端面(左)</code>，并写入分度圆直径与导程。</li>
 </ul>
 
                                 
@@ -822,7 +850,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"5.4 渐开线齿轮与花键","level":"1.6.4","depth":2,"next":{"title":"5.5 七种标准蜗杆建模","level":"1.6.5","depth":2,"path":"5_drawing_tools/worm_profiles.md","ref":"5_drawing_tools/worm_profiles.md","articles":[]},"previous":{"title":"5.3 XY 点位文件转换","level":"1.6.3","depth":2,"path":"5_drawing_tools/xy_points_file.md","ref":"5_drawing_tools/xy_points_file.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"5_drawing_tools/gear_spline.md","mtime":"2026-12-21T06:48:58.106Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-21T06:49:07.202Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"5.4 渐开线齿轮与花键","level":"1.6.4","depth":2,"next":{"title":"5.5 七种标准蜗杆建模","level":"1.6.5","depth":2,"path":"5_drawing_tools/worm_profiles.md","ref":"5_drawing_tools/worm_profiles.md","articles":[]},"previous":{"title":"5.3 XY 点位文件转换","level":"1.6.3","depth":2,"path":"5_drawing_tools/xy_points_file.md","ref":"5_drawing_tools/xy_points_file.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"5_drawing_tools/gear_spline.md","mtime":"2026-12-25T01:38:07.091Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-25T01:38:13.860Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

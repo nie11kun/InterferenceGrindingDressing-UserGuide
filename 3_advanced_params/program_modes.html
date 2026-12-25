@@ -706,167 +706,90 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="33-程序模式与修整轴">3.3 程序模式与修整轴</h1>
-<p>在 <strong><code>高级参数 -&gt; 程序信息</code></strong> 中配置宏程序注释头、数控 <strong><code>程序模式</code></strong>，以及修整水平轴、进刀轴名称和切入极性。</p>
+<p>在 <strong><code>高级参数 -&gt; 程序信息</code></strong> 中设置程序头部注释、选择与当前机床对应的 <strong><code>程序模式</code></strong>，并核对机床变量、修整轴名称与进刀方向。</p>
 <hr></hr>
-<h2 id="程序头配置">程序头配置</h2>
-<ul>
-<li><strong><code>程序头信息</code></strong>：支持多行备注（图号、批次、砂轮粒度等），生成时自动添加对应数控系统注释前缀（Siemens <code>;</code>、Fanuc <code>(...)</code>、Syntec <code>//</code>）；</li>
-<li><strong><code>程序头加载齿形信息</code>（<code>否</code> / <code>是</code>）</strong>：设为 <strong><code>是</code></strong> 时自动将全部主参数、补偿量及 <code>*-info.txt</code> 几何摘要写入代码头部，方便机台核对。</li>
-</ul>
-<hr></hr>
-<h2 id="参数动态显示与折叠机制（v3241）">参数动态显示与折叠机制（v3.24.1）</h2>
-<p>IGD 采用五级配置优先级：<strong><code>界面初始状态 &lt; ui_config.py &lt; mode_common &lt; mode_X &lt; 平台约束</code></strong>。</p>
-<ul>
-<li><strong>通用默认隐藏（<code>mode_common</code>）</strong>：所有模式下默认隐藏并折叠 <code>最终曲线点密度</code>（<code>600</code>）、<code>螺旋面生成角度</code>（<code>90°</code>）、<code>拟合误差</code>（<code>1.0</code> = <code>0.1 μm</code>）、<code>Siemens程序加密</code>（<code>0</code>）、<code>当前修整侧变量</code>（<code>SIDE</code>）与 <code>读取程序信息变量</code>（<code>INFO</code>）；其中后两项仅在特定模板中按需显式恢复显示。</li>
-<li><strong><code>水平延长</code> 解锁清单</strong>：默认置灰禁用（<code>否</code> / <code>0.0</code>），仅在 <strong><code>模式-7</code>、<code>模式-9</code>、<code>模式-10</code>、<code>模式-98</code>、<code>模式-99</code>、<code>模式-100</code></strong> 中解锁可编辑。</li>
-<li><strong>单直径标签动态改名与同步</strong>：切换至 <code>模式-10</code> 或 <code>模式-99</code> 时，自动隐藏 <code>最小砂轮直径</code>/<code>砂轮杆偏移工件中心最小距离</code> 与 <code>砂轮直径间隔</code>，将保留项改名为 <strong><code>砂轮直径</code></strong> / <strong><code>砂轮杆偏移工件中心距离</code></strong>，并在后台自动同步 <code>min = max</code>。</li>
-</ul>
-<hr></hr>
-<h2 id="14-种程序模式对照">14 种程序模式对照</h2>
-<p>IGD 共内置 <strong>14 种 <code>程序模式</code></strong>，覆盖 <strong>Siemens</strong>、<strong>Fanuc</strong>、<strong>Syntec（新代）</strong> 及单直径纯 DXF 模式（<code>模式-10</code> / <code>模式-99</code>）：</p>
+<h2 id="1-程序头配置">1. 程序头配置</h2>
 <table>
 <thead>
 <tr>
-<th style="text-align:left"><code>程序模式</code></th>
-<th style="text-align:left">数控系统与文件后缀</th>
-<th style="text-align:left">默认直径变量</th>
-<th style="text-align:left">默认轴名 (<code>水平</code>/<code>进刀</code>)</th>
-<th style="text-align:left">默认 <code>进刀方向</code></th>
-<th style="text-align:left">特征与界面联动</th>
+<th style="text-align:left">参数名称</th>
+<th style="text-align:left">设置说明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><strong><code>模式-0</code></strong></td>
-<td style="text-align:left">Siemens (<code>.SPF</code>/<code>.CPF</code>)</td>
-<td style="text-align:left"><code>DRESSER[24]</code> <em>(固定)</em></td>
-<td style="text-align:left"><code>W</code> / <code>U</code> <em>(可改)</em></td>
-<td style="text-align:left"><code>负向</code> <em>(可改)</em></td>
-<td style="text-align:left">标准通用模板：显式显示 <code>DRESSER[44]</code>（修整侧）与 <code>DRESSER[40]</code>（读信息，均禁用）；<code>水平延长</code> 禁用</td>
+<td style="text-align:left"><strong><code>程序头信息</code></strong></td>
+<td style="text-align:left">支持填写多行工艺备注（如零件号、图纸版本、砂轮粒度等），生成代码时自动按目标数控系统添加对应注释符</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>模式-1</code></strong></td>
-<td style="text-align:left">Siemens (<code>.SPF</code>/<code>.CPF</code>)</td>
-<td style="text-align:left"><code>_OVR[167]</code> <em>(固定)</em></td>
-<td style="text-align:left"><code>Y</code> / <code>X</code> <em>(固定)</em></td>
-<td style="text-align:left"><code>负向</code> <em>(固定)</em></td>
-<td style="text-align:left">含完整换刀与修整头尾循环，默认勾选 <code>G3 ⇆ G2</code>（固定）；<code>水平延长</code> 禁用</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong><code>模式-2</code></strong></td>
-<td style="text-align:left">Siemens (<code>.SPF</code>/<code>.CPF</code>)</td>
-<td style="text-align:left"><code>DRESSER[1]</code> <em>(固定)</em></td>
-<td style="text-align:left"><code>W</code> / <code>X</code> <em>(固定)</em></td>
-<td style="text-align:left"><code>负向</code> <em>(固定)</em></td>
-<td style="text-align:left">西门子专用模板 A：显式显示 <code>DRESSER[43]</code>（读信息，禁用）；隐藏修整侧变量，<code>水平延长</code> 禁用</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong><code>模式-3</code></strong></td>
-<td style="text-align:left">Siemens (<code>.SPF</code>/<code>.CPF</code>)</td>
-<td style="text-align:left"><code>REPAIR[8]</code> <em>(固定)</em></td>
-<td style="text-align:left"><code>Y</code> / <code>X</code> <em>(固定)</em></td>
-<td style="text-align:left"><code>负向</code> <em>(固定)</em></td>
-<td style="text-align:left">西门子专用模板 B（<code>REPAIR[8]</code> 实时砂轮直径）；<code>水平延长</code> 禁用</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong><code>模式-4</code></strong></td>
-<td style="text-align:left">Siemens (<code>.SPF</code>/<code>.CPF</code>)</td>
-<td style="text-align:left"><code>R9</code> <em>(固定)</em></td>
-<td style="text-align:left"><code>W</code> / <code>V</code> <em>(固定)</em></td>
-<td style="text-align:left"><code>负向</code> <em>(固定)</em></td>
-<td style="text-align:left">R 参数多道修整循环模板（含 <code>STRIM / RECALVAR / TRIMEND</code>）；<code>水平延长</code> 禁用</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong><code>模式-5</code></strong></td>
-<td style="text-align:left">Fanuc (<code>O2010</code>)</td>
-<td style="text-align:left"><code>#603</code> <em>(固定)</em></td>
-<td style="text-align:left"><code>Z</code> / <code>X</code> <em>(固定)</em></td>
-<td style="text-align:left"><code>正向</code> <em>(固定)</em></td>
-<td style="text-align:left">发那科标准模板 A（<code>IF[#550 GE ...] GOTO</code>）：隐藏 <code>程序头信息</code>/<code>程序头加载齿形信息</code>；<code>水平延长</code> 禁用</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong><code>模式-6</code></strong></td>
-<td style="text-align:left">Syntec (<code>O2010.txt</code>)</td>
-<td style="text-align:left"><code>#340</code> <em>(固定)</em></td>
-<td style="text-align:left"><code>Y</code> / <code>X</code> <em>(固定)</em></td>
-<td style="text-align:left"><code>负向</code> <em>(固定)</em></td>
-<td style="text-align:left">新代宏模板（含 <code>%@MACRO</code> 与 <code>:=</code> 赋值语法）；<code>水平延长</code> 禁用</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong><code>模式-7</code></strong></td>
-<td style="text-align:left">Fanuc (<code>O2010</code>)</td>
-<td style="text-align:left"><code>#603</code> <em>(固定)</em></td>
-<td style="text-align:left"><code>Z</code> / <code>X</code> <em>(固定)</em></td>
-<td style="text-align:left"><code>正向</code> <em>(固定)</em></td>
-<td style="text-align:left">发那科标准模板 B（带 <code>#122=100</code> 行号步进）：隐藏程序头相关项，<strong>解锁 <code>水平延长</code></strong></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong><code>模式-8</code></strong></td>
-<td style="text-align:left">Siemens (<code>.SPF</code>/<code>.CPF</code>)</td>
-<td style="text-align:left"><code>R40</code> <em>(固定)</em></td>
-<td style="text-align:left"><code>W</code> / <code>V</code> <em>(固定)</em></td>
-<td style="text-align:left"><code>负向</code> <em>(固定)</em></td>
-<td style="text-align:left">西门子双滚轮定位模板（含 <code>R52~R55</code> 基准偏移）；<code>水平延长</code> 禁用</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong><code>模式-9</code></strong></td>
-<td style="text-align:left">Fanuc (<code>O2010</code>)</td>
-<td style="text-align:left"><code>#603</code> <em>(固定)</em></td>
-<td style="text-align:left"><code>Z</code> / <code>X</code> <em>(固定)</em></td>
-<td style="text-align:left"><code>负向</code> <em>(固定)</em></td>
-<td style="text-align:left">默认勾选 <code>G3 ⇆ G2</code>（固定），X 轴直径编程（×2），进给变量 <code>#604</code>；隐藏程序头项，<strong>解锁 <code>水平延长</code></strong></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong><code>模式-10</code></strong></td>
-<td style="text-align:left">仅输出 DXF (<code>.dxf</code>)</td>
-<td style="text-align:left"><em>自动隐藏</em></td>
-<td style="text-align:left"><em>自动隐藏</em></td>
-<td style="text-align:left"><em>自动隐藏</em></td>
-<td style="text-align:left">单直径纯 DXF 模式：隐藏最小距离/直径、<code>砂轮直径间隔</code>、变量/轴名/<code>G3 ⇆ G2</code>/程序头项，标签动态改名为 <code>砂轮直径</code>/<code>砂轮杆偏移工件中心距离</code>（自动同步 <code>min=max</code>），<strong>解锁 <code>水平延长</code></strong>，支持 <code>拟合圆弧</code></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong><code>模式-98</code></strong></td>
-<td style="text-align:left">Fanuc 自定义 (<code>O2010</code>)</td>
-<td style="text-align:left"><code>#603</code> <em>(可改)</em></td>
-<td style="text-align:left"><code>Z</code> / <code>X</code> <em>(可改)</em></td>
-<td style="text-align:left"><code>正向</code> <em>(可改)</em></td>
-<td style="text-align:left">发那科开放自定义模式：隐藏程序头项，<strong>解锁 <code>水平延长</code></strong></td>
-</tr>
-<tr>
-<td style="text-align:left"><strong><code>模式-99</code></strong></td>
-<td style="text-align:left">仅输出 DXF (<code>.dxf</code>)</td>
-<td style="text-align:left"><em>自动隐藏</em></td>
-<td style="text-align:left"><em>自动隐藏</em></td>
-<td style="text-align:left"><em>自动隐藏</em></td>
-<td style="text-align:left">单直径纯 DXF 模式：隐藏最小距离/直径、<code>砂轮直径间隔</code>、变量/轴名/<code>G3 ⇆ G2</code>/程序头项，标签动态改名为 <code>砂轮直径</code>/<code>砂轮杆偏移工件中心距离</code>（自动同步 <code>min=max</code>），<strong>解锁 <code>水平延长</code></strong>，保留圆弧拟合结果 DXF</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong><code>模式-100</code></strong></td>
-<td style="text-align:left">Siemens 自定义 (<code>.SPF</code>/<code>.CPF</code>)</td>
-<td style="text-align:left"><code>DRESSER[24]</code> <em>(可改)</em></td>
-<td style="text-align:left"><code>W</code> / <code>U</code> <em>(可改)</em></td>
-<td style="text-align:left"><code>负向</code> <em>(可改)</em></td>
-<td style="text-align:left">西门子全开放自定义模式：<strong>解锁 <code>水平延长</code></strong>，自由修改变量、轴名与极性</td>
+<td style="text-align:left"><strong><code>程序头加载齿形信息</code></strong></td>
+<td style="text-align:left">设为 <strong><code>是</code></strong> 时，自动读取输入 DXF 同名的 <strong><code>*-info.txt</code></strong> 文件并以注释形式写入程序头，便于机台核对设计参数与来源；无需附带说明时保持 <strong><code>否</code></strong></td>
 </tr>
 </tbody>
 </table>
 <hr></hr>
-<h2 id="修整轴名称与进刀极性">修整轴名称与进刀极性</h2>
-<p><img src="../images/param_cnc_axes_and_g2g3.png" alt="修整轴名称、进刀方向与 G2/G3 圆弧插补极性关系"></img></p>
+<h2 id="2-程序模式-选择说明">2. <code>程序模式</code> 选择说明</h2>
 <ul>
-<li><strong>允许自定义模式</strong>：<code>模式-0</code>、<code>模式-98</code>、<code>模式-100</code>；</li>
-<li><strong><code>修整轴名称</code></strong>：<ul>
-<li><code>水平:</code> 沿砂轮轴线方向轴（常见 <code>W</code>、<code>Z</code>、<code>Y</code>）；</li>
-<li><code>进刀:</code> 沿砂轮径向切入轴（常见 <code>U</code>、<code>V</code>、<code>X</code>）；</li>
+<li><strong>含义</strong>：选择与现场机床对应的数控程序输出格式与后置模板（覆盖西门子、发那科、新代及仅输出单直径轮廓 DXF 等常用场景）。</li>
+<li><strong>设置方法</strong>：<ul>
+<li>请直接按现场实际交付的机床配置选择对应模式；</li>
+<li>切换模式后，软件会自动匹配该机床默认的<strong>轴名、进刀方向、圆弧指令方向与系统变量</strong>；</li>
+<li>若所选模式不涉及某项参数（如固定模板参数，或纯轮廓 DXF 模式中的最小直径、直径间隔与变量名），界面会自动将其<strong>锁定置灰或隐藏</strong>，现场人员无需手动修改。</li>
 </ul>
 </li>
-<li><strong><code>进刀方向</code></strong>：<ul>
-<li><code>负向</code>：切入砂轮时进刀坐标减小（常规后置修整器）；</li>
-<li><code>正向</code>：切入砂轮时进刀坐标增大（常见前置修整器）；</li>
+</ul>
+<blockquote>
+<p><strong>提示</strong>：仅用于检图或导入 CAM 编程时，可选择单直径轮廓导出模式（不生成 G 代码，仅输出 DXF 与分析文件）；需要上机修整时，请切回对应机床的数控程序模式。</p>
+</blockquote>
+<hr></hr>
+<h2 id="3-机床系统变量">3. 机床系统变量</h2>
+<p>以下变量项仅在当前程序模式显示并允许修改时按机床约定填写；<strong>若显示为灰色锁定状态，表示当前模式已自动预设，无需改动</strong>。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">参数名称</th>
+<th style="text-align:left">含义与取值说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong><code>当前砂轮直径变量</code></strong></td>
+<td style="text-align:left">机床上存储“当前砂轮直径”的系统变量名；程序运行时依据该值自动跳转至对应直径的修整轨迹段</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>当前修整侧变量(0右/1左)</code></strong></td>
+<td style="text-align:left">机床上指定修整侧的变量名：<strong><code>0</code></strong> = 执行右侧修整，<strong><code>1</code></strong> = 执行左侧修整</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>读取程序信息变量(1读取)</code></strong></td>
+<td style="text-align:left">变量值为 <strong><code>1</code></strong> 时，子程序不执行实际修整走刀，仅将当前直径对应的起终点角度、坐标等参数回写至机床变量后返回</td>
+</tr>
+</tbody>
+</table>
+<hr></hr>
+<h2 id="4-修整轴名称-与-进刀方向">4. <code>修整轴名称</code> 与 <code>进刀方向</code></h2>
+<p><img src="../images/param_cnc_axes_and_g2g3.png" alt="修整轴名称、进刀方向与 G2/G3 圆弧插补极性关系"></img></p>
+<h3 id="修整轴名称"><code>修整轴名称</code></h3>
+<ul>
+<li><strong>格式要求</strong>：不能包含空格；已自动锁定时无需修改，允许自定义时请与机床实际轴名完全一致。</li>
+<li><strong>对应关系</strong>：<ul>
+<li><strong><code>水平:</code></strong>：沿砂轮轴向（齿宽方向，对应<strong>轮廓 X</strong>）移动的坐标轴名称；</li>
+<li><strong><code>进刀:</code></strong>：沿砂轮径向（切深方向，对应<strong>轮廓 Y</strong>）进给的坐标轴名称。</li>
 </ul>
 </li>
-<li><strong>极性影响</strong>：修改 <code>进刀方向</code> 会同步反转进刀坐标、圆弧圆心（<code>I/J/K</code> 或 <code>CR=</code>）符号及部分圆弧顺逆方向，更换机床模板后务必在 <strong><code>模拟计算</code></strong> 视图和机床空跑画面中二次确认。</li>
 </ul>
+<h3 id="进刀方向"><code>进刀方向</code></h3>
+<ul>
+<li><strong>含义</strong>：修整滚轮切入砂轮（向齿根进给）时进刀轴坐标的增减方向。</li>
+<li><strong>选项对比</strong>：<ul>
+<li><strong><code>正向 (+1)</code></strong>：进刀轴坐标增大表示切入砂轮；</li>
+<li><strong><code>负向 (-1)</code></strong>：进刀轴坐标减小表示切入砂轮。</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>安全警示</strong>：<strong><code>进刀方向</code> 设反会导致修整轮廓倒置甚至撞机！</strong> 首次切换模板或修改轴定义后，务必先在右侧 <strong><code>模拟计算</code></strong> 视图确认形状，并在机床上单段空跑核对方向后再正式修整。</p>
+</blockquote>
 
                                 
                                 </section>
@@ -910,7 +833,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"3.3 程序模式与修整轴","level":"1.4.3","depth":2,"next":{"title":"4. 画布视图与输出文件","level":"1.5","depth":1,"path":"4_plots_and_outputs/README.md","ref":"4_plots_and_outputs/README.md","articles":[{"title":"4.1 六大计算结果视图","level":"1.5.1","depth":2,"path":"4_plots_and_outputs/canvas_views.md","ref":"4_plots_and_outputs/canvas_views.md","articles":[]},{"title":"4.2 输出文件与代码结构","level":"1.5.2","depth":2,"path":"4_plots_and_outputs/output_files.md","ref":"4_plots_and_outputs/output_files.md","articles":[]}]},"previous":{"title":"3.2 特殊工艺开关","level":"1.4.2","depth":2,"path":"3_advanced_params/special_modes.md","ref":"3_advanced_params/special_modes.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"3_advanced_params/program_modes.md","mtime":"2026-12-21T06:48:58.105Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-21T06:49:07.202Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"3.3 程序模式与修整轴","level":"1.4.3","depth":2,"next":{"title":"4. 画布视图与输出文件","level":"1.5","depth":1,"path":"4_plots_and_outputs/README.md","ref":"4_plots_and_outputs/README.md","articles":[{"title":"4.1 六大计算结果视图","level":"1.5.1","depth":2,"path":"4_plots_and_outputs/canvas_views.md","ref":"4_plots_and_outputs/canvas_views.md","articles":[]},{"title":"4.2 输出文件与代码结构","level":"1.5.2","depth":2,"path":"4_plots_and_outputs/output_files.md","ref":"4_plots_and_outputs/output_files.md","articles":[]}]},"previous":{"title":"3.2 特殊工艺开关","level":"1.4.2","depth":2,"path":"3_advanced_params/special_modes.md","ref":"3_advanced_params/special_modes.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"3_advanced_params/program_modes.md","mtime":"2026-12-25T01:38:07.091Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-25T01:38:13.860Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

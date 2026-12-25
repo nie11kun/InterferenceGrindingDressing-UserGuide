@@ -706,125 +706,143 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="55-七种标准蜗杆建模">5.5 七种标准蜗杆建模</h1>
-<p><strong><code>绘图工具 -&gt; 蜗杆</code></strong> 按 DIN 3975 / GB/T 10085 标准提供 5 大类共 7 种精密圆柱蜗杆端面齿形建模。</p>
+<p><strong><code>绘图工具 -&gt; 蜗杆</code></strong> 提供 5 大类共 7 种标准圆柱蜗杆的端面齿形建模。</p>
+<p><img src="../images/draw_worm_7_types_overview.png" alt="蜗杆 5 大类 7 种标准包络齿形成形机理与界面导航"></img></p>
 <hr></hr>
 <h2 id="七种蜗杆类型一览">七种蜗杆类型一览</h2>
-<p><img src="../images/draw_worm_7_types_overview.png" alt="蜗杆 5 大类 7 种标准包络齿形成形机理与界面导航"></img></p>
 <table>
 <thead>
 <tr>
-<th style="text-align:left">二级标签页</th>
-<th style="text-align:left">三级标签页</th>
+<th style="text-align:left">二级 / 三级标签</th>
 <th style="text-align:center">代号</th>
-<th style="text-align:left">成形机理与专属参数</th>
+<th style="text-align:left">定义基准与专属参数</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left"><strong><code>渐开线(ZI)</code></strong></td>
-<td style="text-align:left">—</td>
 <td style="text-align:center"><strong>ZI</strong></td>
-<td style="text-align:left">渐开线螺旋面蜗杆（高精分度用）</td>
+<td style="text-align:left">法向压力角；渐开线螺旋面（高精分度）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>阿基米德(ZA)</code></strong></td>
-<td style="text-align:left">—</td>
 <td style="text-align:center"><strong>ZA</strong></td>
-<td style="text-align:left">轴向截面直线廓形；定义 <strong><code>轴向压力角</code></strong></td>
+<td style="text-align:left"><strong><code>轴向压力角</code></strong>；轴向截面为直线</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>法向直廓(ZN)</code></strong></td>
-<td style="text-align:left"><strong><code>齿槽法向(ZN1)</code></strong></td>
+<td style="text-align:left"><strong><code>法向直廓(ZN) -&gt; 齿槽法向(ZN1)</code></strong></td>
 <td style="text-align:center"><strong>ZN1</strong></td>
-<td style="text-align:left">法向截面直线廓形，便于车削与通用磨削</td>
+<td style="text-align:left">法向压力角；法向截面为直线</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>圆弧圆柱(ZC)</code></strong></td>
-<td style="text-align:left"><strong><code>圆环面包络(ZC1)</code></strong></td>
+<td style="text-align:left"><strong><code>圆弧圆柱(ZC) -&gt; 圆环面包络(ZC1)</code></strong></td>
 <td style="text-align:center"><strong>ZC1</strong></td>
-<td style="text-align:left">凸圆弧盘砂轮包络（如 <code>ZC1-9808</code>）；专属 <strong><code>圆弧半径</code></strong> 与 <strong><code>标准砂轮直径</code></strong></td>
+<td style="text-align:left">法向压力角 + <strong><code>圆弧半径 ρ</code></strong>（成形砂轮截形上）+ <strong><code>标准砂轮直径</code></strong>（默认 <code>500</code>）</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>圆弧圆柱(ZC)</code></strong></td>
-<td style="text-align:left"><strong><code>特定交角包络(ZC2)</code></strong></td>
+<td style="text-align:left"><strong><code>圆弧圆柱(ZC) -&gt; 特定交角包络(ZC2)</code></strong></td>
 <td style="text-align:center"><strong>ZC2</strong></td>
-<td style="text-align:left">非理论螺旋角砂轮轴交角包络；专属 <strong><code>圆弧半径</code></strong> 与 <strong><code>轴向交角</code></strong></td>
+<td style="text-align:left">法向压力角 + <strong><code>圆弧半径 ρ</code></strong>（指定斜面上）+ <strong><code>轴向交角</code></strong></td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>圆弧圆柱(ZC)</code></strong></td>
-<td style="text-align:left"><strong><code>轴向圆弧齿(ZC3)</code></strong></td>
+<td style="text-align:left"><strong><code>圆弧圆柱(ZC) -&gt; 轴向圆弧齿(ZC3)</code></strong></td>
 <td style="text-align:center"><strong>ZC3</strong></td>
-<td style="text-align:left">轴向截形直接为圆弧；专属 <strong><code>圆弧半径</code></strong> 与 <strong><code>轴向压力角</code></strong></td>
+<td style="text-align:left"><strong><code>轴向压力角</code></strong> + <strong><code>圆弧半径 ρ</code></strong>（蜗杆轴向截面上）</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>锥面包络(ZK)</code></strong></td>
-<td style="text-align:left"><strong><code>盘状锥面包络(ZK1)</code></strong></td>
+<td style="text-align:left"><strong><code>锥面包络(ZK) -&gt; 盘状锥面包络(ZK1)</code></strong></td>
 <td style="text-align:center"><strong>ZK1</strong></td>
-<td style="text-align:left">双锥面盘砂轮/铣刀包络；专属 <strong><code>标准砂轮直径</code></strong></td>
+<td style="text-align:left">法向压力角 + <strong><code>标准砂轮直径</code></strong>（默认 <code>500</code>）</td>
 </tr>
 </tbody>
 </table>
 <hr></hr>
-<h2 id="三种-输入模式">三种 <code>输入模式</code></h2>
-<p>所有蜗杆面板第 1 行均可切换直径定义基准：</p>
-<ul>
-<li><strong><code>工件外径 (da)</code></strong>（默认）：由 <code>蜗杆外径</code> 与模数齿高反推分度圆；</li>
-<li><strong><code>直径系数 (q)</code></strong>：按 <code>d = q × mx</code> 计算分度圆直径；</li>
-<li><strong><code>分度圆直径 (d)</code></strong>：直接输入分度圆直径（如 <code>ZC1-9808</code> 填入 <code>98.1</code>）。</li>
-</ul>
+<h2 id="三种-输入模式-与换算公式">三种 <code>输入模式</code> 与换算公式</h2>
+<p>所有蜗杆面板第 1 行均可切换用于确定分度圆直径 <strong><code>d</code></strong> 的基准参数：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left"><code>输入模式</code></th>
+<th style="text-align:left">输入内容</th>
+<th style="text-align:left">分度圆 / 系数换算公式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong><code>分度圆直径 (d)</code></strong></td>
+<td style="text-align:left">直接输入 <code>d</code>（mm）</td>
+<td style="text-align:left"><code>q = d / mx</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>直径系数 (q)</code></strong></td>
+<td style="text-align:left">输入特性系数 <code>q</code></td>
+<td style="text-align:left"><code>d = q × mx</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>工件外径 (da)</code></strong></td>
+<td style="text-align:left">输入齿顶外径 <code>da</code>（mm）</td>
+<td style="text-align:left">• <code>ZA / ZN1 / ZC / ZK1</code>：<strong><code>d = da − 2·mx·(1 + x)</code></strong><br></br>• <code>ZI</code>：<strong><code>d = da − 2·mx</code></strong></td>
+</tr>
+</tbody>
+</table>
 <hr></hr>
-<h2 id="通用与专属参数配置">通用与专属参数配置</h2>
+<h2 id="通用与专属参数设置">通用与专属参数设置</h2>
 <table>
 <thead>
 <tr>
 <th style="text-align:left">参数名称</th>
 <th style="text-align:center">适用类型</th>
-<th style="text-align:left">工程说明</th>
+<th style="text-align:left">含义与设置要点</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><strong><code>轴向模数</code></strong> / <strong><code>头数</code></strong></td>
-<td style="text-align:center">全部 7 种</td>
-<td style="text-align:left">决定 <code>导程 = π × 轴向模数 × 头数</code>（如 <code>ZC1-9808</code> 为 <code>8.5</code> / <code>8</code>）</td>
+<td style="text-align:left"><strong><code>轴向模数</code></strong>（<code>mx</code>）/ <strong><code>头数</code></strong>（<code>z</code>）</td>
+<td style="text-align:center">全部</td>
+<td style="text-align:left">决定导程 <strong><code>L = π·mx·z</code></strong>、法向模数 <strong><code>mn = mx·cos γ</code></strong> 与导程角 <strong><code>γ = arctan(z / q)</code></strong></td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>圆弧半径</code></strong> (<code>ρ</code>)</td>
-<td style="text-align:center"><code>ZC1</code> / <code>ZC2</code> / <code>ZC3</code></td>
-<td style="text-align:left">母线圆弧半径（如 <code>ZC1-9808</code> 填 <code>42.5</code>）</td>
+<td style="text-align:left"><strong><code>法向 / 轴向压力角</code></strong> + 绿底框</td>
+<td style="text-align:center">全部</td>
+<td style="text-align:left"><code>ZA</code>/<code>ZC3</code> 为轴向压力角，其余为法向压力角（标准常用 <code>20°</code>）；绿底微调 <strong><code>基准槽宽统一按右侧 (X &lt; 0) 计算</code></strong></td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>标准砂轮直径</code></strong> (<code>Dw0</code>)</td>
-<td style="text-align:center"><code>ZC1</code> / <code>ZK1</code></td>
-<td style="text-align:left">生成标准齿面的名义基准砂轮直径（如 <code>ZC1-9808</code> 填 <code>500.0</code>）；磨削砂轮变小后的偏差由 <code>基本参数</code> 自动补偿</td>
+<td style="text-align:left"><strong><code>圆弧半径</code></strong>（<code>ρ</code>）</td>
+<td style="text-align:center"><code>ZC1/ZC2/ZC3</code></td>
+<td style="text-align:left">按各类型对应截面上的齿廓圆弧曲率半径填写（mm）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>轴向交角</code></strong></td>
 <td style="text-align:center"><code>ZC2</code></td>
-<td style="text-align:left">成形砂轮轴与蜗杆轴交角（<code>°</code>）</td>
+<td style="text-align:left">圆弧母线所在基准截面的旋转交角（<code>°</code>）</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>法向/轴向压力角</code></strong> + <code>#6bb1aa</code></td>
-<td style="text-align:center">全部 7 种</td>
-<td style="text-align:left"><code>ZA</code>/<code>ZC3</code> 为轴向压力角，其余为法向压力角；支持右/左独立微调</td>
+<td style="text-align:left"><strong><code>标准砂轮直径</code></strong></td>
+<td style="text-align:center"><code>ZC1/ZK1</code></td>
+<td style="text-align:left">定义标准蜗杆齿面的基准成形砂轮直径（默认 <strong><code>500 mm</code></strong>）；实际砂轮磨损偏差由 <code>基本参数</code> 自动补偿</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>变位系数</code></strong> / <strong><code>齿厚系数</code></strong> + <code>#6bb1aa</code></td>
-<td style="text-align:center">全部 7 种</td>
-<td style="text-align:left">默认 <code>0</code> / <code>0.5</code>；可用 <code>#6bb1aa</code> 微调量控制三针尺寸或弦齿厚</td>
+<td style="text-align:left"><strong><code>齿厚系数</code></strong> + 绿底框</td>
+<td style="text-align:center">全部</td>
+<td style="text-align:left">默认 <strong><code>0.5</code></strong>；<code>&lt; 0.5</code> 减薄留侧隙，<code>&gt; 0.5</code> 加厚留磨削余量</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>齿顶高系数</code></strong>（<code>ha*</code>）/ <strong><code>顶隙系数</code></strong>（<code>c*</code>）</td>
+<td style="text-align:center">全部</td>
+<td style="text-align:left">蜗杆标准默认 <strong><code>ha* = 1.0</code></strong>、<strong><code>c* = 0.2</code></strong>（比齿轮 <code>0.25</code> 略小）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>齿高模式</code></strong> / <strong><code>修整延长</code></strong> / <strong><code>齿顶倒圆半径</code></strong></td>
-<td style="text-align:center">全部 7 种</td>
-<td style="text-align:left">同渐开线模块设置</td>
+<td style="text-align:center">全部</td>
+<td style="text-align:left">同 <a href="gear_spline.html">5.4 渐开线齿轮与花键</a></td>
 </tr>
 </tbody>
 </table>
 <hr></hr>
 <h2 id="后续工艺衔接">后续工艺衔接</h2>
 <ul>
-<li><strong>精磨修整路线</strong>：将生成的 <code>*.dxf</code>（<code>DXF 齿形类型 = 端面(左)</code>）导入 <code>基本参数</code>，生成多砂轮直径修整宏程序；</li>
-<li><strong>粗车车刀路线</strong>：先在 <code>工具箱 -&gt; 曲线转换</code> 转为 <code>法向</code> 曲线，再传入 <code>工具箱 -&gt; 车刀计算</code> 输出线切割 DXF（见第 9.4 节案例）。</li>
+<li><strong>精磨修整路线</strong>：将生成的 <code>*.dxf</code>（<code>DXF 齿形类型 = 端面(左)</code>）导入 <code>基本参数</code>，生成多砂轮直径修整程序；</li>
+<li><strong>粗车车刀路线</strong>：先经 <code>工具箱 -&gt; 曲线转换</code> 转为 <strong><code>法向</code></strong> 曲线，再传入 <code>工具箱 -&gt; 车刀计算</code> 输出线切割 DXF。</li>
 </ul>
 
                                 
@@ -869,7 +887,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"5.5 七种标准蜗杆建模","level":"1.6.5","depth":2,"next":{"title":"6. 工具箱：校验与分析","level":"1.7","depth":1,"path":"6_toolbox_analysis/README.md","ref":"6_toolbox_analysis/README.md","articles":[{"title":"6.1 最大偏移（防撞校核）","level":"1.7.1","depth":2,"path":"6_toolbox_analysis/max_offset.md","ref":"6_toolbox_analysis/max_offset.md","articles":[]},{"title":"6.2 滚道曲线计算","level":"1.7.2","depth":2,"path":"6_toolbox_analysis/rollpath_calc.md","ref":"6_toolbox_analysis/rollpath_calc.md","articles":[]},{"title":"6.3 空间曲线转换","level":"1.7.3","depth":2,"path":"6_toolbox_analysis/curve_conversion.md","ref":"6_toolbox_analysis/curve_conversion.md","articles":[]},{"title":"6.4 曲线误差对比","level":"1.7.4","depth":2,"path":"6_toolbox_analysis/error_compare.md","ref":"6_toolbox_analysis/error_compare.md","articles":[]}]},"previous":{"title":"5.4 渐开线齿轮与花键","level":"1.6.4","depth":2,"path":"5_drawing_tools/gear_spline.md","ref":"5_drawing_tools/gear_spline.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"5_drawing_tools/worm_profiles.md","mtime":"2026-12-21T06:48:58.106Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-21T06:49:07.202Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"5.5 七种标准蜗杆建模","level":"1.6.5","depth":2,"next":{"title":"6. 工具箱：校验与分析","level":"1.7","depth":1,"path":"6_toolbox_analysis/README.md","ref":"6_toolbox_analysis/README.md","articles":[{"title":"6.1 最大偏移（防撞校核）","level":"1.7.1","depth":2,"path":"6_toolbox_analysis/max_offset.md","ref":"6_toolbox_analysis/max_offset.md","articles":[]},{"title":"6.2 滚道曲线计算","level":"1.7.2","depth":2,"path":"6_toolbox_analysis/rollpath_calc.md","ref":"6_toolbox_analysis/rollpath_calc.md","articles":[]},{"title":"6.3 空间曲线转换","level":"1.7.3","depth":2,"path":"6_toolbox_analysis/curve_conversion.md","ref":"6_toolbox_analysis/curve_conversion.md","articles":[]},{"title":"6.4 曲线误差对比","level":"1.7.4","depth":2,"path":"6_toolbox_analysis/error_compare.md","ref":"6_toolbox_analysis/error_compare.md","articles":[]}]},"previous":{"title":"5.4 渐开线齿轮与花键","level":"1.6.4","depth":2,"path":"5_drawing_tools/gear_spline.md","ref":"5_drawing_tools/gear_spline.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"5_drawing_tools/worm_profiles.md","mtime":"2026-12-25T01:38:07.091Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-25T01:38:13.860Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

@@ -706,99 +706,88 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="51-三角与梯形螺纹">5.1 三角与梯形螺纹</h1>
-<p><strong><code>绘图工具 -&gt; 螺纹 -&gt; 三角</code> / <code>梯形</code></strong> 用于生成精密三角螺纹、行星滚柱丝杠齿圈、梯形丝杠及非对称锯齿螺纹的<strong>法向截面标准 DXF</strong>。</p>
-<hr></hr>
-<h2 id="几何结构对比">几何结构对比</h2>
+<p><strong><code>绘图工具 -&gt; 螺纹 -&gt; 三角</code> / <code>梯形</code></strong> 用于参数化生成精密三角螺纹、行星滚柱丝杠齿圈、梯形丝杠及非对称锯齿螺纹的<strong>标准法向截面 DXF</strong>（<code>*-info.txt</code> 默认标注 <code>法向</code>）。</p>
 <p><img src="../images/draw_triangle_trapezoid.png" alt="三角螺纹与梯形螺纹参数化建模几何图解"></img></p>
-<p>两者均基于法向截面构建（<code>*-info.txt</code> 默认标注 <code>法向</code>），差异在于齿顶与过渡倒角：</p>
-<ul>
-<li><strong><code>三角</code></strong>：左右直线侧翼交汇后以单一 <strong><code>齿顶倒圆半径</code></strong>（<code>Rc</code>）圆滑过渡，无水平齿底平段（契合行星滚柱丝杠 <code>PRS-2065-3S</code>）；</li>
-<li><strong><code>梯形</code></strong>：保留平顶段，支持为左右角独立设定 <strong><code>齿顶倒圆半径</code></strong>（<code>右:</code> 与 <code>左:</code>）。</li>
-</ul>
 <hr></hr>
-<h2 id="参数输入规范">参数输入规范</h2>
+<h2 id="三角-vs-梯形：直径与槽深规则">三角 vs 梯形：直径与槽深规则</h2>
+<p>两者均受 <strong><code>基本参数 -&gt; 工件类型</code></strong> 控制，计算出的高度基准如下：</p>
 <table>
 <thead>
 <tr>
-<th style="text-align:left">参数名称</th>
-<th style="text-align:center"><code>三角</code></th>
-<th style="text-align:center"><code>梯形</code></th>
-<th style="text-align:left">单位</th>
-<th style="text-align:left">工程含义与填值规范</th>
+<th style="text-align:left">类型</th>
+<th style="text-align:left"><code>内螺纹</code> 工况</th>
+<th style="text-align:left"><code>外螺纹</code> 工况</th>
+<th style="text-align:left">顶部特征</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><strong><code>工件小径</code></strong></td>
-<td style="text-align:center">✓</td>
-<td style="text-align:center">✓</td>
-<td style="text-align:left">mm</td>
-<td style="text-align:left">螺纹最小直径（<code>d₁ &lt; d₂ &lt; d</code>）</td>
+<td style="text-align:left"><strong><code>三角</code></strong></td>
+<td style="text-align:left">有效齿底深度 = <strong><code>(中径 − 小径) / 2</code></strong><br></br>（顶部由两齿侧交点/倒圆确定）</td>
+<td style="text-align:left">有效齿底深度 = <strong><code>(大径 − 中径) / 2</code></strong><br></br>（顶部由两齿侧交点/倒圆确定）</td>
+<td style="text-align:left">单一 <strong><code>齿顶倒圆半径</code></strong></td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>工件中径</code></strong></td>
-<td style="text-align:center">✓</td>
-<td style="text-align:center">✓</td>
-<td style="text-align:left">mm</td>
-<td style="text-align:left">中径基准（DXF 中 <code>Y = 0</code> 所在直径）</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong><code>工件大径</code></strong></td>
-<td style="text-align:center">✓</td>
-<td style="text-align:center">✓</td>
-<td style="text-align:left">mm</td>
-<td style="text-align:left">螺纹最大直径</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong><code>工件螺距</code></strong></td>
-<td style="text-align:center">✓</td>
-<td style="text-align:center">✓</td>
-<td style="text-align:left">mm</td>
-<td style="text-align:left">单牙轴向螺距</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong><code>工件头数</code></strong></td>
-<td style="text-align:center">✓</td>
-<td style="text-align:center">✓</td>
-<td style="text-align:left">正整数</td>
-<td style="text-align:left">螺纹头数（如 <code>PRS-2065-3S</code> 为 <code>3</code>），系统按 <code>导程 = 螺距 × 头数</code> 自动折算法向</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong><code>右半角</code> / <code>左半角</code></strong></td>
-<td style="text-align:center">✓</td>
-<td style="text-align:center">✓</td>
-<td style="text-align:left"><code>°</code></td>
-<td style="text-align:left">左右牙型半角 + <code>#6bb1aa</code> 角度微调框，支持非对称齿形</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong><code>齿顶倒圆半径</code></strong></td>
-<td style="text-align:center">单一值</td>
-<td style="text-align:center"><code>右:</code>/<code>左:</code></td>
-<td style="text-align:left">mm</td>
-<td style="text-align:left">齿顶圆弧过渡半径（≥ 0）</td>
-</tr>
-<tr>
-<td style="text-align:left"><strong><code>保存文件</code></strong></td>
-<td style="text-align:center">✓</td>
-<td style="text-align:center">✓</td>
-<td style="text-align:left">路径</td>
-<td style="text-align:left">目标 <code>.dxf</code> 保存路径</td>
+<td style="text-align:left"><strong><code>梯形</code></strong></td>
+<td style="text-align:left">下端深度 = <strong><code>(中径 − 小径) / 2</code></strong><br></br>上端高度 = <strong><code>(大径 − 中径) / 2</code></strong></td>
+<td style="text-align:left">下端深度 = <strong><code>(大径 − 中径) / 2</code></strong><br></br>上端高度 = <strong><code>(中径 − 小径) / 2</code></strong></td>
+<td style="text-align:left">平顶段 + 左右独立倒圆</td>
 </tr>
 </tbody>
 </table>
 <hr></hr>
-<h2 id="操作流程与注意事项">操作流程与注意事项</h2>
+<h2 id="参数详解与设置要点">参数详解与设置要点</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">参数名称</th>
+<th style="text-align:center">单位</th>
+<th style="text-align:left">工程含义与设置要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong><code>工件小径</code> / <code>中径</code> / <code>大径</code></strong></td>
+<td style="text-align:center">mm</td>
+<td style="text-align:left">满足 <code>d₁ &lt; d₂ &lt; d</code>；<code>中径</code> 对应 DXF 的 <code>Y = 0</code> 基准线并写入 <code>*-info.txt</code>（导入基本参数/曲线转换/车刀计算时自动回填）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>工件螺距</code></strong></td>
+<td style="text-align:center">mm</td>
+<td style="text-align:left">单牙轴向螺距；决定中径处齿槽宽（<strong><code>槽宽 = 螺距 / 2</code></strong>）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>工件头数</code></strong></td>
+<td style="text-align:center">正整数</td>
+<td style="text-align:left">单头填 <code>1</code>，多头填实际头数（如 <code>3</code>）；不改变单牙截面几何，写入 <code>*-info.txt</code> 后按 <strong><code>导程 = 螺距 × 头数</code></strong> 自动回填</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>右半角</code> / <code>左半角</code></strong></td>
+<td style="text-align:center"><code>°</code></td>
+<td style="text-align:left"><code>右</code> = <strong><code>X &lt; 0</code></strong> 侧，<code>左</code> = <strong><code>X &gt; 0</code></strong> 侧（相对竖直中心线）；如 60° 三角填 <code>30</code>，30° 梯形填 <code>15</code>，支持非对称牙型</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>绿底微调框</strong>（<code>#6bb1aa</code>）</td>
+<td style="text-align:center"><code>°</code></td>
+<td style="text-align:left">牙型半角微调补偿：<strong><code>实际半角 = 理论值 + 修正值</code></strong>；无需微调填 <code>0</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>齿顶倒圆半径</code></strong></td>
+<td style="text-align:center">mm</td>
+<td style="text-align:left">• <strong><code>三角</code></strong>：填 <code>0</code> 保持尖角（尖点对齐 <code>X = 0</code>）；填正值生成相切圆弧并将最高点对齐 Y 轴<br></br>• <strong><code>梯形</code></strong>：右（<code>X &lt; 0</code>）/ 左（<code>X &gt; 0</code>）独立设置，填 <code>0</code> 为直角</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>保存文件</code></strong></td>
+<td style="text-align:center">路径</td>
+<td style="text-align:left">目标 <code>.dxf</code> 保存路径，同目录自动生成 <code>*-info.txt</code></td>
+</tr>
+</tbody>
+</table>
+<hr></hr>
+<h2 id="操作提示">操作提示</h2>
 <ul>
-<li><strong>多头大导程必须分填螺距与头数</strong>：<ul>
-<li>系统先按 <code>λ = arctan((P × z) / (π × d₂))</code> 计算螺旋升角，再将轴向螺距按 <code>P_n = P × cos(λ)</code> 投影至法向；</li>
-<li>例如 <code>PRS-2065-3S</code> 应填 <strong><code>工件螺距 = 2.167</code></strong>、<strong><code>工件头数 = 3</code></strong>，切勿把总导程填为单头螺距。</li>
-</ul>
-</li>
-<li><strong>生成结果</strong>：<ul>
-<li>点击左下角 <strong><code>生成齿形文件</code></strong> 后，右侧画布显示法向轮廓曲线；</li>
-<li>目标目录同步生成 <code>&lt;文件名&gt;.dxf</code> 与 <code>&lt;文件名&gt;-info.txt</code>。</li>
-</ul>
-</li>
+<li><strong>多头螺纹切勿误填总导程</strong>：如 <code>PRS-2065-3S</code> 应填 <strong><code>工件螺距 = 2.167</code></strong>、<strong><code>工件头数 = 3</code></strong>；</li>
+<li><strong>试磨偏差修调</strong>：测量发现角度偏大/偏小时，直接修改右侧<strong>绿底框</strong>（保留左侧白底图纸理论值不变），重新点击 <strong><code>生成齿形文件</code></strong> 即可。</li>
 </ul>
 
                                 
@@ -843,7 +832,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"5.1 三角与梯形螺纹","level":"1.6.1","depth":2,"next":{"title":"5.2 双圆弧（哥特式）螺纹","level":"1.6.2","depth":2,"path":"5_drawing_tools/double_arc.md","ref":"5_drawing_tools/double_arc.md","articles":[]},"previous":{"title":"5. 绘图工具","level":"1.6","depth":1,"path":"5_drawing_tools/README.md","ref":"5_drawing_tools/README.md","articles":[{"title":"5.1 三角与梯形螺纹","level":"1.6.1","depth":2,"path":"5_drawing_tools/triangle_trapezoid.md","ref":"5_drawing_tools/triangle_trapezoid.md","articles":[]},{"title":"5.2 双圆弧（哥特式）螺纹","level":"1.6.2","depth":2,"path":"5_drawing_tools/double_arc.md","ref":"5_drawing_tools/double_arc.md","articles":[]},{"title":"5.3 XY 点位文件转换","level":"1.6.3","depth":2,"path":"5_drawing_tools/xy_points_file.md","ref":"5_drawing_tools/xy_points_file.md","articles":[]},{"title":"5.4 渐开线齿轮与花键","level":"1.6.4","depth":2,"path":"5_drawing_tools/gear_spline.md","ref":"5_drawing_tools/gear_spline.md","articles":[]},{"title":"5.5 七种标准蜗杆建模","level":"1.6.5","depth":2,"path":"5_drawing_tools/worm_profiles.md","ref":"5_drawing_tools/worm_profiles.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"5_drawing_tools/triangle_trapezoid.md","mtime":"2026-12-21T06:48:58.106Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-21T06:49:07.202Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"5.1 三角与梯形螺纹","level":"1.6.1","depth":2,"next":{"title":"5.2 双圆弧（哥特式）螺纹","level":"1.6.2","depth":2,"path":"5_drawing_tools/double_arc.md","ref":"5_drawing_tools/double_arc.md","articles":[]},"previous":{"title":"5. 绘图工具","level":"1.6","depth":1,"path":"5_drawing_tools/README.md","ref":"5_drawing_tools/README.md","articles":[{"title":"5.1 三角与梯形螺纹","level":"1.6.1","depth":2,"path":"5_drawing_tools/triangle_trapezoid.md","ref":"5_drawing_tools/triangle_trapezoid.md","articles":[]},{"title":"5.2 双圆弧（哥特式）螺纹","level":"1.6.2","depth":2,"path":"5_drawing_tools/double_arc.md","ref":"5_drawing_tools/double_arc.md","articles":[]},{"title":"5.3 XY 点位文件转换","level":"1.6.3","depth":2,"path":"5_drawing_tools/xy_points_file.md","ref":"5_drawing_tools/xy_points_file.md","articles":[]},{"title":"5.4 渐开线齿轮与花键","level":"1.6.4","depth":2,"path":"5_drawing_tools/gear_spline.md","ref":"5_drawing_tools/gear_spline.md","articles":[]},{"title":"5.5 七种标准蜗杆建模","level":"1.6.5","depth":2,"path":"5_drawing_tools/worm_profiles.md","ref":"5_drawing_tools/worm_profiles.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"5_drawing_tools/triangle_trapezoid.md","mtime":"2026-12-25T01:38:07.091Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-25T01:38:13.860Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

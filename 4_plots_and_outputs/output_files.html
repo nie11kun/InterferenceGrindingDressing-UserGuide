@@ -724,9 +724,9 @@
 <td style="text-align:left">• <strong>多直径宏程序</strong>：含头部注释、直径分支跳转（<code>STEP_0</code>, <code>STEP_1</code>...）与 <code>G1</code>/<code>G2</code>/<code>G3</code> 指令<br></br>• <strong>子目录伴随 DXF/HTML</strong>：<code>dxf_normal.dxf</code>、<code>dxf_compare_two_dia_errors.dxf</code>、<code>dxf_dress_wheel_curve_*.dxf</code>、<code>dxf_dress_contour_curve_*.dxf</code>、<code>dxf_dress_contour_curve_fit_arcs_*.dxf</code>、<code>dxf_sumulator_normal_*.dxf</code>（含侧边修正、过切与残留统计）；<code>*-info.txt</code> 含 <code>钢球直径</code> 时，<code>plot_sumulator_normal_*.html</code> 同步叠加钢球与实际接触角</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>模式-10</code> / <code>模式-99</code></strong><br></br>点击 <strong><code>生成代码</code></strong></td>
+<td style="text-align:left"><strong>纯轮廓 DXF 模式</strong><br></br>点击 <strong><code>生成代码</code></strong></td>
 <td style="text-align:left">单直径 <code>CV_*/</code> 内全套 <code>.dxf</code></td>
-<td style="text-align:left">• <strong>单直径纯 DXF 模式（不生成 G 代码）</strong>：自动隐藏最小直径/距离与 <code>砂轮直径间隔</code> 并重命名保留项（自动同步 <code>min=max</code>），解锁 <code>水平延长</code><br></br>• 均支持 <code>拟合圆弧</code> 并导出平滑圆弧拟合 DXF 供检图或 CAM 使用</td>
+<td style="text-align:left">• <strong>单直径纯 DXF 模式（不生成 G 代码）</strong>：自动隐藏最小直径/距离与 <code>砂轮直径间隔</code>，直接按单一目标尺寸计算<br></br>• 支持 <code>拟合圆弧</code> 并导出平滑圆弧拟合 DXF 供检图或 CAM 使用</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>绘图工具</code></strong><br></br>点击 <strong><code>生成齿形文件</code></strong></td>
@@ -762,7 +762,7 @@
 </table>
 <hr></hr>
 <h2 id="三大数控系统宏程序结构">三大数控系统宏程序结构</h2>
-<h3 id="1-siemens（模式-0）">1. Siemens（模式-0）</h3>
+<h3 id="1-siemens（西门子系列模式）">1. Siemens（西门子系列模式）</h3>
 <pre><code class="lang-gcode"><span class="hljs-comment">; ==========================================</span>
 <span class="hljs-comment">; Work Type: Internal | Handness: Right</span>
 <span class="hljs-comment">; Pitch Diameter: 51.8 | Lead: 50.0</span>
@@ -792,14 +792,13 @@ STEP_0_LEFT:
 <li><strong>参数回传</strong>：主程序置 <code>DRESSER[40] = 1</code> 时跳至 <code>READ_PARA</code> 读取最大/最小砂轮直径与滚轮半径；</li>
 <li><strong>自动分档与选侧</strong>：<code>DRESSER[40] = 0</code> 时按实时砂轮直径 <code>DRESSER[24]</code> 匹配 <code>STEP_k</code>，再按 <code>DRESSER[44]</code>（<code>0</code> 右侧 / <code>1</code> 左侧）切入修整。</li>
 </ul>
-<h3 id="2-fanuc（模式-59）">2. Fanuc（模式-5/9）</h3>
+<h3 id="2-fanuc（发那科系列模式）">2. Fanuc（发那科系列模式）</h3>
 <ul>
-<li><strong><code>模式-5</code> / <code>模式-7</code> / <code>模式-98</code></strong>：通过 <code>#550=#603</code> 获取砂轮直径，经 <code>IF[#550 GE ...] GOTO</code> 跳至行号 <code>N...</code>，用 <code>Z</code>/<code>X</code> 与 <code>I</code>/<code>K</code> 插补后 <code>M99</code> 返回；</li>
-<li><strong><code>模式-9</code></strong>：直接判定 <code>#603</code>，固定 <code>负向</code> 进刀、默认勾选 <code>G3 ⇆ G2</code>、X 轴直径编程并使用 <code>#604</code> 进给率变量。</li>
+<li>通过系统变量获取当前砂轮直径并自动跳转至对应 <code>N</code> 行号修整段，按指定轴名与进刀方向输出圆弧/直线插补后 <code>M99</code> 返回；具体变量名与直径编程方式以现场交付模板为准。</li>
 </ul>
-<h3 id="3-syntec（模式-6）">3. Syntec（模式-6）</h3>
+<h3 id="3-syntec（新代系列模式）">3. Syntec（新代系列模式）</h3>
 <ul>
-<li>首行声明 <code>%@MACRO</code>，注释使用 <code>//</code>，赋值采用 <code>#350 := #340;</code>，用 <code>IF (...) THEN GOTO ... END_IF;</code> 匹配直径档位。</li>
+<li>首行声明 <code>%@MACRO</code>，注释使用 <code>//</code>，按 <code>IF (...) THEN GOTO ... END_IF;</code> 匹配直径档位。</li>
 </ul>
 <hr></hr>
 <h2 id="圆弧拟合-dxf-与报表信息">圆弧拟合 DXF 与报表信息</h2>
@@ -850,7 +849,7 @@ STEP_0_LEFT:
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"4.2 输出文件与代码结构","level":"1.5.2","depth":2,"next":{"title":"5. 绘图工具","level":"1.6","depth":1,"path":"5_drawing_tools/README.md","ref":"5_drawing_tools/README.md","articles":[{"title":"5.1 三角与梯形螺纹","level":"1.6.1","depth":2,"path":"5_drawing_tools/triangle_trapezoid.md","ref":"5_drawing_tools/triangle_trapezoid.md","articles":[]},{"title":"5.2 双圆弧（哥特式）螺纹","level":"1.6.2","depth":2,"path":"5_drawing_tools/double_arc.md","ref":"5_drawing_tools/double_arc.md","articles":[]},{"title":"5.3 XY 点位文件转换","level":"1.6.3","depth":2,"path":"5_drawing_tools/xy_points_file.md","ref":"5_drawing_tools/xy_points_file.md","articles":[]},{"title":"5.4 渐开线齿轮与花键","level":"1.6.4","depth":2,"path":"5_drawing_tools/gear_spline.md","ref":"5_drawing_tools/gear_spline.md","articles":[]},{"title":"5.5 七种标准蜗杆建模","level":"1.6.5","depth":2,"path":"5_drawing_tools/worm_profiles.md","ref":"5_drawing_tools/worm_profiles.md","articles":[]}]},"previous":{"title":"4.1 六大计算结果视图","level":"1.5.1","depth":2,"path":"4_plots_and_outputs/canvas_views.md","ref":"4_plots_and_outputs/canvas_views.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"4_plots_and_outputs/output_files.md","mtime":"2026-12-21T06:48:58.106Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-21T06:49:07.202Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"4.2 输出文件与代码结构","level":"1.5.2","depth":2,"next":{"title":"5. 绘图工具","level":"1.6","depth":1,"path":"5_drawing_tools/README.md","ref":"5_drawing_tools/README.md","articles":[{"title":"5.1 三角与梯形螺纹","level":"1.6.1","depth":2,"path":"5_drawing_tools/triangle_trapezoid.md","ref":"5_drawing_tools/triangle_trapezoid.md","articles":[]},{"title":"5.2 双圆弧（哥特式）螺纹","level":"1.6.2","depth":2,"path":"5_drawing_tools/double_arc.md","ref":"5_drawing_tools/double_arc.md","articles":[]},{"title":"5.3 XY 点位文件转换","level":"1.6.3","depth":2,"path":"5_drawing_tools/xy_points_file.md","ref":"5_drawing_tools/xy_points_file.md","articles":[]},{"title":"5.4 渐开线齿轮与花键","level":"1.6.4","depth":2,"path":"5_drawing_tools/gear_spline.md","ref":"5_drawing_tools/gear_spline.md","articles":[]},{"title":"5.5 七种标准蜗杆建模","level":"1.6.5","depth":2,"path":"5_drawing_tools/worm_profiles.md","ref":"5_drawing_tools/worm_profiles.md","articles":[]}]},"previous":{"title":"4.1 六大计算结果视图","level":"1.5.1","depth":2,"path":"4_plots_and_outputs/canvas_views.md","ref":"4_plots_and_outputs/canvas_views.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"4_plots_and_outputs/output_files.md","mtime":"2026-12-25T01:38:07.091Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-25T01:38:13.860Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

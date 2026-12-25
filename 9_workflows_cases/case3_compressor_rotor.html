@@ -758,45 +758,46 @@
 <tr>
 <td style="text-align:left"><strong><code>高级参数</code></strong></td>
 <td style="text-align:left"><code>最终曲线点密度</code></td>
-<td style="text-align:left"><em>预设 <code>600</code></em>（自定义可设 <code>1000 ~ 2000</code>）</td>
-<td style="text-align:left">标准模式后台预设 <code>600</code>；复杂型线可在自定义配置中加密</td>
+<td style="text-align:left"><em>预设 <code>600</code></em></td>
+<td style="text-align:left"><em>预设 <code>600</code></em></td>
+<td style="text-align:left"><code>拟合圆弧 = 是</code> 时内部按 <code>1500</code> 点高精度拟合</td>
 </tr>
 <tr>
 <td style="text-align:left"></td>
 <td style="text-align:left"><code>水平延长</code> / <code>砂轮宽度</code> / <code>延长线角度</code></td>
 <td style="text-align:left"><code>是</code> / <code>46.0 mm</code> / <code>65.0°</code></td>
 <td style="text-align:left"><code>是</code> / <code>56.0 mm</code> / <code>65.0°</code></td>
-<td style="text-align:left">修整砂轮两侧避空斜坡（需选用 <code>模式-100</code> 等解锁 <code>水平延长</code> 的模式）</td>
+<td style="text-align:left">需选用支持 <code>水平延长</code> 的机床程序模式</td>
 </tr>
 <tr>
 <td style="text-align:left"></td>
 <td style="text-align:left"><code>拟合圆弧</code></td>
 <td style="text-align:left"><code>是</code></td>
 <td style="text-align:left"><code>是</code></td>
-<td style="text-align:left">默认拟合误差 <code>1.0</code>（<code>0.1 μm</code>；自定义配置可放宽至 <code>5.0</code> 即 <code>0.5 μm</code>）</td>
+<td style="text-align:left">默认拟合误差 <code>1.0</code>（<code>0.1 μm</code>）</td>
 </tr>
 <tr>
 <td style="text-align:left"></td>
 <td style="text-align:left"><strong><code>轮廓x0法向匹配齿型x0</code></strong></td>
 <td style="text-align:left"><strong><code>是</code></strong></td>
 <td style="text-align:left"><strong><code>是</code></strong></td>
-<td style="text-align:left"><strong>转子核心开关</strong>：锁死空间法向对刀零点</td>
+<td style="text-align:left"><strong>转子核心开关</strong>：锁死空间法向对刀零点并自动跳过 <code>侧边修正</code></td>
 </tr>
 <tr>
 <td style="text-align:left"></td>
 <td style="text-align:left"><code>程序模式</code></td>
-<td style="text-align:left"><code>模式-1</code> / <code>模式-100</code></td>
-<td style="text-align:left"><code>模式-1</code> / <code>模式-100</code></td>
-<td style="text-align:left"><code>模式-1</code> 禁用 <code>水平延长</code>；需要斜坡避空时请选 <code>模式-100</code></td>
+<td style="text-align:left">支持 <code>水平延长</code> 的程序模式</td>
+<td style="text-align:left">支持 <code>水平延长</code> 的程序模式</td>
+<td style="text-align:left">按现场机床交付模板选用</td>
 </tr>
 </tbody>
 </table>
 <hr></hr>
 <h2 id="三大核心配置法则">三大核心配置法则</h2>
 <ul>
-<li><strong>法则 1：<code>DXF 齿形类型</code> 必选 <code>端面(左)</code></strong>：转子设计文件均为垂直轴线的端面截面，误选 <code>法向</code> 将导致槽宽严重失真；若点云以圆心为原点，先用 <code>DXF 变换</code> 平移使 <strong><code>Y = 0</code> 对齐中径</strong>。</li>
-<li><strong>法则 2：开启 <code>轮廓x0法向匹配齿型x0 = 是</code></strong>：防止非对称 <code>X = 0</code> 斜交切矢引起的横向基准漂移。</li>
-<li><strong>法则 3：斜坡避空与关闭侧边截断</strong>：需要两侧 <code>65°</code> 斜坡避空时请选用解锁 <code>水平延长</code> 的模式（如 <strong><code>模式-100</code></strong> / <code>模式-99</code>；<code>模式-1</code> 默认禁用 <code>水平延长</code>）；<strong>侧边修正仅沿切线自然延长，不适用肩部截断</strong>。</li>
+<li><strong>法则 1：<code>DXF 齿形类型</code> 必选 <code>端面(左)</code> 并保留轴心原点</strong>：转子设计文件均为垂直轴线的端面截面，必须保持以<strong>工件轴心 <code>(0, 0)</code> 为原点</strong>（程序<strong>不叠加</strong> <code>±d₂/2</code> 偏移）；切勿误选 <code>法向</code> 或错误平移 <code>Y = 0</code> 到中径。</li>
+<li><strong>法则 2：开启 <code>轮廓x0法向匹配齿型x0 = 是</code></strong>：防止非对称 <code>X = 0</code> 斜交切矢引起的横向基准漂移，同时以修整轮廓 <code>Y</code> 最高点拆分左右程序。</li>
+<li><strong>法则 3：斜坡避空与自动跳过侧边修正</strong>：需要两侧 <code>65°</code> 斜坡避空时，请选用支持 <code>水平延长</code> 的程序模式；开启 <code>轮廓x0法向匹配齿型x0 = 是</code> 后，系统会<strong>自动跳过 <code>侧边修正</code></strong>。</li>
 </ul>
 
                                 
@@ -841,7 +842,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"9.3 螺杆压缩机转子","level":"1.10.3","depth":2,"next":{"title":"9.4 ZC1 蜗杆与粗车刀","level":"1.10.4","depth":2,"path":"9_workflows_cases/case4_worm_and_lathe.md","ref":"9_workflows_cases/case4_worm_and_lathe.md","articles":[]},"previous":{"title":"9.2 多头行星滚柱丝杠","level":"1.10.2","depth":2,"path":"9_workflows_cases/case2_planetary_triangle.md","ref":"9_workflows_cases/case2_planetary_triangle.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"9_workflows_cases/case3_compressor_rotor.md","mtime":"2026-12-21T06:48:58.107Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-21T06:49:07.202Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"9.3 螺杆压缩机转子","level":"1.10.3","depth":2,"next":{"title":"9.4 ZC1 蜗杆与粗车刀","level":"1.10.4","depth":2,"path":"9_workflows_cases/case4_worm_and_lathe.md","ref":"9_workflows_cases/case4_worm_and_lathe.md","articles":[]},"previous":{"title":"9.2 多头行星滚柱丝杠","level":"1.10.2","depth":2,"path":"9_workflows_cases/case2_planetary_triangle.md","ref":"9_workflows_cases/case2_planetary_triangle.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"9_workflows_cases/case3_compressor_rotor.md","mtime":"2026-12-25T01:38:07.092Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-25T01:38:13.860Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

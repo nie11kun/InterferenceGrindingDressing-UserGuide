@@ -706,7 +706,10 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="95-渐开线花键与-dxf">9.5 渐开线花键与 DXF</h1>
-<p>本案例以脱敏标准型号 <strong><code>SPL-60T</code>（60 齿重载渐开线花键）</strong> 为例，演示如何将外部 CAD 导出的高密度样条或圆心原点图档清洗对齐 <code>Y = 0</code>，完成平滑圆弧拟合与误差验证。</p>
+<p>本案例以脱敏标准型号 <strong><code>SPL-60T</code>（60 齿重载渐开线花键）</strong> 为例，演示非标压力角齿槽建模、将外部 CAD 圆心原点图档清洗对齐 <code>Y = 0</code>，并完成平滑圆弧拟合与误差验证。</p>
+<blockquote>
+<p><strong>选型提示</strong>：<code>绘图工具 -&gt; 齿轮 -&gt; 渐开线</code> 中选择 <strong><code>花键</code></strong> 时，软件按 <strong>DIN 5480</strong> 根据法向压力角（<code>30° / 37.5° / 45°</code>）自动确定齿高并隐藏 <code>齿高调节</code>；若图纸为非标压力角（如本例 <code>23.5°</code>）并给定具体 <code>da</code> / <code>df</code>，请选择 <strong><code>齿轮</code></strong> + <code>齿高模式 = 设置直径</code> 输入。</p>
+</blockquote>
 <hr></hr>
 <h2 id="工艺参数配置表（spl-60t）">工艺参数配置表（<code>SPL-60T</code>）</h2>
 <table>
@@ -721,9 +724,9 @@
 <tbody>
 <tr>
 <td style="text-align:left"><strong><code>绘图工具 -&gt; 齿轮 -&gt; 渐开线</code></strong></td>
-<td style="text-align:left"><code>渐开线类型</code></td>
-<td style="text-align:left"><strong><code>花键</code></strong></td>
-<td style="text-align:left">按 <code>齿顶圆直径</code> 与 <code>齿根圆直径</code> 控制</td>
+<td style="text-align:left"><code>渐开线类型</code> / <code>齿高模式</code></td>
+<td style="text-align:left"><strong><code>齿轮</code></strong> / <strong><code>设置直径</code></strong></td>
+<td style="text-align:left">非标压力角需直接给定 <code>da</code> / <code>df</code></td>
 </tr>
 <tr>
 <td style="text-align:left"></td>
@@ -739,8 +742,8 @@
 </tr>
 <tr>
 <td style="text-align:left"></td>
-<td style="text-align:left"><code>齿厚系数</code> / <code>齿高调节</code></td>
-<td style="text-align:left"><code>0.5</code> / <code>da=201.382, df=190.882</code></td>
+<td style="text-align:left"><code>齿厚系数</code> / <code>da</code> / <code>df</code></td>
+<td style="text-align:left"><code>0.5</code> / <code>201.382</code> / <code>190.882</code></td>
 <td style="text-align:left">标准齿厚与真实顶根直径</td>
 </tr>
 <tr>
@@ -753,7 +756,7 @@
 <td style="text-align:left"><strong><code>工具箱 -&gt; DXF 处理</code></strong></td>
 <td style="text-align:left"><code>DXF 变换</code> <code>缩放比例</code> / <code>平移</code></td>
 <td style="text-align:left"><code>X: 1.0, Y: 1.0</code> / <code>Y: -97.5 mm</code></td>
-<td style="text-align:left">支持 X/Y 独立热缩比例与中径归零平移</td>
+<td style="text-align:left">固定顺序：<code>缩放 → 旋转 → 平移</code></td>
 </tr>
 <tr>
 <td style="text-align:left"></td>
@@ -771,7 +774,7 @@
 <td style="text-align:left"><strong><code>工具箱 -&gt; 曲线误差对比</code></strong></td>
 <td style="text-align:left"><code>最大误差距离</code> / <code>曲线方向</code></td>
 <td style="text-align:left"><code>0.05 mm</code> / <code>X轴</code></td>
-<td style="text-align:left">过滤非重叠端区并检验拟合残差</td>
+<td style="text-align:left">软件默认 <code>0.5 mm</code>；精密对比可收紧至 <code>0.05 mm</code></td>
 </tr>
 </tbody>
 </table>
@@ -836,7 +839,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"9.5 渐开线花键与 DXF","level":"1.10.5","depth":2,"next":{"title":"10. 报警排查与 FAQ","level":"1.11","depth":1,"path":"10_troubleshooting/README.md","ref":"10_troubleshooting/README.md","articles":[]},"previous":{"title":"9.4 ZC1 蜗杆与粗车刀","level":"1.10.4","depth":2,"path":"9_workflows_cases/case4_worm_and_lathe.md","ref":"9_workflows_cases/case4_worm_and_lathe.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"9_workflows_cases/case5_spline_dxf_fitting.md","mtime":"2026-12-21T06:48:58.107Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-21T06:49:07.202Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"9.5 渐开线花键与 DXF","level":"1.10.5","depth":2,"next":{"title":"10. 报警排查与 FAQ","level":"1.11","depth":1,"path":"10_troubleshooting/README.md","ref":"10_troubleshooting/README.md","articles":[]},"previous":{"title":"9.4 ZC1 蜗杆与粗车刀","level":"1.10.4","depth":2,"path":"9_workflows_cases/case4_worm_and_lathe.md","ref":"9_workflows_cases/case4_worm_and_lathe.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"9_workflows_cases/case5_spline_dxf_fitting.md","mtime":"2026-12-25T01:38:07.092Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-25T01:38:13.860Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

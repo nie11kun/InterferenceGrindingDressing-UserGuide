@@ -706,59 +706,112 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="21-工件与螺旋参数">2.1 工件与螺旋参数</h1>
-<p><code>基本参数</code> 面板前 4 项共同决定工件三维螺旋面的空间方程，任一项方向设定错误均会导致啮合包络曲率反转。</p>
-<hr></hr>
-<h2 id="工件类型与螺纹旋向">工件类型与螺纹旋向</h2>
+<p><code>基本参数</code> 前 4 项共同决定工件三维螺旋面的空间方程与啮合方向。任一项设定错误都会导致包络曲率反转或尺寸偏移。</p>
 <p><img src="../images/param_work_type_handness.png" alt="工件类型与螺纹旋向空间啮合关系"></img></p>
-<h3 id="工件类型（内螺纹--外螺纹）"><code>工件类型</code>（<code>内螺纹</code> / <code>外螺纹</code>）</h3>
-<ul>
-<li><strong><code>内螺纹</code></strong>（如 <code>BNS-2020-R</code>、<code>BNS-5250-2S</code> 丝杠螺母、<code>PRS-2065-3S</code> 行星内齿圈）：<ul>
-<li><strong>啮合特点</strong>：砂轮伸入内孔磨削，外径受内孔限制且与工件螺旋面同向弯曲；</li>
-<li><strong>干涉特征</strong>：空间接触线极长，通常无法以完整理论升角安装砂轮，曲率干涉显著大于外螺纹；</li>
-<li><strong>界面联动</strong>：自动隐藏 <code>外螺纹模式</code>；<code>双圆弧</code> 绘图模块中的直径标签切换为 <code>工件大径</code>。</li>
-</ul>
-</li>
-<li><strong><code>外螺纹</code></strong>（如外丝杠、蜗杆 <code>ZC1-9808</code>、转子 <code>SRM-300F/301M</code>、渐开线花键 <code>SPL-60T</code>）：<ul>
-<li><strong>啮合特点</strong>：在工件外部磨削，或在 <code>内旋风铣</code> 模式下由内切刀盘包络外螺纹；</li>
-<li><strong>界面联动</strong>：显示 <code>高级参数 -&gt; 外螺纹模式</code>；<code>双圆弧</code> 绘图模块中的直径标签切换为 <code>工件小径</code>。</li>
-</ul>
-</li>
-</ul>
-<h3 id="螺纹旋向（右旋--左旋）"><code>螺纹旋向</code>（<code>右旋</code> / <code>左旋</code>）</h3>
-<ul>
-<li><strong><code>右旋</code></strong>：大多数标准滚珠丝杠、蜗杆及阳转子（顺时针旋入）；</li>
-<li><strong><code>左旋</code></strong>：反向丝杠或配对阴转子（如左旋 <code>SRM-300F</code>）；</li>
-<li><strong>非对称型面核查</strong>：当左右齿侧半角或曲率不等时，修改旋向会互换迎刃侧与背刃侧；需结合 <code>镜像</code> 开关与 <code>加载图形</code> / <code>干涉齿形</code> 视图二次核对。</li>
-</ul>
 <hr></hr>
-<h2 id="工件中径、导程与螺旋升角">工件中径、导程与螺旋升角</h2>
+<h2 id="工件类型（内螺纹--外螺纹）"><code>工件类型</code>（<code>内螺纹</code> / <code>外螺纹</code>）</h2>
+<ul>
+<li><strong>含义</strong>：指定待加工工件为内螺纹或外螺纹，决定砂轮相对工件的内/外位置、滚道朝向及偏心距边界。</li>
+<li><strong>不同工况对比</strong>：</li>
+</ul>
 <table>
 <thead>
 <tr>
-<th style="text-align:left">参数名称</th>
-<th style="text-align:left">单位</th>
-<th style="text-align:left">工程定义与输入要求</th>
+<th style="text-align:left">工况</th>
+<th style="text-align:left">砂轮/刀具位置</th>
+<th style="text-align:center">滚道 <code>Y</code> 侧</th>
+<th style="text-align:left">偏心距合法范围</th>
+<th style="text-align:left">典型工件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong><code>内螺纹</code></strong></td>
+<td style="text-align:left">砂轮伸入内孔磨削</td>
+<td style="text-align:center"><code>Y ≥ 0</code></td>
+<td style="text-align:left"><code>e ≤ d₂/2</code>（偏移越大砂轮越小）</td>
+<td style="text-align:left">滚珠丝杠螺母、行星内齿圈</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>外螺纹</code></strong>（<code>普通砂轮</code>）</td>
+<td style="text-align:left">砂轮在工件外侧磨削</td>
+<td style="text-align:center"><code>Y ≤ 0</code></td>
+<td style="text-align:left"><code>e ≥ d₂/2</code>（偏移越大砂轮越大）</td>
+<td style="text-align:left">外丝杠、蜗杆、螺杆转子、花键</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>外螺纹</code></strong>（<code>内旋风铣</code>）</td>
+<td style="text-align:left">环形刀盘套切工件外侧</td>
+<td style="text-align:center"><code>Y ≤ 0</code></td>
+<td style="text-align:left">偏心方向反向，直径对应刀盘内径</td>
+<td style="text-align:left">硬态旋风铣刀片设计</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>界面联动</strong>：<ul>
+<li>选择 <strong><code>内螺纹</code></strong> 时自动隐藏 <code>高级参数 -&gt; 外螺纹模式</code>；</li>
+<li>选择 <strong><code>外螺纹</code></strong> 时自动显示 <code>高级参数 -&gt; 外螺纹模式</code>；</li>
+<li>同步决定 <code>绘图工具 -&gt; 螺纹（三角/梯形/双圆弧）</code> 中小径/大径标签及槽深的计算关系。</li>
+</ul>
+</li>
+</ul>
+<hr></hr>
+<h2 id="螺纹旋向（右旋--左旋）"><code>螺纹旋向</code>（<code>右旋</code> / <code>左旋</code>）</h2>
+<ul>
+<li><strong>含义</strong>：工件螺旋旋向，决定将 <code>轴向</code> 或 <code>端面(左)</code> 曲线转换为法向截形时的螺旋展开方向。</li>
+<li><strong>不同情况设置</strong>：<ul>
+<li><strong>对称齿形</strong>（标准三角/梯形/对称双圆弧）：一般不受旋向影响；</li>
+<li><strong>非对称齿形</strong>（锯齿螺纹、非对称双圆弧、压缩机阴阳转子）：<strong>必须与实际工件旋向完全一致</strong>，否则迎刃侧与背刃侧会互换。</li>
+</ul>
+</li>
+<li><strong>自动回填</strong>：选入 DXF 时，若同目录同名 <code>*-info.txt</code> 含有旋向数据，软件自动导入该项；若缺失则保持当前设置不变。</li>
+</ul>
+<hr></hr>
+<h2 id="工件中径-与-导程"><code>工件中径</code> 与 <code>导程</code></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">参数</th>
+<th style="text-align:center">单位</th>
+<th style="text-align:left">含义与作用</th>
+<th style="text-align:left">常见误区 / 注意</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left"><strong><code>工件中径</code></strong>（<code>d₂</code>）</td>
-<td style="text-align:left">mm</td>
-<td style="text-align:left">螺旋面计算基准直径，须与 DXF 齿形中 <code>Y = 0</code> 基准线一致（&gt; 0）</td>
+<td style="text-align:center">mm</td>
+<td style="text-align:left">螺旋计算基准直径（蜗杆/齿轮为分度圆直径），用于计算螺旋升角</td>
+<td style="text-align:left">• <code>法向</code>/<code>轴向</code> 曲线会按 <code>±d₂/2</code> 定位到三维螺旋面<br></br>• <code>端面(左)</code> 曲线本身含半径坐标，<strong>不叠加此偏移</strong></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>导程</code></strong>（<code>Ph</code>）</td>
-<td style="text-align:left">mm</td>
-<td style="text-align:left">旋转一周轴向推进距离；多头工件按 <code>轴向螺距 × 头数</code> 输入</td>
+<td style="text-align:center">mm</td>
+<td style="text-align:left">工件旋转一周（360°）轴向推进距离</td>
+<td style="text-align:left"><strong>严禁混淆导程与螺距</strong>：单头两者相等；多头螺纹/蜗杆必须填 <code>螺距 × 头数</code></td>
 </tr>
 </tbody>
 </table>
-<h3 id="理论螺旋升角自动同步">理论螺旋升角自动同步</h3>
-<p>输入正值 <code>工件中径</code> 与 <code>导程</code> 后，系统自动按空间螺旋公式解算中径螺旋升角 <code>λ</code>，显示于 <code>砂轮安装角</code> 右侧数值框：</p>
+<ul>
+<li><strong>自动回填</strong>：选入 DXF 时，若同名 <code>*-info.txt</code> 含中径、导程（或螺距与头数）数据，软件会自动填入；缺失项保持不变。</li>
+</ul>
+<hr></hr>
+<h2 id="理论螺旋升角自动同步">理论螺旋升角自动同步</h2>
+<p>修改 <strong><code>工件中径</code></strong> 或 <strong><code>导程</code></strong> 并移出输入框焦点后，系统自动按以下公式更新 <code>砂轮安装角</code> 右侧的理论螺旋升角数值：</p>
 <p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>λ</mi><mo>=</mo><mi>arctan</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mfrac><msub><mi>P</mi><mi>h</mi></msub><mrow><mi>π</mi><mo>⋅</mo><msub><mi>d</mi><mn>2</mn></msub></mrow></mfrac><mo fence="true">)</mo></mrow><mo>×</mo><mfrac><mrow><mn>18</mn><msup><mn>0</mn><mo>∘</mo></msup></mrow><mi>π</mi></mfrac></mrow><annotation encoding="application/x-tex">\lambda = \arctan\left(\frac{P_h}{\pi \cdot d_2}\right) \times \frac{180^\circ}{\pi}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.69444em;vertical-align:0em;"></span><span class="mord mathnormal">λ</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:2.40003em;vertical-align:-0.95003em;"></span><span class="mop">arctan</span><span class="mspace" style="margin-right:0.16666666666666666em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.36033em;"><span style="top:-2.3139999999999996em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">π</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.30110799999999993em;"><span style="top:-2.5500000000000003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.33610799999999996em;"><span style="top:-2.5500000000000003em;margin-left:-0.13889em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">h</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8360000000000001em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:2.037115em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.351115em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">π</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">18</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.674115em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
 <ul>
-<li><strong>勾选右侧复选框（默认）</strong>：自动将 <code>λ</code> 填入 <code>砂轮安装角</code>，适用于空间无干涉的外螺纹、蜗杆与转子磨削；</li>
-<li><strong>取消勾选（手动输入）</strong>：当内螺纹砂轮杆受孔径限制必须减小倾角，或机床转台按固定刻度分度时，取消勾选并如实输入实际角度。</li>
+<li><strong>勾选右侧复选框</strong>：<ul>
+<li>自动将计算出的理论螺旋升角 <code>λ</code> 填入 <code>砂轮安装角</code>；</li>
+<li>适用于空间无干涉的外螺纹、蜗杆与转子磨削；</li>
+<li><strong>重要联动</strong>：勾选此复选框是 <code>高级参数 -&gt; 法向作为砂轮廓形</code> 生效的<strong>必要前提</strong>。</li>
+</ul>
+</li>
+<li><strong>取消勾选（手动输入）</strong>：<ul>
+<li>适用于内螺纹砂轮杆受内孔限制必须减小倾角，或机床转台按固定刻度分度；</li>
+<li>取消后务必如实填写机床主轴实际摆角。</li>
+</ul>
+</li>
 </ul>
 
                                 
@@ -803,7 +856,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"2.1 工件与螺旋参数","level":"1.3.1","depth":2,"next":{"title":"2.2 DXF 导入与截面类型","level":"1.3.2","depth":2,"path":"2_basic_params/dxf_import.md","ref":"2_basic_params/dxf_import.md","articles":[]},"previous":{"title":"2. 基本参数","level":"1.3","depth":1,"path":"2_basic_params/README.md","ref":"2_basic_params/README.md","articles":[{"title":"2.1 工件与螺旋参数","level":"1.3.1","depth":2,"path":"2_basic_params/workpiece_params.md","ref":"2_basic_params/workpiece_params.md","articles":[]},{"title":"2.2 DXF 导入与截面类型","level":"1.3.2","depth":2,"path":"2_basic_params/dxf_import.md","ref":"2_basic_params/dxf_import.md","articles":[]},{"title":"2.3 砂轮范围与安装角","level":"1.3.3","depth":2,"path":"2_basic_params/grinding_params.md","ref":"2_basic_params/grinding_params.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"2_basic_params/workpiece_params.md","mtime":"2026-12-21T06:48:58.105Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-21T06:49:07.202Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"2.1 工件与螺旋参数","level":"1.3.1","depth":2,"next":{"title":"2.2 DXF 导入与截面类型","level":"1.3.2","depth":2,"path":"2_basic_params/dxf_import.md","ref":"2_basic_params/dxf_import.md","articles":[]},"previous":{"title":"2. 基本参数","level":"1.3","depth":1,"path":"2_basic_params/README.md","ref":"2_basic_params/README.md","articles":[{"title":"2.1 工件与螺旋参数","level":"1.3.1","depth":2,"path":"2_basic_params/workpiece_params.md","ref":"2_basic_params/workpiece_params.md","articles":[]},{"title":"2.2 DXF 导入与截面类型","level":"1.3.2","depth":2,"path":"2_basic_params/dxf_import.md","ref":"2_basic_params/dxf_import.md","articles":[]},{"title":"2.3 砂轮范围与安装角","level":"1.3.3","depth":2,"path":"2_basic_params/grinding_params.md","ref":"2_basic_params/grinding_params.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"2_basic_params/workpiece_params.md","mtime":"2026-12-25T01:38:07.091Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-25T01:38:13.860Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

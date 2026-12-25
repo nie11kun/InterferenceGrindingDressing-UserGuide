@@ -706,56 +706,53 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="53-xy-点位文件转换">5.3 XY 点位文件转换</h1>
-<p><strong><code>绘图工具 -&gt; XY 点位文件</code></strong> 用于将双螺杆压缩机转子（<code>SRM-300F</code> / <code>SRM-301M</code>）或三坐标实测的离散点云（<code>.txt</code> / <code>.dat</code> / <code>.csv</code>）批量转换为标准 <code>.dxf</code>。</p>
-<hr></hr>
-<h2 id="参数明细表">参数明细表</h2>
+<p><strong><code>绘图工具 -&gt; XY 点位文件</code></strong> 用于将双螺杆压缩机转子（<code>SRM-300F</code> / <code>SRM-301M</code>）或三坐标实测的离散点云（<code>.txt</code> / <code>.dat</code> / <code>.csv</code>）转换为标准 <code>.dxf</code>。</p>
 <p><img src="../images/draw_xy_points_file.png" alt="XY 点位文件导入、列索引解析与比例变换流程"></img></p>
+<hr></hr>
+<h2 id="参数详解与设置要点">参数详解与设置要点</h2>
 <table>
 <thead>
 <tr>
 <th style="text-align:left">参数名称</th>
-<th style="text-align:left">默认值</th>
-<th style="text-align:left">功能定义与配置技巧</th>
+<th style="text-align:center">默认值</th>
+<th style="text-align:left">含义与不同情况设置</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left"><strong><code>点位文件地址</code></strong></td>
-<td style="text-align:left">空</td>
-<td style="text-align:left">点击 <code>选择文件</code> 时弹出询问：<br></br>• <strong>是</strong>：选单个点云文件<br></br>• <strong>否</strong>：选包含多段 <code>.dat</code> 点云的文件夹并自动合并</td>
+<td style="text-align:center">空</td>
+<td style="text-align:left">点击 <code>选择文件</code> 时按弹窗选择：<br></br>• <strong>是</strong>：选单个点云文件<br></br>• <strong>否</strong>：选包含多个 <code>.dat</code> 文件的文件夹并自动合并</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>XY 数据索引号</code></strong></td>
-<td style="text-align:left"><code>01</code></td>
-<td style="text-align:left">指定作为 X 与 Y 的列索引（从 <code>0</code> 起计）：<br></br>• <code>01</code>：第 0 列 = X，第 1 列 = Y<br></br>• <code>12</code>：第 1 列 = X，第 2 列 = Y（带序号格式）</td>
+<td style="text-align:center"><code>01</code></td>
+<td style="text-align:left">两位数字，指定按空白/分隔符拆分后的 X、Y 列索引（从 <strong><code>0</code></strong> 起计）：<br></br>• <strong><code>01</code></strong>：第 0 列 = X，第 1 列 = Y<br></br>• <strong><code>12</code></strong>：跳过第 0 列序号，取第 1 列 = X，第 2 列 = Y</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>交换 XY 数据</code></strong></td>
-<td style="text-align:left"><code>否</code></td>
-<td style="text-align:left">设为 <code>是</code> 时导入瞬间整体对调 <code>(X, Y)</code></td>
+<td style="text-align:center"><code>否</code></td>
+<td style="text-align:left">• <strong><code>否</code></strong>：第 1 个数据为 X、第 2 个为 Y<br></br>• <strong><code>是</code></strong>：两列互换（第 1 个为 Y、第 2 个为 X）</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>比例系数</code></strong> (<code>X:</code> / <code>Y:</code>)</td>
-<td style="text-align:left"><code>1</code> / <code>1</code></td>
-<td style="text-align:left">分别缩放 X 与 Y：<br></br>• 英制转公制填 <code>25.4</code><br></br>• 单轴镜像反向填 <code>-1</code></td>
+<td style="text-align:left"><strong><code>比例系数</code></strong>（<code>X:</code> / <code>Y:</code>）</td>
+<td style="text-align:center"><code>1</code> / <code>1</code></td>
+<td style="text-align:left">分别乘以 X、Y 坐标（支持负数）：<br></br>• <strong><code>1</code></strong>：不变<br></br>• <strong><code>−1</code></strong>：该轴镜像翻转<br></br>• <strong><code>25.4</code></strong>：英制转公制<br></br>• <strong><code>0</code></strong>：<strong>忽略该轴缩放</strong></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>保存文件</code></strong></td>
-<td style="text-align:left">空</td>
-<td style="text-align:left">指定目标 <code>.dxf</code> 保存路径</td>
+<td style="text-align:center">空</td>
+<td style="text-align:left">目标 <code>.dxf</code> 保存路径</td>
 </tr>
 </tbody>
 </table>
 <hr></hr>
 <h2 id="操作步骤">操作步骤</h2>
 <ol>
-<li><strong>核查格式</strong>：确认数据列以空格、Tab 或逗号分隔（系统自动忽略非数字表头注释）。</li>
-<li><strong>设列索引与比例</strong>：根据数据列排布填入 <code>01</code> 或 <code>12</code> 与缩放因子。</li>
-<li><strong>生成与原点检查</strong>：<ul>
-<li>点击左下角 <strong><code>生成齿形文件</code></strong> 在画布预览轮廓；</li>
-<li>若原始点云以圆心为 <code>Y = 0</code>，可再经 <code>工具箱 -&gt; DXF 处理 -&gt; DXF 变换</code> 平移使 <strong><code>Y = 0</code> 对齐中径</strong>。</li>
-</ul>
-</li>
+<li>确认文件数据以空格、Tab 或逗号分隔（非数字表头注释自动忽略）；</li>
+<li>根据列排布设置 <strong><code>XY 数据索引号</code></strong>，按需要开启 <strong><code>交换 XY 数据</code></strong> 或缩放系数；</li>
+<li>点击左下角 <strong><code>生成齿形文件</code></strong> 在右侧画布预览轮廓；</li>
+<li><strong>原点对齐检查</strong>：若原始点云以轴心为原点且后续按 <code>法向</code>/<code>轴向</code> 导入，需经 <code>工具箱 -&gt; DXF 处理 -&gt; DXF 变换</code> 平移使 <strong><code>Y = 0</code> 对齐中径</strong>（若按 <strong><code>端面(左)</code></strong> 导入转子，则保持轴心 <code>(0, 0)</code> 即可）。</li>
 </ol>
 
                                 
@@ -800,7 +797,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"5.3 XY 点位文件转换","level":"1.6.3","depth":2,"next":{"title":"5.4 渐开线齿轮与花键","level":"1.6.4","depth":2,"path":"5_drawing_tools/gear_spline.md","ref":"5_drawing_tools/gear_spline.md","articles":[]},"previous":{"title":"5.2 双圆弧（哥特式）螺纹","level":"1.6.2","depth":2,"path":"5_drawing_tools/double_arc.md","ref":"5_drawing_tools/double_arc.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"5_drawing_tools/xy_points_file.md","mtime":"2026-12-21T06:48:58.106Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-21T06:49:07.202Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"5.3 XY 点位文件转换","level":"1.6.3","depth":2,"next":{"title":"5.4 渐开线齿轮与花键","level":"1.6.4","depth":2,"path":"5_drawing_tools/gear_spline.md","ref":"5_drawing_tools/gear_spline.md","articles":[]},"previous":{"title":"5.2 双圆弧（哥特式）螺纹","level":"1.6.2","depth":2,"path":"5_drawing_tools/double_arc.md","ref":"5_drawing_tools/double_arc.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"5_drawing_tools/xy_points_file.md","mtime":"2026-12-25T01:38:07.091Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-25T01:38:13.860Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

@@ -706,68 +706,66 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="72-成形车刀计算">7.2 成形车刀计算</h1>
-<p>当硬质合金或高速钢成形粗车刀带有非零 <strong><code>前角</code></strong> 或按螺纹升角垫斜 <strong><code>侧倾角</code></strong> 时，前刀面与螺旋槽交线会产生明显畸变。<strong><code>工具箱 -&gt; 车刀计算</code></strong> 专用于求解真实车刀前刀面成形刃口廓形（如用于 <code>ZC1-9808</code> 等大模数蜗杆粗车开槽）。</p>
-<hr></hr>
-<h2 id="参数配置表">参数配置表</h2>
+<p>当成形粗车刀带有非零 <strong><code>前角</code></strong> 或按螺旋升角垫斜 <strong><code>侧倾角</code></strong> 时，前刀面与螺旋槽交线会产生畸变。<strong><code>工具箱 -&gt; 车刀计算</code></strong> 专用于求解真实车刀前刀面成形刃口截形（如大模数蜗杆粗车开槽）。</p>
 <p><img src="../images/tool_6_lathe_tool_calc.png" alt="车刀计算：前角、侧倾角与三维螺旋面截交刃口求解"></img></p>
+<hr></hr>
+<h2 id="刀头旋转顺序与参数详解">刀头旋转顺序与参数详解</h2>
+<blockquote>
+<p><strong>内在欧拉角旋转顺序</strong>：<strong><code>① 先绕 X 轴转前角 → ② 再绕旋转后的局部 Y 轴转侧倾角</code></strong>。</p>
+</blockquote>
 <table>
 <thead>
 <tr>
 <th style="text-align:left">参数名称</th>
-<th style="text-align:left">默认值 / 单位</th>
-<th style="text-align:left">工程说明</th>
+<th style="text-align:center">默认值 / 单位</th>
+<th style="text-align:left">含义与设置要点</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left"><strong><code>工件类型</code></strong> / <strong><code>螺纹旋向</code></strong></td>
-<td style="text-align:left"><code>内/外螺纹</code>、<code>右/左旋</code></td>
-<td style="text-align:left">确定车刀内外空间与螺旋展开极性</td>
+<td style="text-align:center"><code>内/外螺纹</code>、<code>右/左旋</code></td>
+<td style="text-align:left">确定内外空间与螺旋展开方向</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>工件中径</code></strong> / <strong><code>导程</code></strong></td>
-<td style="text-align:left">mm</td>
-<td style="text-align:left">对应 <code>Y = 0</code> 中径与导程（输入后自动解算 <code>螺旋升角</code>）</td>
+<td style="text-align:center">mm</td>
+<td style="text-align:left">对应 <code>Y = 0</code> 中径与导程；修改失焦自动重算 <code>螺旋升角</code></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>前角</code></strong></td>
-<td style="text-align:left"><code>0</code>（<code>°</code>）</td>
-<td style="text-align:left">前刀面相对径向基准平面的纵向前角</td>
+<td style="text-align:center"><code>0</code>（<code>°</code>）</td>
+<td style="text-align:left">车刀前刀面相对工件轴向截平面（<code>Z = 0</code>）绕 X 轴的倾斜前角（支持正负值，<code>0</code> 为零前角）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>侧倾角</code></strong></td>
-<td style="text-align:left"><code>0</code>（<code>°</code>）</td>
-<td style="text-align:left">刀杆侧倾装夹角（平装填 <code>0</code>；法向装刀接近或等于 <code>螺旋升角</code>）</td>
+<td style="text-align:center"><code>0</code>（<code>°</code>）</td>
+<td style="text-align:left">在前角旋转后的局部坐标系下绕局部 Y 轴的侧倾角度（<strong>XZ 平面顺时针为正</strong>、逆时针为负，<code>0</code> 不侧倾）；法向装刀接近或等于螺旋升角</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>侧倾角偏移</code></strong></td>
-<td style="text-align:left"><code>0</code>（mm）</td>
-<td style="text-align:left">刀杆侧倾回转中心相对齿槽中心横向偏置（常规 <code>0</code>）</td>
+<td style="text-align:center"><code>0</code>（mm）</td>
+<td style="text-align:left">第二次旋转（侧倾角）的旋转轴相对齿形中心（<code>X = 0</code>）沿轴向的偏置距离（按左右旋自动处理符号）。设为 <strong><code>0</code></strong> 表示绕中心旋转；<strong>仅当 <code>侧倾角 ≠ 0</code> 时生效</strong></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>标准法向齿形文件</code></strong></td>
-<td style="text-align:left"><code>.dxf</code> 路径</td>
-<td style="text-align:left"><strong>必须为 <code>法向</code> DXF</strong>（若源图为 <code>端面(左)</code> 蜗杆，须先经 <code>曲线转换</code> 转为 <code>法向</code>）</td>
+<td style="text-align:center"><code>.dxf</code> 路径</td>
+<td style="text-align:left"><strong>必须为 <code>法向</code> DXF（<code>Y = 0</code> 对应中径）</strong>；若源图为 <code>端面(左)</code> 蜗杆，须先经 <code>曲线转换</code> 转为 <code>法向</code>。同名 <code>*-info.txt</code> 存在时自动导入<strong>中径、导程、旋向</strong>并重算升角（缺失项不变）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong><code>车刀齿形保存路径</code></strong></td>
-<td style="text-align:left"><code>.dxf</code> 路径</td>
-<td style="text-align:left">指定计算输出的车刀刃口保存路径</td>
+<td style="text-align:center"><code>.dxf</code> 路径</td>
+<td style="text-align:left">指定输出路径</td>
 </tr>
 </tbody>
 </table>
 <hr></hr>
-<h2 id="视图验证与输出文件">视图验证与输出文件</h2>
-<ol>
-<li>填入参数与文件路径后，点击左下角 <strong><code>生成车刀数据</code></strong>；</li>
-<li>右侧画布同屏绘制：<strong><code>原始法向齿形曲线</code></strong>、<strong><code>标准轴向齿形曲线</code></strong> 与 <strong><code>计算车刀齿形曲线</code></strong> 三线对比；</li>
-<li><strong>输出文件集</strong>：<ul>
-<li><strong><code>&lt;文件名&gt;.dxf</code></strong>：可直接发往慢走丝线切割（WEDM）或光学曲线磨床加工车刀刃口；</li>
-<li><strong><code>&lt;文件名&gt;-std.dxf</code></strong> 与 <strong><code>&lt;文件名&gt;.html</code></strong>：标准对照截面及 2D 交互比对图；</li>
-<li><strong><code>&lt;文件名&gt;-3D.html</code></strong>：浏览器打开可 360° 检视三维螺旋槽与前刀面空间交线，排查后角干涉。</li>
+<h2 id="输出文件">输出文件</h2>
+<ul>
+<li><strong><code>&lt;文件名&gt;.dxf</code></strong>：考虑前角/侧倾角的实际车刀刃口 DXF（可直接用于线切割/光学曲线磨）；</li>
+<li><strong><code>&lt;文件名&gt;-std.dxf</code></strong>：标准 <code>0°</code> 轴向对照截形；</li>
+<li><strong><code>&lt;文件名&gt;.html</code> / <code>&lt;文件名&gt;-3D.html</code></strong>：2D 对比图与可 360° 检视的三维螺旋槽-前刀面空间交线图。</li>
 </ul>
-</li>
-</ol>
 
                                 
                                 </section>
@@ -811,7 +809,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"7.2 成形车刀计算","level":"1.8.2","depth":2,"next":{"title":"8. 零件库与系统设置","level":"1.9","depth":1,"path":"8_menus_and_library/README.md","ref":"8_menus_and_library/README.md","articles":[{"title":"8.1 零件库管理","level":"1.9.1","depth":2,"path":"8_menus_and_library/parts_library.md","ref":"8_menus_and_library/parts_library.md","articles":[]},{"title":"8.2 菜单与配置迁移","level":"1.9.2","depth":2,"path":"8_menus_and_library/menus_settings.md","ref":"8_menus_and_library/menus_settings.md","articles":[]}]},"previous":{"title":"7.1 DXF 处理（五大工具）","level":"1.8.1","depth":2,"path":"7_toolbox_dxf_lathe/dxf_process.md","ref":"7_toolbox_dxf_lathe/dxf_process.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"7_toolbox_dxf_lathe/lathe_tool_calc.md","mtime":"2026-12-21T06:48:58.106Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-21T06:49:07.202Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"7.2 成形车刀计算","level":"1.8.2","depth":2,"next":{"title":"8. 零件库与系统设置","level":"1.9","depth":1,"path":"8_menus_and_library/README.md","ref":"8_menus_and_library/README.md","articles":[{"title":"8.1 零件库管理","level":"1.9.1","depth":2,"path":"8_menus_and_library/parts_library.md","ref":"8_menus_and_library/parts_library.md","articles":[]},{"title":"8.2 菜单与配置迁移","level":"1.9.2","depth":2,"path":"8_menus_and_library/menus_settings.md","ref":"8_menus_and_library/menus_settings.md","articles":[]}]},"previous":{"title":"7.1 DXF 处理（五大工具）","level":"1.8.1","depth":2,"path":"7_toolbox_dxf_lathe/dxf_process.md","ref":"7_toolbox_dxf_lathe/dxf_process.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"7_toolbox_dxf_lathe/lathe_tool_calc.md","mtime":"2026-12-25T01:38:07.091Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-25T01:38:13.860Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

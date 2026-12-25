@@ -741,7 +741,7 @@
 <td style="text-align:left"></td>
 <td style="text-align:left"><code>法向压力角</code> + <code>#6bb1aa</code></td>
 <td style="text-align:left"><code>20.0°</code>（<code>右: -0.98</code>, <code>左: -0.85</code>）</td>
-<td style="text-align:left">非对称齿形角现场试磨微调</td>
+<td style="text-align:left">非对称齿形角微调（基准槽宽按右侧计算）</td>
 </tr>
 <tr>
 <td style="text-align:left"></td>
@@ -771,12 +771,12 @@
 <td style="text-align:left"><strong><code>高级参数</code></strong></td>
 <td style="text-align:left"><code>拟合圆弧</code></td>
 <td style="text-align:left"><code>是</code></td>
-<td style="text-align:left">默认拟合误差 <code>1.0</code>（<code>0.1 μm</code>，标准模式后台预设；自定义配置可调）</td>
+<td style="text-align:left">默认拟合误差 <code>1.0</code>（<code>0.1 μm</code>）</td>
 </tr>
 <tr>
 <td style="text-align:left"></td>
 <td style="text-align:left"><code>程序模式</code></td>
-<td style="text-align:left"><strong><code>模式-4</code></strong>（或 <code>模式-0</code>）</td>
+<td style="text-align:left">对应机床数控程序模式</td>
 <td style="text-align:left">输出多档修整宏程序</td>
 </tr>
 </tbody>
@@ -786,13 +786,13 @@
 <h3 id="路线-a：精磨砂轮修整宏程序">路线 A：精磨砂轮修整宏程序</h3>
 <ol>
 <li>在 <code>绘图工具 -&gt; 蜗杆 -&gt; 圆弧圆柱(ZC) -&gt; 圆环面包络(ZC1)</code> 填入参数并生成 <strong><code>ZC1-9808.dxf</code></strong>；</li>
-<li>切回 <code>基本参数</code> 载入该 DXF，系统经 <code>*-info.txt</code> 自动设置中径、导程与 <code>端面(左)</code>；</li>
-<li>输入工作砂轮直径上下限及间隔 <code>10.0 mm</code>，点击 <strong><code>生成代码</code></strong> 即自动补偿砂轮磨损引起的 ZC1 包络偏差。</li>
+<li>切回 <code>基本参数</code> 载入该 DXF，系统经 <code>*-info.txt</code> 自动回填中径、导程、旋向并重算升角，将 <code>DXF 齿形类型</code> 设为 <code>端面(左)</code>；</li>
+<li>输入工作砂轮直径上下限及间隔 <code>10.0 mm</code>（外螺纹建议 <code>10 ~ 50 mm</code>），点击 <strong><code>生成代码</code></strong> 即自动补偿砂轮磨损引起的 ZC1 包络偏差。</li>
 </ol>
 <h3 id="路线-b：数控粗车成形车刀刃口设计">路线 B：数控粗车成形车刀刃口设计</h3>
 <ol>
-<li>打开 <strong><code>工具箱 -&gt; 曲线转换</code></strong>，将 <code>ZC1-9808.dxf</code> 从 <strong><code>端面(左)</code></strong> 无损转为 <strong><code>法向</code></strong> 截形 <code>ZC1-9808_normal.dxf</code>；</li>
-<li>打开 <strong><code>工具箱 -&gt; 车刀计算</code></strong>，导入 <code>ZC1-9808_normal.dxf</code>，设置车刀 <code>前角</code> 与 <code>侧倾角</code>（如 <code>34.7285°</code>）；</li>
+<li>打开 <strong><code>工具箱 -&gt; 曲线转换</code></strong>，载入 <code>ZC1-9808.dxf</code>（<code>*-info.txt</code> 自动回填中径、导程、旋向），将其从 <strong><code>端面(左)</code></strong> 转为 <strong><code>法向</code></strong> 截形 <code>ZC1-9808_normal.dxf</code>；</li>
+<li>打开 <strong><code>工具箱 -&gt; 车刀计算</code></strong>，导入 <code>ZC1-9808_normal.dxf</code>（自动同步参数），设置车刀 <code>前角</code> 与 <code>侧倾角</code>（如 <code>34.7285°</code>）；</li>
 <li>点击 <strong><code>生成车刀数据</code></strong> 导出线切割用 <code>&lt;文件名&gt;.dxf</code> 及三维空间交线检验页 <strong><code>&lt;文件名&gt;-3D.html</code></strong>。</li>
 </ol>
 
@@ -838,7 +838,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"9.4 ZC1 蜗杆与粗车刀","level":"1.10.4","depth":2,"next":{"title":"9.5 渐开线花键与 DXF","level":"1.10.5","depth":2,"path":"9_workflows_cases/case5_spline_dxf_fitting.md","ref":"9_workflows_cases/case5_spline_dxf_fitting.md","articles":[]},"previous":{"title":"9.3 螺杆压缩机转子","level":"1.10.3","depth":2,"path":"9_workflows_cases/case3_compressor_rotor.md","ref":"9_workflows_cases/case3_compressor_rotor.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"9_workflows_cases/case4_worm_and_lathe.md","mtime":"2026-12-21T06:48:58.107Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-21T06:49:07.202Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"9.4 ZC1 蜗杆与粗车刀","level":"1.10.4","depth":2,"next":{"title":"9.5 渐开线花键与 DXF","level":"1.10.5","depth":2,"path":"9_workflows_cases/case5_spline_dxf_fitting.md","ref":"9_workflows_cases/case5_spline_dxf_fitting.md","articles":[]},"previous":{"title":"9.3 螺杆压缩机转子","level":"1.10.3","depth":2,"path":"9_workflows_cases/case3_compressor_rotor.md","ref":"9_workflows_cases/case3_compressor_rotor.md","articles":[]},"dir":"ltr"},"config":{"plugins":["theme-default","katex"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css"},"pluginsConfig":{"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false},"katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2}},"theme":"default","author":"Nie Kun","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Interference Grinding Dressing User Guide","language":"zh-hans","gitbook":"*","description":"Interference Grinding Dressing 软件完整用户指南"},"file":{"path":"9_workflows_cases/case4_worm_and_lathe.md","mtime":"2026-12-25T01:38:07.092Z","type":"markdown"},"gitbook":{"version":"6.1.7","time":"2026-12-25T01:38:13.860Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>
