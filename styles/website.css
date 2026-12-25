@@ -63,7 +63,33 @@ html, body {
 .markdown-section pre,
 .markdown-section code {
     font-family: var(--code-font) !important;
+}
+
+.markdown-section pre {
     font-size: 14px;
+}
+
+.markdown-section code {
+    font-size: 0.88em;
+}
+
+.markdown-section pre code {
+    font-size: inherit;
+}
+
+/* 标题内行内代码（如 .SPF / ~/.igd）跟随标题字号与字重，避免缩成小方块 */
+.markdown-section h1 code,
+.markdown-section h2 code,
+.markdown-section h3 code,
+.markdown-section h4 code,
+.markdown-section h5 code,
+.markdown-section h6 code {
+    font-size: 0.9em !important;
+    font-weight: inherit;
+    color: inherit;
+    background-color: #eef3f8;
+    padding: 0.08em 0.3em;
+    border-radius: 4px;
 }
 
 /* 侧边栏字体设置 */
@@ -134,6 +160,13 @@ body {
 .markdown-section table th {
     background-color: #f3f6fa;
     font-weight: 600;
+    min-width: 60px;
+}
+
+@media screen and (min-width: 900px) {
+    .markdown-section table th {
+        white-space: nowrap;
+    }
 }
 
 .markdown-section table th,
@@ -141,14 +174,16 @@ body {
     min-width: 0;
     vertical-align: top;
     line-height: 1.65;
-    overflow-wrap: anywhere;
-    word-break: break-word;
+    overflow-wrap: break-word;
+    word-break: normal;
 }
 
 .markdown-section table th code,
-.markdown-section table td code {
+.markdown-section table td code,
+.markdown-section table th a,
+.markdown-section table td a {
     white-space: normal;
-    word-break: break-all;
+    word-break: normal;
     overflow-wrap: anywhere;
 }
 
@@ -193,6 +228,9 @@ body {
     .markdown-section {
         padding: 15px;
         font-size: 15px;
+    }
+    .markdown-section table th {
+        min-width: 0;
     }
     .book-summary ul.summary li a {
         padding: 10px 15px;

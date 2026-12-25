@@ -4,7 +4,7 @@
 
 ---
 
-## 一、`初始化配置`
+## 一、初始化配置
 
 ![高级参数 - 初始化配置面板实机截图](../images/ui_tab2_subtab1_init_config.png)
 
@@ -15,7 +15,7 @@
 
 ---
 
-## 二、`程序信息`
+## 二、程序信息
 
 ![高级参数 - 程序信息面板实机截图](../images/ui_tab2_subtab2_program_data.png)
 
