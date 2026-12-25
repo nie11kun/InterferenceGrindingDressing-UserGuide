@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Capture authentic InterferenceGrindingDressing v3.24.1 UI screenshots
+Capture authentic InterferenceGrindingDressing v3.24.2 UI screenshots
 using a temporary clean desensitized D:\\IGD_Workspace directory.
 
 Usage:
@@ -269,6 +269,7 @@ def write_demo_configs():
         "shape_type_mirror_checkbox_state": 0,
         "dxf_file": os.path.join(WS, "BNS-5250-2S.dxf"),
         "save_path": WS,
+        "auto_open_folder_index": 1,
         "dresser_r_right": 0.98,
         "dresser_r_left": 0.98,
         "shape_num": 600,
@@ -548,7 +549,7 @@ def run_main_mode(rollpath_only=False):
             def run_step():
                 i = idx_box[0]
                 if i >= len(steps):
-                    print("[DONE] All v3.24.1 screenshots captured!", flush=True)
+                    print("[DONE] All v3.24.2 screenshots captured!", flush=True)
                     mw.root.after(200, mw.root.destroy)
                     return
 

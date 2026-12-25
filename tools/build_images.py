@@ -88,7 +88,7 @@ def build_covers():
 
         ax.add_patch(Rectangle((0, 136), 100, 4, facecolor="#38bdf8", edgecolor="none"))
         ax.add_patch(Rectangle((6, 118), 32, 4.2, facecolor="#0284c7", edgecolor="none", alpha=0.9))
-        ax.text(22, 120.1, "XINCORE STUDIO · V3.24.1", color="white", fontsize=8.5, fontweight="bold", ha="center", va="center")
+        ax.text(22, 120.1, "XINCORE STUDIO · V3.24.2", color="white", fontsize=8.5, fontweight="bold", ha="center", va="center")
 
         ax.text(6, 108, "Interference Grinding\n& Dressing", color="white", fontsize=23, fontweight="bold", va="top", linespacing=1.2)
         ax.text(6, 89, "数控精密砂轮修整计算套件 · 官方用户手册", color="#7dd3fc", fontsize=12.5, fontweight="bold")
@@ -101,30 +101,30 @@ def build_covers():
 
         # 绘制哥特式双圆弧滚道、修整砂轮廓形、金刚石滚轮包络圆
         t = np.linspace(-3.2, 3.2, 300)
-        y_std = -2.2 * np.cos(0.48 * t) + 0.18 * np.abs(t)**1.6
+        y_std = 2.2 * np.cos(0.48 * t) - 0.18 * np.abs(t)**1.6
         y_wheel = y_std - 0.35 * (1 + 0.08 * t**2)
-        y_dress = y_wheel - 0.55
+        y_dress = y_wheel + 0.62
 
-        cx, cy, scale_x, scale_y = 50, 58.5, 9.5, 5.5
+        cx, cy, scale_x, scale_y = 50, 51.0, 9.5, 5.5
         ax.plot(cx + t * scale_x, cy + y_std * scale_y, color="#4ade80", lw=2.2, label="标准法向曲线")
         ax.plot(cx + t * scale_x, cy + y_wheel * scale_y, color="#38bdf8", lw=2.2, ls="--", label="砂轮修整曲线")
         ax.plot(cx + t * scale_x, cy + y_dress * scale_y, color="#f43f5e", lw=2.4, label="修整轮廓曲线 (右/左滚轮补偿)")
 
-        # 绘制左右滚轮圆
-        for tx, col, tag in [(-1.6, "#fbbf24", "左滚轮 $R_L$"), (1.6, "#fbbf24", "右滚轮 $R_R$")]:
+        # 绘制左右滚轮圆（右 = X < 0, 左 = X >= 0）
+        for tx, col, tag in [(-1.6, "#fbbf24", "右滚轮 $R_R$"), (1.6, "#fbbf24", "左滚轮 $R_L$")]:
              idx = np.argmin(np.abs(t - tx))
              px, py = cx + t[idx] * scale_x, cy + y_dress[idx] * scale_y
-             c = Circle((px, py - 3.2), 3.2, facecolor="none", edgecolor=col, lw=1.5, ls="-.")
+             c = Circle((px, py), 3.0, facecolor="none", edgecolor=col, lw=1.5, ls="-.")
              ax.add_patch(c)
-             ax.plot(px, py - 3.2, "o", color=col, ms=4)
-             ax.text(px, py - 7.8, tag, color=col, fontsize=8, ha="center", fontweight="bold")
+             ax.plot(px, py, "o", color=col, ms=4)
+             ax.text(px, py + 4.4, tag, color=col, fontsize=8, ha="center", fontweight="bold")
 
         ax.text(10, 71, "3D 共轭接触线解析逆解 + 金刚石滚轮非对称半径包络补偿", color="#e2e8f0", fontsize=8.8, fontweight="bold")
         ax.legend(loc="lower center", bbox_to_anchor=(0.50, 0.185), ncol=3, frameon=True,
                   facecolor="#0b192c", edgecolor="#334155", labelcolor="white", fontsize=7.6)
 
         # 底部四大模块徽章
-        badges = ["基本参数 & 高级参数", "绘图工具 (螺纹/点位/齿轮/蜗杆)", "工具箱 (防撞/反算/DXF/车刀)", "零件库 & 14种CNC程序模式"]
+        badges = ["基本参数 & 高级参数", "绘图工具 (螺纹/点位/齿轮/蜗杆)", "工具箱 (防撞/反算/DXF/车刀)", "零件库 & 多机床CNC程序模式"]
         for i, b in enumerate(badges):
             bx = 6 + (i % 2) * 45
             by = 14 - (i // 2) * 5.8

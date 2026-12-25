@@ -159,7 +159,7 @@ body {
 
 .markdown-section table th:first-child,
 .markdown-section table td:first-child {
-    min-width: 96px;
+    min-width: 72px;
 }
 
 /* 引用块优化 */

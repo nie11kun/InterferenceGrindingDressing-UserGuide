@@ -9,12 +9,12 @@
 | 一级菜单 | 二级子菜单 | 说明 |
 | :--- | :--- | :--- |
 | **`设置`** | **`中文`** / **`English`** | 直接点击首项即时切换中英文界面（无需重启），偏好自动存入 `igd_config_main.json` |
-| | **`检查更新`** | 联网检测较当前版本（`v3.24.1`）更高的正式版并引导更新 |
+| | **`检查更新`** | 联网检测较当前版本（`v3.24.2`）更高的正式版并引导更新 |
 | | **`更新日志`** | 查看历史版本迭代明细（新增 `程序模式`、蜗杆建模与算法优化记录） |
 | **`工具`** | **`零件库`** | 打开零件档案管理窗口（详见 [8.1 零件库管理](./parts_library.md)） |
 | **`关于`** | **`官方网站`** | 打开官方门户 [https://xincore.niekun.net/](https://xincore.niekun.net/) |
 | | **`用户手册`** | 打开在线手册 [https://igd-manual.niekun.net/](https://igd-manual.niekun.net/) |
-| | **`关于我们`** | 查看版本（`v3.24.1`）、版权与支持邮箱（[xincore@niekun.net](mailto:xincore@niekun.net)） |
+| | **`关于我们`** | 查看版本（`v3.24.2`）、版权与支持邮箱（[xincore@niekun.net](mailto:xincore@niekun.net)） |
 
 ---
 
